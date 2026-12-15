@@ -134,9 +134,9 @@ const baja = {
       title: 'On Track at Baja SAE Ohio 2026',
       phase: 'validation',
       video: {
-        src: 'videos/baja/ohio-endurance-30s.mp4',
+        src: 'videos/baja/ohio-endurance-40s.mp4',
         poster: 'baja/ohio-endurance-poster.jpg',
-        caption: 'Endurance race, Baja SAE Ohio 2026: driver POV, including car 34 hitting our front-left tire',
+        caption: 'Endurance race, Baja SAE Ohio 2026: 40 seconds of driver POV footage',
       },
       images: [{ src: 'baja/dsc05794.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' }],
       columns: 1,

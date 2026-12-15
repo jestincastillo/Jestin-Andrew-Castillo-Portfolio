@@ -7,8 +7,8 @@ import { useResume } from './ResumeButton'
 // Each link opens the home page scrolled to that section (see App.tsx).
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
+  { to: '/projects', label: 'Projects' },
   { to: '/skills', label: 'Skills' },
   { to: '/contact', label: 'Contact' },
 ]

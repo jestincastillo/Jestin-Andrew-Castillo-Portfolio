@@ -49,7 +49,9 @@ export default function VideoClip({ video }: { video: ProjectVideo }) {
           playsInline
           controls
           preload="none"
-          onError={() => setFailed(true)}
+          // Hide only when the file is missing or unplayable (code 4), not on a
+          // passing network hiccup, which the browser retries on its own.
+          onError={(e) => e.currentTarget.error?.code === 4 && setFailed(true)}
         />
       </div>
       {video.caption && <figcaption>{video.caption}</figcaption>}

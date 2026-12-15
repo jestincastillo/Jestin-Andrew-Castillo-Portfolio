@@ -580,10 +580,13 @@ section[id] {
   object-fit: cover;
 }
 
+/* Same look as the gallery captions on project pages. */
 .hero__photo-caption {
   margin-top: 12px;
   text-align: center;
-  color: var(--text-3);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-2);
 }
 
 /* Quick facts under the hero, as open text columns. */

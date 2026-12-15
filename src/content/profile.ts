@@ -55,6 +55,8 @@ export const profile = {
    * works best. Until the file exists, the spot stays hidden on the live site.
    */
   photo: 'profile.jpg',
+  /** Small caption under the headshot. Leave as '' to show none. */
+  photoCaption: 'Baja SAE, Ohio 2026',
 
   /** Skills shown on the home page. Add, remove, or rename groups freely. */
   skills: [

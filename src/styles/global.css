@@ -580,6 +580,12 @@ section[id] {
   object-fit: cover;
 }
 
+.hero__photo-caption {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--text-3);
+}
+
 /* Quick facts under the hero, as open text columns. */
 .specstrip {
   display: flex;

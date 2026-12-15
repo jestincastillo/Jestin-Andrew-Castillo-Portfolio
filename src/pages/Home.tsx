@@ -35,8 +35,9 @@ export default function Home({ section }: { section?: HomeSection }) {
   return (
     <>
       <Hero />
-      <Projects />
       <Experience />
+      <Leadership />
+      <Projects />
       <Skills />
       <Contact />
     </>
@@ -116,22 +117,28 @@ function Projects() {
 }
 
 function Experience() {
-  const leadership = getLeadership()
-
   return (
     <section id="experience" className="band section">
       <div className="shell">
         <SectionHead title="Experience" />
-
-        <p className="subhead label">Industry</p>
         <div className="entries">
           {industryExperience.map((project) => (
             <ProjectRow key={project.id} project={project} />
           ))}
         </div>
         {industryMoreNote && <p className="morenote label">{industryMoreNote}</p>}
+      </div>
+    </section>
+  )
+}
 
-        <p className="subhead label">Leadership</p>
+function Leadership() {
+  const leadership = getLeadership()
+
+  return (
+    <section id="leadership" className="band section">
+      <div className="shell">
+        <SectionHead title="Leadership" />
         <div className="entries">
           {leadership.map(({ project, points }) => (
             <EntryRow

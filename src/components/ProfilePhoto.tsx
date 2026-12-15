@@ -32,6 +32,7 @@ export default function ProfilePhoto() {
           </button>
         )}
       </div>
+      {profile.photoCaption && <figcaption className="hero__photo-caption label">{profile.photoCaption}</figcaption>}
 
       {open && (
         <Lightbox

@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="shell footer__inner">
         <p className="label">
-          © {new Date().getFullYear()} {profile.name} // {profile.location}
+          © {new Date().getFullYear()} {profile.name} · {profile.location}
         </p>
         <div className="footer__links">
           <a href={`mailto:${profile.email}`} className="label-link">

@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead'
 import { getLeadership } from '../content/about'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, industryMoreNote, projectsMoreNote } from '../content/projects'
-import { briefSummary, firstSentences, projectIndex, projectYear } from '../lib/format'
+import { briefSummary, firstSentences, projectYear } from '../lib/format'
 import { projectPath } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Project } from '../types'
@@ -49,11 +49,9 @@ function Hero() {
       <div className="shell">
         <div className="hero__grid">
           <div className="hero__main">
-            <p className="hero__status label">
-              <span className="dot" aria-hidden="true" /> {profile.statusLine}
-            </p>
-            <p className="hero__name">{profile.name}</p>
-            <h1 className="hero__headline">{profile.headline}</h1>
+            <p className="hero__status label">{profile.statusLine}</p>
+            <h1 className="hero__name">{profile.name}</h1>
+            <p className="hero__headline">{profile.headline}</p>
             <p className="hero__summary">{profile.intro}</p>
             <p className="hero__meta label">{profile.title}</p>
             <div className="hero__actions">
@@ -86,7 +84,6 @@ function Hero() {
 function ProjectRow({ project }: { project: Project }) {
   return (
     <EntryRow
-      index={projectIndex(project)}
       dates={projectYear(project.timeline)}
       org={project.org}
       title={project.title}
@@ -105,13 +102,13 @@ function Projects() {
   return (
     <section id="projects" className="band section">
       <div className="shell">
-        <SectionHead num="01" title="Projects" meta={`${designProjects.length} entries`} />
+        <SectionHead title="Projects" meta={`${designProjects.length} projects`} />
         <div className="entries">
           {designProjects.map((project) => (
             <ProjectRow key={project.id} project={project} />
           ))}
         </div>
-        {projectsMoreNote && <p className="morenote label">// {projectsMoreNote}</p>}
+        {projectsMoreNote && <p className="morenote label">{projectsMoreNote}</p>}
       </div>
     </section>
   )
@@ -123,7 +120,7 @@ function Experience() {
   return (
     <section id="experience" className="band section">
       <div className="shell">
-        <SectionHead num="02" title="Experience" meta={`${industryExperience.length} industry // ${leadership.length} leadership`} />
+        <SectionHead title="Experience" />
 
         <p className="subhead label">Industry</p>
         <div className="entries">
@@ -131,7 +128,7 @@ function Experience() {
             <ProjectRow key={project.id} project={project} />
           ))}
         </div>
-        {industryMoreNote && <p className="morenote label">// {industryMoreNote}</p>}
+        {industryMoreNote && <p className="morenote label">{industryMoreNote}</p>}
 
         <p className="subhead label">Leadership</p>
         <div className="entries">
@@ -155,7 +152,7 @@ function Skills() {
   return (
     <section id="skills" className="band section">
       <div className="shell">
-        <SectionHead num="03" title="Skills" meta={`${profile.skills.length} groups`} />
+        <SectionHead title="Skills" />
         {profile.bio.map((paragraph, i) => (
           <p key={i} className="lede">
             {paragraph}
@@ -202,7 +199,7 @@ function Contact() {
   return (
     <section id="contact" className="band section">
       <div className="shell">
-        <SectionHead num="04" title="Contact" meta="Open to internship, co-op & research" />
+        <SectionHead title="Contact" meta="Open to internship, co-op & research" />
         <p className="lede">
           I'm happy to discuss engineering projects, internships, or anything on this site. Email is the best way to reach me.
         </p>

@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <section className="band">
       <div className="shell">
-        <SectionHead num="404" title="Not found" />
+        <SectionHead title="Page not found" meta="404" />
         <div className="notfound">
           <h1 className="dossier__title">That page doesn't exist.</h1>
           <p className="lede">It may have moved. Head back to the index.</p>

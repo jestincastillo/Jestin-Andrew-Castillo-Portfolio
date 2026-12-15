@@ -4,7 +4,7 @@ import type { ProjectMetric } from '../types'
 export default function MetricsStrip({ metrics, large = false }: { metrics?: ProjectMetric[]; large?: boolean }) {
   if (!metrics || metrics.length === 0) return null
   return (
-    <dl className={`metrics ${large ? 'metrics--large' : ''}`} style={{ gridTemplateColumns: `repeat(${metrics.length}, minmax(0, 1fr))` }}>
+    <dl className={`metrics ${large ? 'metrics--large' : ''}`}>
       {metrics.map((m) => (
         <div key={m.label} className="metrics__cell">
           <dt className="label">{m.label}</dt>

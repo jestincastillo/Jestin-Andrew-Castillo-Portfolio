@@ -3,7 +3,7 @@
 Guidance for AI coding agents (Codex, Claude, etc.) working in this repo.
 
 ## What this is
-Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, React Router v6, plain CSS with custom properties. Design: "mission control meets hardware datasheet" (dark monochrome, hairline grid, monospace telemetry labels). It deploys to GitHub Pages through `.github/workflows/deploy.yml` on every push to `main`. It is a separate repo from version 1; never push this code to the v1 repo.
+Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, React Router v6, plain CSS with custom properties. Design: open, dark and personal (dark palette, generous whitespace, Calibri labels, no boxes or grid frames). It deploys to GitHub Pages through `.github/workflows/deploy.yml` on every push to `main`. It is a separate repo from version 1; never push this code to the v1 repo.
 
 ## Commands
 - `npm install`: install dependencies
@@ -13,12 +13,12 @@ Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, Rea
 
 ## Where things live
 - `src/content/profile.ts`: name, headline, status line, quick-spec strip, bio, contact links, skills, resume and photo paths
-- `src/content/about.ts`: leadership entries (shown in 02 // Experience)
+- `src/content/about.ts`: leadership entries (shown under Experience and on each case study)
 - `src/content/projects/*.ts`: one file per project; each default-exports an object that `satisfies Project`, including `metrics` (2–3 hard numbers) and `materials`
 - `src/content/projects/index.ts`: ordered project list, plus `designProjects`, `industryExperience`, and the "More to come…" notes
 - A project with `category: 'industry'` appears under Experience with its page at `/experience/<id>`; all others are Projects at `/projects/<id>`. Build links with `projectPath()` from `src/lib/paths.ts`.
 - `src/types.ts`: content types (`Project`, `ProjectSection`, `ProjectMetric`, `DossierPhase`, ...)
-- `src/lib/format.ts`: card index (`PRJ // 01`), year range, and which dossier part (01–04) a section belongs to
+- `src/lib/format.ts`: year range, short summaries, and which case-study part a section belongs to
 - `src/pages/`: `Home` (the single scrolling page), `ProjectDetail` (dossier), `NotFound`
 - `src/components/`: `Navbar`, `EntryRow` (one home page row), `MetricsStrip` (case study pages), `SectionHead`, `Gallery`, `Lightbox`, `ZoomableImage`, `ImageFrame`, `ProfilePhoto`, `ResumeButton`, `Icon`
 - `src/styles/theme.css`: all colors, fonts and timing as CSS variables; `src/styles/global.css`: all layout and components
@@ -26,12 +26,14 @@ Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, Rea
 
 ## Design rules (keep these)
 - Colors only from `theme.css` variables. One accent (`--accent`, cobalt), used only for active states, links and status.
-- Flat surfaces separated by 1px `--line` hairlines. `border-radius: 0` everywhere. No gradients, drop shadows, glows, or rounded cards.
-- Metadata labels use the `.label` class (mono, 0.72rem, uppercase, 0.08em tracking).
+- **The owner's name is the largest text on the home page.** The headline/tagline sits below it, smaller.
+- **No boxes or grid frames.** Open dark space, generous spacing, and a single 1px `--line` divider only where it helps (between entries, under the navbar). No gradients, drop shadows, or glows.
+- **Never use `//` as a separator and never number sections, nav links, or labels (no `01`, `02`, ...).** Use plain words; use `·` or `—` if a separator is needed.
+- **Labels and metadata use Calibri** via `--font-label` (`'Calibri', 'Carlito', sans-serif`) and the `.label` class. Headings and body use Inter (`--font-sans`).
 - Motion: `var(--dur)` (200ms) with `var(--ease)`. No springs, particles, or scroll-jacking.
 - Grids collapse to single columns on small screens.
 - **The home page stays high-level.** Each item shows only org, title, role, dates, a 1–2 sentence summary (`brief`, or the first sentence of `summary`), at most 2 metrics, at most 3 tools as plain text, and a "View case study" link. Everything else (full bullets, CAD/FEA notes, media, all metrics) belongs on the case study page.
-- Prefer open space and single hairline dividers between entries over boxes inside boxes. Sections get 80–120px vertical padding; body text stays around 65–72ch wide at line-height ~1.7.
+- Sections get roughly 96–160px vertical padding; body text stays around 62–68ch wide at line-height ~1.75.
 
 ## Content conventions
 - **Content stays in `src/content/`.** Never hard-code project text in components.

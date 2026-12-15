@@ -1,13 +1,4 @@
-import { designProjects, industryExperience } from '../content/projects'
 import type { DossierPhase, Project, ProjectSection } from '../types'
-
-/** "PRJ // 01" for design projects, "EXP // 01" for industry experience. */
-export function projectIndex(project: Project) {
-  const isIndustry = project.category === 'industry'
-  const list = isIndustry ? industryExperience : designProjects
-  const n = String(list.findIndex((p) => p.id === project.id) + 1).padStart(2, '0')
-  return `${isIndustry ? 'EXP' : 'PRJ'} // ${n}`
-}
 
 /**
  * Short year range from a timeline string:

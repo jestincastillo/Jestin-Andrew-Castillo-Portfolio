@@ -28,14 +28,16 @@
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  /* Labels, status line, navigation, metadata: Calibri (Carlito is a free
+     look-alike, loaded from Google Fonts for devices without Calibri). */
+  --font-label: 'Calibri', 'Carlito', sans-serif;
 
   /* Motion: fast and mechanical, no bounce */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 200ms;
 
   /* Layout */
-  --max: 1320px;
+  --max: 1240px;
   --nav-h: 56px;
   --pad: 32px;
 

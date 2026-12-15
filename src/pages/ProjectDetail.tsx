@@ -5,7 +5,7 @@ import ImageFrame from '../components/ImageFrame'
 import MetricsStrip from '../components/MetricsStrip'
 import { about } from '../content/about'
 import { designProjects, getProject, industryExperience } from '../content/projects'
-import { PHASES, projectCategory, projectIndex, projectYear, sectionPhase } from '../lib/format'
+import { PHASES, projectCategory, projectYear, sectionPhase } from '../lib/format'
 import { projectPath } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Project, ProjectSection } from '../types'
@@ -72,9 +72,8 @@ function Dossier({ project }: { project: Project }) {
       <div className="shell">
         <div className="dossier__crumbs label">
           <Link to={isIndustry ? '/experience' : '/projects'} className="label-link">
-            &lt;- Index
+            &larr; {isIndustry ? 'All experience' : 'All projects'}
           </Link>
-          <span>{projectIndex(project)}</span>
           <span>{projectCategory(project)}</span>
           <span>{projectYear(project.timeline)}</span>
           {project.status && <span className="status">{project.status}</span>}
@@ -117,7 +116,7 @@ function Dossier({ project }: { project: Project }) {
                     className={active === 'phase-role' ? 'is-active' : ''}
                     onClick={() => document.getElementById('phase-role')?.scrollIntoView({ block: 'start' })}
                   >
-                    <span className="spec__toc-num">00</span> Role &amp; Responsibilities
+                    Role &amp; Responsibilities
                   </button>
                 </li>
               )}
@@ -128,7 +127,7 @@ function Dossier({ project }: { project: Project }) {
                     className={active === `phase-${phase.id}` ? 'is-active' : ''}
                     onClick={() => document.getElementById(`phase-${phase.id}`)?.scrollIntoView({ block: 'start' })}
                   >
-                    <span className="spec__toc-num">{phase.num}</span> {phase.title}
+                    {phase.title}
                   </button>
                 </li>
               ))}
@@ -148,9 +147,7 @@ function Dossier({ project }: { project: Project }) {
           <div className="dossier__main">
             {hasRole && (
               <section id="phase-role" className="phase">
-                <h2 className="phase__head label">
-                  <span className="phase__num">00 //</span> Role &amp; Responsibilities
-                </h2>
+                <h2 className="phase__head">Role &amp; Responsibilities</h2>
                 <div className="dsec">
                   <h3 className="dsec__title">{project.role.trim()}</h3>
                   <ul className="ticks">
@@ -164,9 +161,7 @@ function Dossier({ project }: { project: Project }) {
 
             {phases.map((phase) => (
               <section key={phase.id} id={`phase-${phase.id}`} className="phase">
-                <h2 className="phase__head label">
-                  <span className="phase__num">{phase.num} //</span> {phase.title}
-                </h2>
+                <h2 className="phase__head">{phase.title}</h2>
 
                 {phase.id === 'outcomes' && highlights.length > 0 && (
                   <ul className="ticks ticks--outcomes">
@@ -177,7 +172,7 @@ function Dossier({ project }: { project: Project }) {
                 )}
 
                 {phase.sections.map((section, j) => (
-                  <Section key={`${section.title}-${j}`} section={section} fig={`${Number(phase.num)}.${j + 1}`} />
+                  <Section key={`${section.title}-${j}`} section={section} />
                 ))}
               </section>
             ))}
@@ -187,11 +182,11 @@ function Dossier({ project }: { project: Project }) {
         {prev && next && (
           <nav className="pager" aria-label="More projects">
             <Link to={projectPath(prev)} className="pager__cell">
-              <span className="label">&lt;- Previous // {projectIndex(prev)}</span>
+              <span className="label">&larr; Previous</span>
               <span className="pager__name">{prev.title}</span>
             </Link>
             <Link to={projectPath(next)} className="pager__cell pager__cell--next">
-              <span className="label">Next // {projectIndex(next)} -&gt;</span>
+              <span className="label">Next &rarr;</span>
               <span className="pager__name">{next.title}</span>
             </Link>
           </nav>
@@ -201,7 +196,7 @@ function Dossier({ project }: { project: Project }) {
   )
 }
 
-function Section({ section, fig, sub = false }: { section: ProjectSection; fig: string; sub?: boolean }) {
+function Section({ section, sub = false }: { section: ProjectSection; sub?: boolean }) {
   // Skip blank paragraphs like '' so they don't leave an empty gap.
   const paragraphs = section.paragraphs?.filter((p) => p.trim() !== '') ?? []
   const Heading = sub ? 'h4' : 'h3'
@@ -209,7 +204,6 @@ function Section({ section, fig, sub = false }: { section: ProjectSection; fig: 
   return (
     <div className={sub ? 'dsub' : 'dsec'}>
       <Heading className="dsec__title">
-        <span className="dsec__ref label">{fig}</span>
         {section.title}
         {section.status && <span className="status">{section.status}</span>}
       </Heading>
@@ -224,10 +218,10 @@ function Section({ section, fig, sub = false }: { section: ProjectSection; fig: 
         </ul>
       )}
       {section.images && section.images.length > 0 && (
-        <Gallery images={section.images} columns={section.columns} centered={section.centered} figPrefix={fig} />
+        <Gallery images={section.images} columns={section.columns} centered={section.centered} />
       )}
       {section.subsections?.map((subsection, k) => (
-        <Section key={`${subsection.title}-${k}`} section={subsection} fig={`${fig}.${k + 1}`} sub />
+        <Section key={`${subsection.title}-${k}`} section={subsection} sub />
       ))}
     </div>
   )

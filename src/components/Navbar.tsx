@@ -12,13 +12,6 @@ const LINKS = [
   { to: '/contact', label: 'Contact' },
 ]
 
-/** Initials for the monogram, e.g. "Jestin Andrew Castillo" → "JAC". */
-const monogram = profile.name
-  .split(/\s+/)
-  .map((w) => w[0])
-  .join('')
-  .toUpperCase()
-
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
@@ -33,27 +26,26 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  // A project page counts as being inside its section, e.g. /projects/x → PROJECTS.
+  // A project page counts as being inside its section, e.g. /projects/x → Projects.
   const linkClass = (to: string) => () => `nav__link ${pathname === to || pathname.startsWith(`${to}/`) ? 'is-active' : ''}`
 
-  const links = LINKS.map((link, i) => (
+  const links = LINKS.map((link) => (
     <NavLink key={link.to} to={link.to} className={linkClass(link.to)}>
-      <span className="nav__num">{String(i + 1).padStart(2, '0')} //</span> {link.label}
+      {link.label}
     </NavLink>
   ))
 
   const resumeLink = resume.available ? (
     <a href={resume.url} download={resume.fileName} className="nav__resume">
-      Resume <span className="nav__resume-tag">[PDF]</span>
+      Resume [PDF]
     </a>
   ) : null
 
   return (
     <header className="nav">
       <div className="shell nav__inner">
-        <Link to="/" className="nav__brand" aria-label={`${profile.name}, home`}>
-          <span className="nav__mono">{monogram}</span>
-          <span className="nav__name">{profile.name}</span>
+        <Link to="/" className="nav__brand">
+          {profile.name}
         </Link>
 
         <nav className="nav__links" aria-label="Main">
@@ -74,7 +66,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" className="nav__mobile" aria-label="Mobile">
+        <nav id="mobile-menu" className="nav__mobile shell" aria-label="Mobile">
           {links}
           {resumeLink}
         </nav>

@@ -13,8 +13,8 @@ export const profile = {
   /** One line used in the browser tab and footer. */
   tagline: 'Design, analysis, and hands-on builds.',
 
-  /** Small monospace status line at the very top of the home page. */
-  statusLine: 'Mechanical Engineering // Hardware & Prototyping',
+  /** Small status line at the very top of the home page. */
+  statusLine: 'Mechanical Engineering — Hardware & Prototyping',
 
   /** The strip of key facts along the bottom of the home page hero. */
   quickSpecs: [

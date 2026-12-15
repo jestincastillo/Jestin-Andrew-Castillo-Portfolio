@@ -1,15 +1,17 @@
 > [!NOTE]
 > **Disclaimer:** The code for this website was built with the help of AI. All of the written content and images on the site were created by me, Jestin Andrew Castillo.
 
-# Jestin Andrew Castillo · Engineering Portfolio (v2)
+# Jestin Andrew Castillo · Engineering Portfolio (V2)
 
-**Version 2** of my portfolio: a dark, spec-sheet style redesign. Version 1 (the original light design) lives in its own repo and is unaffected by this one: https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio/
+**Live site:** https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio/
+
+**Version 2** of my portfolio: a dark redesign. Version 1 (the original light design) is archived in its own repo: https://github.com/jestincastillo/Jestin-Andrew-Castillo-Portfolio-V1 (live at https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio-V1/).
 
 A personal engineering portfolio built with **React 18 + TypeScript + Vite**, deployed free on **GitHub Pages** through GitHub Actions.
 
-- `/`: one scrolling page: hero, 01 // Projects, 02 // Experience, 03 // Skills, 04 // Contact
+- `/`: one scrolling page: intro, Experience, Leadership, Projects, Skills, Contact
 - `/projects`, `/experience`, `/skills`, `/contact`: the same page, scrolled to that section
-- `/projects/<id>` and `/experience/<id>`: a project dossier (01 Objective & Constraints, 02 Architecture & Design, 03 Analysis & Validation, 04 Quantified Outcomes) with a spec sidebar
+- `/projects/<id>` and `/experience/<id>`: a case study page (Objective & Constraints, Architecture & Design, Analysis & Validation, Outcomes) with a spec sidebar
 
 **Project metrics:** the numbers on each card come from `metrics` in that project's file in `src/content/projects/`. Edit them there.
 

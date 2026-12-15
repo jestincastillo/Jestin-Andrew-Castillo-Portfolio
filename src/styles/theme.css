@@ -1,30 +1,30 @@
 /* ───────────────────────────────────────────────────────────────────────────
-   DESIGN TOKENS: deep navy (#050327) with one restrained accent.
+   DESIGN TOKENS: near-black indigo (#060410) with one restrained accent.
    Every color, font and timing on the site comes from here.
    ─────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Surfaces: all tuned to the #050327 page background */
-  --bg: #050327; /* page background, every page */
-  --surface: #0c0a38; /* slightly lifted (buttons, lightbox controls) */
-  --surface-hover: #141148; /* hover / active */
-  --media: #0a0833; /* behind images while they load or letterbox */
+  /* Surfaces: all tuned to the #060410 page background */
+  --bg: #060410; /* page background, every page */
+  --surface: #0f0c1e; /* slightly lifted (buttons, lightbox controls) */
+  --surface-hover: #17132b; /* hover / active */
+  --media: #0b0918; /* behind images while they load or letterbox */
 
   /* Hairlines */
-  --line: #211e55;
+  --line: #211d35;
 
-  /* Text: soft whites and lavender-greys that read well on navy */
-  --text: #f3f4fb; /* primary */
-  --text-2: #aab0cc; /* body */
-  --text-3: #7c82a8; /* metadata and labels */
+  /* Text: soft whites and cool greys that read well on near-black */
+  --text: #f3f3f8; /* primary */
+  --text-2: #a9abc0; /* body */
+  --text-3: #7a7c94; /* metadata and labels */
 
   /* The one accent: active states, links, status indicators only */
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
   --accent-ink: #ffffff;
 
-  --overlay: rgba(5, 3, 39, 0.96);
-  --nav-bg: rgba(5, 3, 39, 0.85);
+  --overlay: rgba(6, 4, 16, 0.96);
+  --nav-bg: rgba(6, 4, 16, 0.85);
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

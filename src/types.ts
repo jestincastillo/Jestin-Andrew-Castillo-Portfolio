@@ -15,6 +15,14 @@ export interface ProjectImage {
   alt?: string
 }
 
+export interface ProjectVideo {
+  /** Path inside public/, e.g. "videos/baja/ohio-endurance-30s.mp4". MP4 (H.264) plays everywhere. */
+  src: string
+  /** Optional still image shown before the video loads, path inside public/images/. */
+  poster?: string
+  caption?: string
+}
+
 export interface ProjectSection {
   /** Section heading. Also appears in the "On this page" sidebar. */
   title: string
@@ -24,6 +32,8 @@ export interface ProjectSection {
   bullets?: string[]
   /** Optional pictures shown after the text. */
   images?: ProjectImage[]
+  /** Optional short video clip shown after the text, before the pictures. */
+  video?: ProjectVideo
   /** How many images per row on desktop (defaults to 1 for a single image, otherwise 2). */
   columns?: 1 | 2 | 3
   /** true = center the images and their captions (a leftover image on the last row sits in the middle). */

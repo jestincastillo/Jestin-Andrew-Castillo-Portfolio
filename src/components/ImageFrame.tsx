@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { imageUrl } from '../lib/paths'
+import { useInView } from '../lib/useInView'
 import type { ProjectImage } from '../types'
 import Icon from './Icon'
 
 interface ImageFrameProps {
   image?: ProjectImage
   /**
-   * cover   – fills a fixed-shape box, cropping edges (cards)
+   * cover   – fills a fixed-shape box, cropping edges
    * contain – fits inside a fixed-shape box without cropping (image grids)
    * natural – keeps the picture's own shape (single large images)
    */
@@ -15,30 +16,53 @@ interface ImageFrameProps {
   /** If given, clicking the image calls this (used to open the lightbox). */
   onOpen?: () => void
   eager?: boolean
+  /** A second view that crossfades in on hover (mouse only), e.g. a CAD render behind a photo. */
+  altImage?: ProjectImage
 }
 
 /**
- * Shows an image, or a placeholder box if the image hasn't been added yet.
- * While running locally (npm run dev) the placeholder shows exactly which file
- * path it's looking for.
+ * Shows an image (fading and drifting into place when it scrolls into view),
+ * or a placeholder box if the image hasn't been added yet. While running
+ * locally (npm run dev) the placeholder shows exactly which file path it's looking for.
  */
-export default function ImageFrame({ image, fit = 'natural', className = '', onOpen, eager }: ImageFrameProps) {
+export default function ImageFrame({ image, fit = 'natural', className = '', onOpen, eager, altImage }: ImageFrameProps) {
   const src = image?.src ? imageUrl(image.src) : ''
+  const altSrc = altImage?.src ? imageUrl(altImage.src) : ''
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const [altFailed, setAltFailed] = useState(false)
+  const [ref, inView] = useInView<HTMLDivElement>()
   const missing = !src || failedSrc === src
+  const showAlt = !missing && altSrc && !altFailed
 
   const img = !missing && (
-    <img
-      src={src}
-      alt={image?.alt ?? image?.caption ?? ''}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      onError={() => setFailedSrc(src)}
-    />
+    <>
+      <img
+        className="frame__img"
+        src={src}
+        alt={image?.alt ?? image?.caption ?? ''}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        onError={() => setFailedSrc(src)}
+      />
+      {showAlt && (
+        <img
+          className="frame__img frame__img--alt"
+          src={altSrc}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          onError={() => setAltFailed(true)}
+        />
+      )}
+    </>
   )
 
   return (
-    <div className={`frame frame--${fit} ${missing ? 'frame--missing' : ''} ${className}`}>
+    <div
+      ref={ref}
+      className={`frame reveal frame--${fit}${missing ? 'frame--missing' : ''} ${showAlt ? 'frame--swap' : ''} ${inView ? 'is-in' : ''} ${className}`}
+    >
       {missing ? (
         <Placeholder src={image?.src} />
       ) : onOpen ? (

@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead'
 import { getLeadership } from '../content/about'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, industryMoreNote, projectsMoreNote } from '../content/projects'
-import { briefSummary, firstSentences, projectYear } from '../lib/format'
+import { briefSummary, firstSentences, projectYear, secondaryImage } from '../lib/format'
 import { projectPath } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Project } from '../types'
@@ -93,6 +93,7 @@ function ProjectRow({ project }: { project: Project }) {
       metrics={project.metrics}
       tools={project.tools && project.tools.length > 0 ? project.tools : project.tags}
       image={project.cover}
+      altImage={secondaryImage(project)}
       to={projectPath(project)}
     />
   )

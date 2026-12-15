@@ -10,8 +10,10 @@
   box-sizing: border-box;
 }
 
+/* The navy also fills the area past the page edges (overscroll / rubber-band). */
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
 }
 
 body {
@@ -342,13 +344,6 @@ section[id] {
   aspect-ratio: 4 / 3;
 }
 
-.entry__media img {
-  transition: transform 300ms ease;
-}
-
-.entry:hover .entry__media img {
-  transform: scale(1.02);
-}
 
 .morenote {
   margin: 0;
@@ -732,6 +727,103 @@ section[id] {
   color: var(--text-2);
   text-transform: none;
   overflow-wrap: anywhere;
+}
+
+/* ── Image motion ───────────────────────────────────────────────────────── */
+
+/* Entrance: images fade in and drift up slightly the first time they scroll
+   into view (the .is-in class is added by ImageFrame / VideoClip). */
+.reveal,
+.clip {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  transition: opacity 700ms var(--ease), transform 900ms var(--ease);
+}
+
+.reveal.is-in,
+.clip.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover: a gentle zoom inside the frame (the frame itself stays put). */
+.frame__img {
+  transition: transform 700ms var(--ease), opacity 500ms var(--ease);
+}
+
+.frame__button:hover .frame__img,
+.frame__button:focus-visible .frame__img,
+.entry:hover .frame__img {
+  transform: scale(1.04);
+}
+
+/* Hover crossfade: a second view of the project fades in over the first.
+   Mouse only; touch screens keep the first image. */
+.frame--swap .frame__img--alt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.frame--cover.frame--swap .frame__img--alt {
+  object-fit: cover;
+}
+
+@media (hover: hover) {
+  .entry:hover .frame--swap .frame__img--alt,
+  .frame--swap:hover .frame__img--alt {
+    opacity: 1;
+  }
+
+  .entry:hover .frame--swap .frame__img:not(.frame__img--alt),
+  .frame--swap:hover .frame__img:not(.frame__img--alt) {
+    opacity: 0;
+  }
+}
+
+/* Ambient: your hero photo drifts very slowly (a restrained Ken Burns pan). */
+.hero__photo-frame img {
+  transform-origin: 55% 40%;
+  animation: slow-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes slow-drift {
+  from {
+    transform: scale(1.02) translate(0, 0);
+  }
+  to {
+    transform: scale(1.09) translate(-1.5%, -1%);
+  }
+}
+
+/* Video clip */
+.clip {
+  margin: 32px 0 40px;
+}
+
+.clip__frame {
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--media);
+  aspect-ratio: 16 / 9;
+}
+
+.clip video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--media);
+}
+
+.clip figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-2);
 }
 
 /* ── Gallery ────────────────────────────────────────────────────────────── */
@@ -1247,11 +1339,22 @@ section[id] {
   border: 0;
 }
 
+/* Reduced motion: everything is simply shown, still and static. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal,
+  .clip {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .frame__img {
+    transform: none !important;
   }
 }

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Gallery from '../components/Gallery'
 import ImageFrame from '../components/ImageFrame'
 import MetricsStrip from '../components/MetricsStrip'
+import VideoClip from '../components/VideoClip'
 import { about } from '../content/about'
 import { designProjects, getProject, industryExperience } from '../content/projects'
 import { PHASES, projectCategory, projectYear, sectionPhase } from '../lib/format'
@@ -217,6 +218,7 @@ function Section({ section, sub = false }: { section: ProjectSection; sub?: bool
           ))}
         </ul>
       )}
+      {section.video && <VideoClip video={section.video} />}
       {section.images && section.images.length > 0 && (
         <Gallery images={section.images} columns={section.columns} centered={section.centered} />
       )}

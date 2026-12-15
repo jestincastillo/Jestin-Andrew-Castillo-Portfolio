@@ -1,4 +1,4 @@
-import type { DossierPhase, Project, ProjectSection } from '../types'
+import type { DossierPhase, Project, ProjectImage, ProjectSection } from '../types'
 
 /**
  * Short year range from a timeline string:
@@ -29,6 +29,21 @@ export function firstSentences(text: string) {
 /** The home page summary for a project: its `brief`, or the start of its summary. */
 export function briefSummary(project: Project) {
   return project.brief ?? firstSentences(project.summary)
+}
+
+/**
+ * A second view of the project for the hover crossfade on the home page: the
+ * first picture in its sections that isn't the cover image.
+ */
+export function secondaryImage(project: Project) {
+  const walk = (sections: ProjectSection[]): ProjectImage | undefined => {
+    for (const section of sections) {
+      const found = section.images?.find((img) => img.src !== project.cover?.src) ?? (section.subsections && walk(section.subsections))
+      if (found) return found
+    }
+    return undefined
+  }
+  return walk(project.sections)
 }
 
 /** The first tag, used as the card's category label. */

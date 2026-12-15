@@ -17,6 +17,8 @@ interface EntryRowProps {
   /** At most three are shown, as plain mono text. */
   tools?: string[]
   image?: ProjectImage
+  /** Optional second view that crossfades in when hovering the image. */
+  altImage?: ProjectImage
   /** The case study page this row links to. */
   to: string
 }
@@ -25,7 +27,7 @@ interface EntryRowProps {
  * One open, unboxed row on the home page: just the essentials and a link to the
  * full case study. All deeper detail lives on the case study page.
  */
-export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, to }: EntryRowProps) {
+export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, to }: EntryRowProps) {
   const shownMetrics = metrics?.slice(0, 2) ?? []
   const shownTools = tools?.slice(0, 3) ?? []
 
@@ -68,7 +70,7 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
 
       {image && (
         <Link to={to} className="entry__media" tabIndex={-1} aria-hidden="true">
-          <ImageFrame image={image} fit="contain" />
+          <ImageFrame image={image} altImage={altImage} fit="contain" />
         </Link>
       )}
     </article>

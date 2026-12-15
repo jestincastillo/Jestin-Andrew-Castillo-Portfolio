@@ -1,30 +1,30 @@
 /* ───────────────────────────────────────────────────────────────────────────
-   DESIGN TOKENS: strict dark monochrome, one restrained accent.
+   DESIGN TOKENS: deep navy (#050327) with one restrained accent.
    Every color, font and timing on the site comes from here.
    ─────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Surfaces */
-  --bg: #0a0c0f; /* deep obsidian */
-  --surface: #111419; /* cards, lifted slate */
-  --surface-hover: #171b22; /* hover / active */
-  --media: #0d1014; /* behind images */
+  /* Surfaces: all tuned to the #050327 page background */
+  --bg: #050327; /* page background, every page */
+  --surface: #0c0a38; /* slightly lifted (buttons, lightbox controls) */
+  --surface-hover: #141148; /* hover / active */
+  --media: #0a0833; /* behind images while they load or letterbox */
 
   /* Hairlines */
-  --line: #222730;
+  --line: #211e55;
 
-  /* Text */
-  --text: #f3f5f8; /* primary, crisp off-white */
-  --text-2: #9aa4b2; /* body, muted technical slate */
-  --text-3: #636e7e; /* metadata and labels */
+  /* Text: soft whites and lavender-greys that read well on navy */
+  --text: #f3f4fb; /* primary */
+  --text-2: #aab0cc; /* body */
+  --text-3: #7c82a8; /* metadata and labels */
 
   /* The one accent: active states, links, status indicators only */
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
   --accent-ink: #ffffff;
 
-  --overlay: rgba(10, 12, 15, 0.96);
-  --nav-bg: rgba(10, 12, 15, 0.85);
+  --overlay: rgba(5, 3, 39, 0.96);
+  --nav-bg: rgba(5, 3, 39, 0.85);
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

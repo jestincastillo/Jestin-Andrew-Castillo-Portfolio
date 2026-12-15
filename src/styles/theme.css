@@ -1,0 +1,34 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   COLORS
+   Every color on the site comes from these variables. Change a value here and
+   it updates everywhere. The site uses one clean white theme.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #ffffff;
+  --bg-raised: #f5f7fa;
+  --surface: #fafbfc;
+  --surface-hover: #f1f4f8;
+  --border: #e2e6eb;
+  --border-strong: #c8d0d9;
+
+  --heading: #141c26;
+  --text: #2a3441;
+  --text-muted: #566273;
+  --text-faint: #7b8595;
+
+  --accent: #1d65a8;
+  --accent-hover: #164f86;
+  --accent-ink: #ffffff; /* text on top of an accent-colored button */
+  --accent-soft: rgba(29, 101, 168, 0.08);
+
+  --status: #8a5a06; /* "In Progress" labels */
+  --status-soft: rgba(176, 116, 10, 0.08);
+  --status-border: rgba(176, 116, 10, 0.3);
+
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --grid-line: rgba(20, 40, 70, 0.05);
+  --shadow: 0 10px 30px rgba(20, 30, 50, 0.08);
+  --overlay: rgba(14, 20, 28, 0.9);
+  color-scheme: light;
+}

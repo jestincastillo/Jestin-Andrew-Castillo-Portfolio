@@ -16,6 +16,12 @@ const agentic = {
   timeline: 'May – August 2026',
   tags: ['Generative AI', 'Supply Chain', 'Customer Discovery'],
   // tools: ['[Tool 1]', '[Tool 2]'],
+  // Key numbers for the card and dossier (all from the sections below).
+  metrics: [
+    { label: 'Budget cut', value: '10.2%' },
+    { label: 'Lead time cut', value: '10 days' },
+    { label: 'Teams interviewed', value: '5' },
+  ],
   cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
 
   // highlights: ['[Key outcome #1]', '[Key outcome #2]'],

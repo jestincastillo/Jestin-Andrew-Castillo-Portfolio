@@ -1,15 +1,13 @@
-import { AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
 import { profile } from '../content/profile'
 import { imageUrl } from '../lib/paths'
 import Icon from './Icon'
 import Lightbox from './Lightbox'
-import Reveal from './Reveal'
 
 /**
- * Your headshot on the home and About Me pages. Clicking it opens it full-screen.
- * If the photo file hasn't been added yet, the live site simply leaves the spot
- * out; while running locally (npm run dev) it shows where to put the file.
+ * Your headshot in the hero, framed like a figure on a spec sheet. Clicking it
+ * opens it full-screen. If the photo file hasn't been added yet, the live site
+ * leaves the spot out; while running locally it shows where to put the file.
  */
 export default function ProfilePhoto() {
   const src = profile.photo ? imageUrl(profile.photo) : ''
@@ -20,7 +18,7 @@ export default function ProfilePhoto() {
   if (missing && !import.meta.env.DEV) return null
 
   return (
-    <Reveal className="hero__photo" delay={0.1}>
+    <figure className="hero__photo">
       <div className={`frame hero__photo-frame ${missing ? 'frame--missing' : ''}`}>
         {missing ? (
           <div className="frame__placeholder">
@@ -34,17 +32,16 @@ export default function ProfilePhoto() {
           </button>
         )}
       </div>
+      <figcaption className="label">FIG. 00 // {profile.name}</figcaption>
 
-      <AnimatePresence>
-        {open && (
-          <Lightbox
-            images={[{ src: profile.photo, alt: `Photo of ${profile.name}` }]}
-            index={0}
-            onClose={() => setOpen(false)}
-            onChange={() => {}}
-          />
-        )}
-      </AnimatePresence>
-    </Reveal>
+      {open && (
+        <Lightbox
+          images={[{ src: profile.photo, alt: `Photo of ${profile.name}` }]}
+          index={0}
+          onClose={() => setOpen(false)}
+          onChange={() => {}}
+        />
+      )}
+    </figure>
   )
 }

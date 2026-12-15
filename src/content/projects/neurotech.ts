@@ -15,6 +15,13 @@ const neurotech = {
   team: 'Prosthetic, Mechanical',
   tags: ['Assistive Tech', 'CAD', 'Prototyping', '3D Printing', 'User-Centered Design'],
   tools: ['SolidWorks', 'SolidWorks Simulation', '3D printing'],
+  // Key numbers for the card and dossier (all from the sections below).
+  metrics: [
+    { label: 'Axes', value: '6' },
+    { label: 'Target payload', value: '> 5 lb' },
+    { label: 'Joint tolerance', value: '0.004 in' },
+  ],
+  materials: ['3D-printed (FDM) components', 'Tendon-string finger actuation'],
   cover: { src: 'neurotech/cad-arm8.png', caption: 'Basic Forearm to Fingers Model' },
 
   /*

@@ -1,17 +1,17 @@
 > [!NOTE]
 > **Disclaimer:** The code for this website was built with the help of AI. All of the written content and images on the site were created by me, Jestin Andrew Castillo.
 
-# Jestin Andrew Castillo · Engineering Portfolio
+# Jestin Andrew Castillo · Engineering Portfolio (v2)
 
-**Live site:** https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio/
+**Version 2** of my portfolio: a dark, spec-sheet style redesign. Version 1 (the original light design) lives in its own repo and is unaffected by this one: https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio/
 
 A personal engineering portfolio built with **React 18 + TypeScript + Vite**, deployed free on **GitHub Pages** through GitHub Actions.
 
-- `/`: home (intro, industry experience, featured projects, skills)
-- `/experience/<id>`: one page per job or internship (Industry Experience menu)
-- `/projects`: all design-team projects
-- `/projects/<id>`: one page per project (sketches, CAD, FEA, results)
-- `/contact`: email, LinkedIn, GitHub
+- `/`: one scrolling page: hero, 01 // Projects, 02 // Experience, 03 // Skills, 04 // Contact
+- `/projects`, `/experience`, `/skills`, `/contact`: the same page, scrolled to that section
+- `/projects/<id>` and `/experience/<id>`: a project dossier (01 Objective & Constraints, 02 Architecture & Design, 03 Analysis & Validation, 04 Quantified Outcomes) with a spec sidebar
+
+**Project metrics:** the numbers on each card come from `metrics` in that project's file in `src/content/projects/`. Edit them there.
 
 ---
 

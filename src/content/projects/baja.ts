@@ -24,6 +24,13 @@ const baja = {
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
   tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS', 'Manual Milling'],
+  // Key numbers for the card and dossier (all from the sections below).
+  metrics: [
+    { label: 'Design load', value: '2000 N' },
+    { label: 'Assembly mass', value: '3.42 lb' },
+    { label: 'Drivers fitted', value: '4' },
+  ],
+  materials: ['Manual / CNC mill and lathe (in-house)'],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
 
   highlights: [

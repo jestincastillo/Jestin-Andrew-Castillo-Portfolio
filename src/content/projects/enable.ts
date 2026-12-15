@@ -14,6 +14,13 @@ const enable = {
   team: 'Test Hands',
   tags: ['Assistive Tech', '3D Printing', 'User-Centered Design'],
   tools: ['SolidWorks', 'Bambu Studio', 'FDM printing'],
+  // Key numbers for the card and dossier (all from the sections below).
+  metrics: [
+    { label: 'Grip test', value: '5 lb' },
+    { label: 'Wear target', value: '6 hr' },
+    { label: 'Model scale', value: '−10%' },
+  ],
+  materials: ['PETG (FDM)', 'Velcro grip pads and strap', 'Rubber bands and zip ties'],
   cover: { src: 'enable/cover.jpg', caption: 'Assembled prosthetic hand' },
 
   /*

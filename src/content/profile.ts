@@ -13,6 +13,18 @@ export const profile = {
   /** One line used in the browser tab and footer. */
   tagline: 'Design, analysis, and hands-on builds.',
 
+  /** Small monospace status line at the very top of the home page. */
+  statusLine: 'Mechanical Engineering // Hardware & Prototyping',
+
+  /** The strip of key facts along the bottom of the home page hero. */
+  quickSpecs: [
+    { label: 'Discipline', value: 'Mechanical Design' },
+    { label: 'CAD', value: 'SolidWorks · Fusion 360' },
+    { label: 'Analysis', value: 'FEA · ANSYS' },
+    { label: 'Fabrication', value: 'FDM · Machining' },
+    { label: 'Graduation', value: 'Dec 2027' },
+  ],
+
   /** Opening paragraph of the About Me page (not shown on the home page). */
   intro:
     "I'm a mechanical engineering student at The University of Texas at Austin who likes taking an idea from a rough sketch to an assembly I can hold, test, and improve upon.",

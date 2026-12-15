@@ -3,37 +3,39 @@
 Guidance for AI coding agents (Codex, Claude, etc.) working in this repo.
 
 ## What this is
-A personal engineering portfolio: React 18 + TypeScript + Vite, React Router v6, Framer Motion, plain CSS with custom properties. It deploys to GitHub Pages through `.github/workflows/deploy.yml` on every push to `main`.
+Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, React Router v6, plain CSS with custom properties. Design: "mission control meets hardware datasheet" (dark monochrome, hairline grid, monospace telemetry labels). It deploys to GitHub Pages through `.github/workflows/deploy.yml` on every push to `main`. It is a separate repo from version 1; never push this code to the v1 repo.
 
 ## Commands
 - `npm install`: install dependencies
-- `npm run dev`: local dev server at http://localhost:5173
+- `npm run dev`: local dev server
 - `npm run build`: type-check (`tsc --noEmit`) and production build into `dist/`
 - Run `npm run build` before finishing any change. It must pass with no TypeScript errors.
 
 ## Where things live
-- `src/content/profile.ts`: name, bio, contact links, skills, resume path
-- `src/content/projects/*.ts`: one file per project; each default-exports an object that `satisfies Project`
-- `src/content/projects/index.ts`: ordered list of projects (controls order everywhere, including the navbar dropdowns), plus `designProjects`, `industryExperience`, and the `industryMoreNote` text
-- A project with `category: 'industry'` appears in the Industry Experience menu and home section, with its page at `/experience/<id>`; all others appear under Projects at `/projects/<id>`. Build links with `projectPath()` from `src/lib/paths.ts`, never by hand.
-- `src/types.ts`: `Project`, `ProjectSection`, `ProjectImage`, `ProjectLink` types
-- `src/pages/`: route components (`Home`, `Projects`, `ProjectDetail`, `Contact`, `NotFound`)
-- `src/components/`: shared UI (`Navbar`, `ProjectCard`, `Gallery`, `Lightbox`, `ImageFrame`, `Reveal`, `Icon`)
-- `src/styles/theme.css`: all colors, as CSS variables in a single white theme (there is no theme switcher)
-- `src/styles/global.css`: shared layout and component styles; `Navbar.css` and `ProjectDetail.css` sit next to their components
+- `src/content/profile.ts`: name, headline, status line, quick-spec strip, bio, contact links, skills, resume and photo paths
+- `src/content/about.ts`: leadership entries (shown in 02 // Experience)
+- `src/content/projects/*.ts`: one file per project; each default-exports an object that `satisfies Project`, including `metrics` (2–3 hard numbers) and `materials`
+- `src/content/projects/index.ts`: ordered project list, plus `designProjects`, `industryExperience`, and the "More to come…" notes
+- A project with `category: 'industry'` appears under Experience with its page at `/experience/<id>`; all others are Projects at `/projects/<id>`. Build links with `projectPath()` from `src/lib/paths.ts`.
+- `src/types.ts`: content types (`Project`, `ProjectSection`, `ProjectMetric`, `DossierPhase`, ...)
+- `src/lib/format.ts`: card index (`PRJ // 01`), year range, and which dossier part (01–04) a section belongs to
+- `src/pages/`: `Home` (the single scrolling page), `ProjectDetail` (dossier), `NotFound`
+- `src/components/`: `Navbar`, `ProjectCard`, `MetricsStrip`, `SectionHead`, `Gallery`, `Lightbox`, `ZoomableImage`, `ImageFrame`, `ProfilePhoto`, `ResumeButton`, `Icon`
+- `src/styles/theme.css`: all colors, fonts and timing as CSS variables; `src/styles/global.css`: all layout and components
 - `public/images/<project>/`: project images
 
-## Conventions
-- **Content stays in `src/content/`.** Never hard-code project text in components. To change what a project says, edit its content file.
-- **Every project page uses the `ProjectDetail.tsx` template.** Don't create per-project components. Add or remove sections in the project's content file.
-- **Image paths** in content files are relative to `public/images/`: write `'baja/cad.png'` for `public/images/baja/cad.png`. Don't prefix with `/`, `public/`, or `images/`. `imageUrl()` in `src/lib/paths.ts` adds the GitHub Pages base path.
-- Missing images render a placeholder automatically, so it's fine to list images before the files exist.
-- Section options: `columns` (1–3 images per row), `centered: true` (center images and captions), `status: 'In Progress'` (badge next to the heading plus a dot in the sidebar).
-- `profile.resume` (`public/resume.pdf`) and `profile.photo` (`public/images/profile.jpg`) drive the home page "Download resume" button and headshot. Both stay hidden in production until the file exists (see `useFileExists`).
-- Use lowercase, dash-separated file names for images (GitHub Pages is case-sensitive).
-- **Colors:** only use CSS variables from `theme.css` (`var(--text)`, `var(--accent)`, etc.). Never hard-code colors in components. Add any new color as a variable in `theme.css`.
-- Keep the design simple and clean: no glassmorphism, bento grids, or heavy effects. Use the `Reveal` component for scroll-in animation.
-- Internal links use React Router `<Link>`/`<NavLink>`, never plain `<a href="/...">`, so the GitHub Pages base path keeps working.
+## Design rules (keep these)
+- Colors only from `theme.css` variables. One accent (`--accent`, cobalt), used only for active states, links and status.
+- Flat surfaces separated by 1px `--line` hairlines. `border-radius: 0` everywhere. No gradients, drop shadows, glows, or rounded cards.
+- Metadata labels use the `.label` class (mono, 0.72rem, uppercase, 0.08em tracking).
+- Motion: `var(--dur)` (200ms) with `var(--ease)`. No springs, particles, or scroll-jacking.
+- Grids collapse to single bordered columns on small screens.
+
+## Content conventions
+- **Content stays in `src/content/`.** Never hard-code project text in components.
+- **Every project page uses the `ProjectDetail.tsx` dossier template.** Sections are sorted into the four parts by their titles (see `sectionPhase`); set `phase` on a section to override.
+- **Image paths** in content files are relative to `public/images/`: write `'baja/cad.png'` for `public/images/baja/cad.png`.
+- Missing images render a placeholder automatically.
+- Text in `[square brackets]` is a placeholder. Replace it only with real information the owner gives you. Don't invent results, numbers, metrics, or roles.
+- Internal links use React Router `<Link>`/`<NavLink>`, never plain `<a href="/...">`.
 - Don't change `base` in `vite.config.ts`. The deploy workflow sets `BASE_PATH` automatically.
-- Text in `[square brackets]` in content files is a placeholder the owner still needs to fill in. Replace it only with real information the owner gives you. Don't invent results, numbers, or roles.
-- Keep React 18 and React Router v6 unless the owner asks to upgrade.

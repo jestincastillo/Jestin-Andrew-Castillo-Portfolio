@@ -12,7 +12,8 @@ export interface ProjectImage {
   /** Shown under the image. */
   caption?: string
   /** Screen-reader description. Falls back to the caption. */
-  alt?: string}
+  alt?: string
+}
 
 export interface ProjectSection {
   /** Section heading. Also appears in the "On this page" sidebar. */
@@ -31,6 +32,20 @@ export interface ProjectSection {
   status?: string
   /** Optional smaller sub-headings shown inside this section, after its own text and images. */
   subsections?: ProjectSection[]
+  /**
+   * Which part of the project dossier this section belongs to. Usually left out:
+   * it's worked out from the title (e.g. "FEA" → analysis, "Results" → outcomes).
+   */
+  phase?: DossierPhase
+}
+
+/** The four parts of a project dossier page, in order. */
+export type DossierPhase = 'objective' | 'design' | 'validation' | 'outcomes'
+
+/** One hard number shown in a project's metrics strip, e.g. { label: 'Design load', value: '2000 N' }. */
+export interface ProjectMetric {
+  label: string
+  value: string
 }
 
 export interface ProjectLink {
@@ -65,6 +80,10 @@ export interface Project {
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */
   tools?: string[]
+  /** Optional 2–3 key numbers shown on the project card and at the top of the dossier. */
+  metrics?: ProjectMetric[]
+  /** Optional materials and manufacturing methods, shown in the dossier's spec sidebar. */
+  materials?: string[]
   links?: ProjectLink[]
   sections: ProjectSection[]
 }

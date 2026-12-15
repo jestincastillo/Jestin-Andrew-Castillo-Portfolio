@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import type { ProjectImage } from '../types'
@@ -39,19 +38,9 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
   }, [])
 
   return createPortal(
-    <motion.div
-      className="lightbox"
-      role="dialog"
-      aria-modal="true"
-      aria-label={image.caption ?? 'Image viewer'}
-      onClick={onClose}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-    >
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={image.caption ?? 'Image viewer'} onClick={onClose}>
       <button type="button" className="lightbox__close" onClick={onClose} aria-label="Close image viewer">
-        <Icon name="close" size={22} />
+        <Icon name="close" size={20} />
       </button>
 
       {many && (
@@ -64,7 +53,7 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
           }}
           aria-label="Previous image"
         >
-          <Icon name="chevronLeft" size={26} />
+          <Icon name="chevronLeft" size={22} />
         </button>
       )}
 
@@ -73,7 +62,11 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
         {(image.caption || many) && (
           <figcaption>
             {image.caption}
-            {many && <span className="lightbox__count">{index + 1} / {images.length}</span>}
+            {many && (
+              <span className="lightbox__count">
+                {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+              </span>
+            )}
           </figcaption>
         )}
       </figure>
@@ -88,10 +81,10 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
           }}
           aria-label="Next image"
         >
-          <Icon name="chevronRight" size={26} />
+          <Icon name="chevronRight" size={22} />
         </button>
       )}
-    </motion.div>,
+    </div>,
     document.body,
   )
 }

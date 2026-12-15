@@ -1,34 +1,49 @@
 /* ───────────────────────────────────────────────────────────────────────────
-   COLORS
-   Every color on the site comes from these variables. Change a value here and
-   it updates everywhere. The site uses one clean white theme.
+   DESIGN TOKENS: strict dark monochrome, one restrained accent.
+   Every color, font and timing on the site comes from here.
    ─────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --bg: #ffffff;
-  --bg-raised: #f5f7fa;
-  --surface: #fafbfc;
-  --surface-hover: #f1f4f8;
-  --border: #e2e6eb;
-  --border-strong: #c8d0d9;
+  /* Surfaces */
+  --bg: #0a0c0f; /* deep obsidian */
+  --surface: #111419; /* cards, lifted slate */
+  --surface-hover: #171b22; /* hover / active */
+  --media: #0d1014; /* behind images */
 
-  --heading: #141c26;
-  --text: #2a3441;
-  --text-muted: #566273;
-  --text-faint: #7b8595;
+  /* Hairlines */
+  --line: #222730;
 
-  --accent: #1d65a8;
-  --accent-hover: #164f86;
-  --accent-ink: #ffffff; /* text on top of an accent-colored button */
-  --accent-soft: rgba(29, 101, 168, 0.08);
+  /* Text */
+  --text: #f3f5f8; /* primary, crisp off-white */
+  --text-2: #9aa4b2; /* body, muted technical slate */
+  --text-3: #636e7e; /* metadata and labels */
 
-  --status: #8a5a06; /* "In Progress" labels */
-  --status-soft: rgba(176, 116, 10, 0.08);
-  --status-border: rgba(176, 116, 10, 0.3);
+  /* The one accent: active states, links, status indicators only */
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-ink: #ffffff;
 
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --grid-line: rgba(20, 40, 70, 0.05);
-  --shadow: 0 10px 30px rgba(20, 30, 50, 0.08);
-  --overlay: rgba(14, 20, 28, 0.9);
-  color-scheme: light;
+  --overlay: rgba(10, 12, 15, 0.96);
+  --nav-bg: rgba(10, 12, 15, 0.85);
+
+  /* Type */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Motion: fast and mechanical, no bounce */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 200ms;
+
+  /* Layout */
+  --max: 1320px;
+  --nav-h: 56px;
+  --pad: 32px;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad: 16px;
+  }
 }

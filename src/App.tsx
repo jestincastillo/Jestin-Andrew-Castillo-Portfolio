@@ -1,36 +1,33 @@
-import { MotionConfig } from 'framer-motion'
 import { Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Experience from './pages/Experience'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import ProjectDetail from './pages/ProjectDetail'
-import Projects from './pages/Projects'
 
+// One scrolling home page holds Projects, Experience, Skills and Contact.
+// /projects, /experience, /skills and /contact open that page scrolled to the
+// matching section, so old links and the navbar both work.
 export default function App() {
   return (
-    // reducedMotion="user" turns off the slide-in animations for people who've
-    // asked their OS to reduce motion.
-    <MotionConfig reducedMotion="user">
+    <>
       <ScrollToTop />
       <Navbar />
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects" element={<Home section="projects" />} />
+          <Route path="/experience" element={<Home section="experience" />} />
+          <Route path="/skills" element={<Home section="skills" />} />
+          <Route path="/contact" element={<Home section="contact" />} />
+          <Route path="/about" element={<Home section="experience" />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
-          <Route path="/experience" element={<Experience />} />
           <Route path="/experience/:id" element={<ProjectDetail />} />
-          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   )
 }

@@ -1,15 +1,16 @@
 import { Fragment, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import EntryRow from '../components/EntryRow'
 import ProfilePhoto from '../components/ProfilePhoto'
-import ProjectCard from '../components/ProjectCard'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
 import { getLeadership } from '../content/about'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, industryMoreNote, projectsMoreNote } from '../content/projects'
-import { projectYear } from '../lib/format'
+import { briefSummary, firstSentences, projectIndex, projectYear } from '../lib/format'
 import { projectPath } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
+import type { Project } from '../types'
 
 export type HomeSection = 'projects' | 'experience' | 'skills' | 'contact'
 
@@ -19,6 +20,9 @@ const TITLES: Record<HomeSection, string> = {
   skills: 'Skills',
   contact: 'Contact',
 }
+
+// The home page stays high-level: each project or role gets a short summary and
+// a link. Full details (all bullets, CAD/FEA notes, media) live on its case study page.
 
 /** The whole site's main page. `section` scrolls straight to one part (from /projects, /contact, ...). */
 export default function Home({ section }: { section?: HomeSection }) {
@@ -78,19 +82,36 @@ function Hero() {
   )
 }
 
+/** A project as a home page row. */
+function ProjectRow({ project }: { project: Project }) {
+  return (
+    <EntryRow
+      index={projectIndex(project)}
+      dates={projectYear(project.timeline)}
+      org={project.org}
+      title={project.title}
+      role={project.role.trim()}
+      status={project.status}
+      summary={briefSummary(project)}
+      metrics={project.metrics}
+      tools={project.tools && project.tools.length > 0 ? project.tools : project.tags}
+      image={project.cover}
+      to={projectPath(project)}
+    />
+  )
+}
+
 function Projects() {
   return (
-    <section id="projects" className="band">
+    <section id="projects" className="band section">
       <div className="shell">
         <SectionHead num="01" title="Projects" meta={`${designProjects.length} entries`} />
-        <div className="cells cells--3">
+        <div className="entries">
           {designProjects.map((project) => (
-            <div key={project.id} className="cells__item">
-              <ProjectCard project={project} />
-            </div>
+            <ProjectRow key={project.id} project={project} />
           ))}
         </div>
-        {projectsMoreNote && <p className="morebar label">// {projectsMoreNote}</p>}
+        {projectsMoreNote && <p className="morenote label">// {projectsMoreNote}</p>}
       </div>
     </section>
   )
@@ -100,38 +121,30 @@ function Experience() {
   const leadership = getLeadership()
 
   return (
-    <section id="experience" className="band">
+    <section id="experience" className="band section">
       <div className="shell">
         <SectionHead num="02" title="Experience" meta={`${industryExperience.length} industry // ${leadership.length} leadership`} />
-        <div className="exp">
-          <div className="exp__industry">
-            <p className="subhead label">Industry</p>
-            {industryExperience.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-            {industryMoreNote && <p className="morebar label">// {industryMoreNote}</p>}
-          </div>
 
-          <div className="exp__leadership">
-            <p className="subhead label">Leadership</p>
-            {leadership.map(({ project, points }) => (
-              <article key={project.id} className="logrow">
-                <div className="logrow__meta label">
-                  <span>{project.org}</span>
-                  <span>{projectYear(project.timeline)}</span>
-                </div>
-                <h3 className="logrow__role">{project.role.trim()}</h3>
-                <ul className="ticks">
-                  {points.map((point, i) => (
-                    <li key={i}>{point}</li>
-                  ))}
-                </ul>
-                <Link to={projectPath(project)} className="label-link">
-                  View specification -&gt;
-                </Link>
-              </article>
-            ))}
-          </div>
+        <p className="subhead label">Industry</p>
+        <div className="entries">
+          {industryExperience.map((project) => (
+            <ProjectRow key={project.id} project={project} />
+          ))}
+        </div>
+        {industryMoreNote && <p className="morenote label">// {industryMoreNote}</p>}
+
+        <p className="subhead label">Leadership</p>
+        <div className="entries">
+          {leadership.map(({ project, points }) => (
+            <EntryRow
+              key={project.id}
+              dates={projectYear(project.timeline)}
+              org={project.org}
+              title={project.role.trim()}
+              summary={firstSentences(points[0] ?? project.summary)}
+              to={projectPath(project)}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -140,7 +153,7 @@ function Experience() {
 
 function Skills() {
   return (
-    <section id="skills" className="band">
+    <section id="skills" className="band section">
       <div className="shell">
         <SectionHead num="03" title="Skills" meta={`${profile.skills.length} groups`} />
         {profile.bio.map((paragraph, i) => (
@@ -148,20 +161,14 @@ function Skills() {
             {paragraph}
           </p>
         ))}
-        <div className="cells cells--skills">
+        <dl className="rows">
           {profile.skills.map((group) => (
-            <div key={group.group} className="cells__item skill">
-              <p className="label">{group.group}</p>
-              <ul className="tags">
-                {group.items.map((item, i) => (
-                  <li key={`${item}-${i}`} className="tag">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div key={group.group} className="rows__row">
+              <dt className="label">{group.group}</dt>
+              <dd>{group.items.join('  ·  ')}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   )
@@ -193,40 +200,34 @@ function Contact() {
   ]
 
   return (
-    <section id="contact" className="band">
+    <section id="contact" className="band section">
       <div className="shell">
         <SectionHead num="04" title="Contact" meta="Open to internship, co-op & research" />
         <p className="lede">
           I'm happy to discuss engineering projects, internships, or anything on this site. Email is the best way to reach me.
         </p>
-        <div className="cells cells--contact">
-          {rows.map((row) => {
-            const inner = (
-              <>
-                <span className="label">{row.label}</span>
-                <span className="contact__value">
-                  {withBreakPoints(row.value)}
-                  {row.external && ' ↗'}
-                </span>
-              </>
-            )
-            return row.href ? (
-              <a
-                key={row.label}
-                href={row.href}
-                className="cells__item contact__cell is-link"
-                download={row.download}
-                {...(row.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              >
-                {inner}
-              </a>
-            ) : (
-              <div key={row.label} className="cells__item contact__cell">
-                {inner}
-              </div>
-            )
-          })}
-        </div>
+        <dl className="rows">
+          {rows.map((row) => (
+            <div key={row.label} className="rows__row">
+              <dt className="label">{row.label}</dt>
+              <dd>
+                {row.href ? (
+                  <a
+                    href={row.href}
+                    className="rows__link"
+                    download={row.download}
+                    {...(row.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  >
+                    {withBreakPoints(row.value)}
+                    {row.external && ' ↗'}
+                  </a>
+                ) : (
+                  row.value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

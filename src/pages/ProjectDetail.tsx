@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Gallery from '../components/Gallery'
 import ImageFrame from '../components/ImageFrame'
 import MetricsStrip from '../components/MetricsStrip'
+import { about } from '../content/about'
 import { designProjects, getProject, industryExperience } from '../content/projects'
 import { PHASES, projectCategory, projectIndex, projectYear, sectionPhase } from '../lib/format'
 import { projectPath } from '../lib/paths'
@@ -45,7 +46,14 @@ function Dossier({ project }: { project: Project }) {
       })).filter((phase) => phase.sections.length > 0 || (phase.id === 'outcomes' && highlights.length > 0)),
     [project, highlights.length, isIndustry],
   )
-  const phaseIds = useMemo(() => phases.map((p) => `phase-${p.id}`), [phases])
+  // Leadership bullets from src/content/about.ts, if this project has a leadership entry.
+  const responsibilities = about.leadership.find((entry) => entry.projectId === project.id)?.points ?? []
+  const hasRole = responsibilities.length > 0
+
+  const phaseIds = useMemo(
+    () => [...(hasRole ? ['phase-role'] : []), ...phases.map((p) => `phase-${p.id}`)],
+    [phases, hasRole],
+  )
   const active = useActivePhase(phaseIds)
 
   const tools = project.tools && project.tools.length > 0 ? project.tools : null
@@ -102,6 +110,17 @@ function Dossier({ project }: { project: Project }) {
 
             <p className="spec__title label">Contents</p>
             <ol className="spec__toc">
+              {hasRole && (
+                <li>
+                  <button
+                    type="button"
+                    className={active === 'phase-role' ? 'is-active' : ''}
+                    onClick={() => document.getElementById('phase-role')?.scrollIntoView({ block: 'start' })}
+                  >
+                    <span className="spec__toc-num">00</span> Role &amp; Responsibilities
+                  </button>
+                </li>
+              )}
               {phases.map((phase) => (
                 <li key={phase.id}>
                   <button
@@ -127,6 +146,22 @@ function Dossier({ project }: { project: Project }) {
           </aside>
 
           <div className="dossier__main">
+            {hasRole && (
+              <section id="phase-role" className="phase">
+                <h2 className="phase__head label">
+                  <span className="phase__num">00 //</span> Role &amp; Responsibilities
+                </h2>
+                <div className="dsec">
+                  <h3 className="dsec__title">{project.role.trim()}</h3>
+                  <ul className="ticks">
+                    {responsibilities.map((point, i) => (
+                      <li key={i}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            )}
+
             {phases.map((phase) => (
               <section key={phase.id} id={`phase-${phase.id}`} className="phase">
                 <h2 className="phase__head label">

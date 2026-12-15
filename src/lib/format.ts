@@ -25,6 +25,21 @@ export function projectYear(timeline: string) {
   return first
 }
 
+/**
+ * A 1–2 sentence version of a longer text for the home page: the first
+ * sentence, plus the second if the first is very short.
+ */
+export function firstSentences(text: string) {
+  const sentences = text.match(/[^.!?]+[.!?]+(?=\s|$)/g)?.map((s) => s.trim()) ?? [text.trim()]
+  if (sentences.length > 1 && sentences[0].length < 90) return `${sentences[0]} ${sentences[1]}`
+  return sentences[0]
+}
+
+/** The home page summary for a project: its `brief`, or the start of its summary. */
+export function briefSummary(project: Project) {
+  return project.brief ?? firstSentences(project.summary)
+}
+
 /** The first tag, used as the card's category label. */
 export function projectCategory(project: Project) {
   return project.tags[0] ?? (project.category === 'industry' ? 'Industry' : 'Project')

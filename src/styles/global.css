@@ -20,7 +20,7 @@ body {
   color: var(--text-2);
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -71,7 +71,7 @@ h4 {
 }
 
 p {
-  margin: 0 0 1em;
+  margin: 0 0 1.25em;
 }
 
 code {
@@ -202,7 +202,7 @@ code {
 .ticks li {
   position: relative;
   padding-left: 18px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .ticks li::before {
@@ -216,10 +216,10 @@ code {
 }
 
 .lede {
-  max-width: 72ch;
-  margin: 0;
-  padding: 24px var(--pad);
-  border-bottom: 1px solid var(--line);
+  max-width: 68ch;
+  margin: 0 0 48px;
+  padding: 0 var(--pad);
+  font-size: 1.05rem;
   color: var(--text-2);
 }
 
@@ -241,15 +241,19 @@ section[id] {
   scroll-margin-top: var(--nav-h);
 }
 
-/* Section header bar: "01 // PROJECTS ............ 3 ENTRIES" */
+/* Each home page section gets generous space above and below. */
+.section {
+  padding: clamp(80px, 10vw, 120px) 0;
+}
+
+/* Section header: "01 // PROJECTS ............ 3 ENTRIES", with room below it. */
 .sechead {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  min-height: 48px;
-  padding: 12px var(--pad);
-  border-bottom: 1px solid var(--line);
+  padding: 0 var(--pad);
+  margin-bottom: 48px;
 }
 
 .sechead__title {
@@ -262,56 +266,198 @@ section[id] {
 }
 
 .subhead {
-  margin: 0;
-  padding: 10px var(--pad);
+  margin: 72px 0 0;
+  padding: 0 var(--pad) 16px;
+  color: var(--text-2);
+}
+
+.sechead + .subhead {
+  margin-top: 0;
+}
+
+/* ── Entries: open rows separated by a single hairline, no boxes ────────── */
+
+.entries {
   border-bottom: 1px solid var(--line);
 }
 
-/* Cells: a grid whose items are separated by 1px hairlines. The -1px margins
-   tuck each row's outer border under the shell's own border. */
-.cells {
+.entry {
   display: grid;
-  margin: 0 -1px -1px 0;
-}
-
-.cells__item {
-  min-width: 0;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.cells--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.cells--skills {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-}
-
-.cells--contact {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.morebar {
-  margin: 0;
-  padding: 12px var(--pad);
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px 48px;
+  padding: 44px var(--pad);
   border-top: 1px solid var(--line);
 }
 
-.cells + .morebar {
-  border-top: 0;
+.entry--media {
+  grid-template-columns: 140px minmax(0, 1fr) minmax(220px, 340px);
 }
 
-@media (max-width: 1100px) {
-  .cells--3,
-  .cells--contact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.entry__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 3px;
+}
+
+.entry__index {
+  color: var(--text);
+}
+
+.entry__main {
+  min-width: 0;
+  max-width: 68ch;
+}
+
+.entry__org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+  color: var(--text-2);
+}
+
+.entry__title {
+  margin-bottom: 12px;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.entry__title a {
+  transition: color var(--dur) var(--ease);
+}
+
+.entry__title a:hover {
+  color: var(--accent);
+}
+
+.entry__role {
+  margin-bottom: 16px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.entry__summary {
+  margin-bottom: 24px;
+}
+
+/* Up to two numbers, as plain text: no grid of boxes. */
+.entry__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 48px;
+  margin: 0 0 24px;
+}
+
+.entry__metrics dd {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.entry__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.entry__cta {
+  color: var(--text);
+}
+
+.entry__media {
+  align-self: start;
+}
+
+.entry__media .frame--contain {
+  aspect-ratio: 4 / 3;
+}
+
+.entry__media img {
+  transition: transform 300ms ease;
+}
+
+.entry:hover .entry__media img {
+  transform: scale(1.02);
+}
+
+.morenote {
+  margin: 0;
+  padding: 24px var(--pad) 0;
+}
+
+@media (max-width: 1000px) {
+  .entry,
+  .entry--media {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px 32px;
+  }
+
+  .entry__media {
+    grid-column: 2;
+    max-width: 420px;
   }
 }
 
-@media (max-width: 720px) {
-  .cells--3,
-  .cells--contact {
+@media (max-width: 640px) {
+  .entry,
+  .entry--media {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 36px var(--pad);
+  }
+
+  .entry__meta {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .entry__media {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+  }
+}
+
+/* ── Rows: simple label / value list with hairline dividers ─────────────── */
+
+.rows {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows__row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 8px 48px;
+  padding: 22px var(--pad);
+  border-top: 1px solid var(--line);
+}
+
+.rows__row dt {
+  padding-top: 3px;
+}
+
+.rows__row dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.rows__link {
+  transition: color var(--dur) var(--ease);
+}
+
+.rows__link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .rows__row {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -586,127 +732,6 @@ section[id] {
   }
 }
 
-/* ── Project card (platform spec card) ─────────────────────────────────── */
-
-.pcard {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--surface);
-  color: var(--text-2);
-  transition: background-color var(--dur) var(--ease);
-}
-
-.pcard:hover {
-  background: var(--surface-hover);
-}
-
-/* In a row of cards, share row lines (subgrid) so each card's bar, image, text,
-   metrics strip and footer line up exactly with its neighbours'. */
-@supports (grid-template-rows: subgrid) {
-  .cells--3 > .cells__item {
-    display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
-  }
-
-  .cells--3 .pcard {
-    display: grid;
-    grid-row: 1 / span 5;
-    grid-template-rows: subgrid;
-  }
-
-  .cells--3 .pcard__foot {
-    margin-top: 0;
-  }
-}
-
-.pcard__bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.pcard__index {
-  color: var(--text);
-}
-
-.pcard__cat {
-  margin-right: auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pcard__media {
-  border-bottom: 1px solid var(--line);
-}
-
-.pcard__media.frame--contain {
-  aspect-ratio: 16 / 10;
-}
-
-.pcard__media img {
-  transition: transform 300ms ease;
-}
-
-.pcard:hover .pcard__media img {
-  transform: scale(1.02);
-}
-
-/* The body stretches so every card's metrics strip and footer line up across a row. */
-.pcard__body {
-  flex: 1;
-  padding: 20px 20px 18px;
-}
-
-.pcard__org {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  margin-bottom: 10px;
-  color: var(--text-2);
-}
-
-.pcard__title {
-  margin-bottom: 10px;
-  font-size: 1.15rem;
-}
-
-.pcard__summary {
-  margin: 0;
-  font-size: 0.92rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.pcard__foot {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: auto;
-  padding: 16px 20px 18px;
-  border-top: 1px solid var(--line);
-}
-
-.pcard .metrics + .pcard__foot {
-  border-top: 0;
-}
-
-.pcard__cta {
-  color: var(--text);
-  transition: color var(--dur) var(--ease);
-}
-
-.pcard:hover .pcard__cta {
-  color: var(--accent);
-}
-
 /* ── Metrics strip ──────────────────────────────────────────────────────── */
 
 .metrics {
@@ -749,101 +774,6 @@ section[id] {
   .metrics__cell {
     padding: 10px 12px;
   }
-}
-
-/* ── Experience ─────────────────────────────────────────────────────────── */
-
-.exp {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-}
-
-.exp__industry {
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid var(--line);
-}
-
-.exp__industry .pcard {
-  height: auto;
-}
-
-.exp__industry .morebar {
-  border-top: 1px solid var(--line);
-}
-
-.logrow {
-  padding: 24px var(--pad);
-  border-bottom: 1px solid var(--line);
-}
-
-.logrow:last-child {
-  border-bottom: 0;
-}
-
-.logrow__meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
-.logrow__meta span:first-child {
-  color: var(--text-2);
-}
-
-.logrow__role {
-  margin-bottom: 14px;
-  font-size: 1.1rem;
-}
-
-.logrow .ticks {
-  font-size: 0.93rem;
-}
-
-@media (max-width: 900px) {
-  .exp {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .exp__industry {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-}
-
-/* ── Skills & contact cells ─────────────────────────────────────────────── */
-
-.skill {
-  padding: 20px var(--pad);
-}
-
-.skill .label {
-  margin-bottom: 12px;
-  color: var(--text);
-}
-
-.contact__cell {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 22px var(--pad);
-  background: var(--surface);
-  transition: background-color var(--dur) var(--ease);
-}
-
-.contact__cell.is-link:hover {
-  background: var(--surface-hover);
-}
-
-.contact__value {
-  color: var(--text);
-  font-weight: 500;
-  overflow-wrap: break-word;
-}
-
-.contact__cell.is-link:hover .contact__value {
-  color: var(--accent);
 }
 
 /* ── Image frames ───────────────────────────────────────────────────────── */
@@ -1191,7 +1121,7 @@ section[id] {
 }
 
 .dossier__head {
-  padding: clamp(32px, 5vw, 56px) var(--pad) 28px;
+  padding: clamp(48px, 7vw, 88px) var(--pad) 48px;
 }
 
 .dossier__head > .label {
@@ -1207,7 +1137,7 @@ section[id] {
 }
 
 .dossier__summary {
-  max-width: 72ch;
+  max-width: 68ch;
   margin: 0;
   font-size: 1.05rem;
 }
@@ -1342,12 +1272,12 @@ section[id] {
 
 .ticks--outcomes {
   margin: 0;
-  padding: 24px var(--pad) 8px;
+  padding: 44px var(--pad) 12px;
   color: var(--text);
 }
 
 .dsec {
-  padding: 28px var(--pad) 20px;
+  padding: 48px var(--pad) 40px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1365,14 +1295,13 @@ section[id] {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 14px;
-  margin-bottom: 14px;
-  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-size: 1.25rem;
 }
 
+/* Sub-headings inside a section: extra space above instead of another box. */
 .dsub {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--line);
+  margin-top: 48px;
 }
 
 .dsub .dsec__title {

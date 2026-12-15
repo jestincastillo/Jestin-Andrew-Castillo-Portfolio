@@ -66,8 +66,13 @@ export interface Project {
   /** Optional label on the project card and navbar dropdown, e.g. 'In Progress'. */
   status?: string
   title: string
-  /** One or two sentences. Shown on project cards and at the top of the project page. */
+  /** One or two sentences. Shown at the top of the project page. */
   summary: string
+  /**
+   * Optional shorter summary for the home page list. Left out, the home page
+   * uses the first sentence of `summary`.
+   */
+  brief?: string
   role: string
   timeline: string
   /** Optional, e.g. "Suspension subteam, 8 members". */

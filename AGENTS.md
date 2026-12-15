@@ -20,7 +20,7 @@ Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, Rea
 - `src/types.ts`: content types (`Project`, `ProjectSection`, `ProjectMetric`, `DossierPhase`, ...)
 - `src/lib/format.ts`: card index (`PRJ // 01`), year range, and which dossier part (01–04) a section belongs to
 - `src/pages/`: `Home` (the single scrolling page), `ProjectDetail` (dossier), `NotFound`
-- `src/components/`: `Navbar`, `ProjectCard`, `MetricsStrip`, `SectionHead`, `Gallery`, `Lightbox`, `ZoomableImage`, `ImageFrame`, `ProfilePhoto`, `ResumeButton`, `Icon`
+- `src/components/`: `Navbar`, `EntryRow` (one home page row), `MetricsStrip` (case study pages), `SectionHead`, `Gallery`, `Lightbox`, `ZoomableImage`, `ImageFrame`, `ProfilePhoto`, `ResumeButton`, `Icon`
 - `src/styles/theme.css`: all colors, fonts and timing as CSS variables; `src/styles/global.css`: all layout and components
 - `public/images/<project>/`: project images
 
@@ -29,7 +29,9 @@ Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, Rea
 - Flat surfaces separated by 1px `--line` hairlines. `border-radius: 0` everywhere. No gradients, drop shadows, glows, or rounded cards.
 - Metadata labels use the `.label` class (mono, 0.72rem, uppercase, 0.08em tracking).
 - Motion: `var(--dur)` (200ms) with `var(--ease)`. No springs, particles, or scroll-jacking.
-- Grids collapse to single bordered columns on small screens.
+- Grids collapse to single columns on small screens.
+- **The home page stays high-level.** Each item shows only org, title, role, dates, a 1–2 sentence summary (`brief`, or the first sentence of `summary`), at most 2 metrics, at most 3 tools as plain text, and a "View case study" link. Everything else (full bullets, CAD/FEA notes, media, all metrics) belongs on the case study page.
+- Prefer open space and single hairline dividers between entries over boxes inside boxes. Sections get 80–120px vertical padding; body text stays around 65–72ch wide at line-height ~1.7.
 
 ## Content conventions
 - **Content stays in `src/content/`.** Never hard-code project text in components.

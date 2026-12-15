@@ -23,6 +23,7 @@ const neurotech = {
   ],
   materials: ['3D-printed (FDM) components', 'Tendon-string finger actuation'],
   cover: { src: 'neurotech/cad-arm8.png', caption: 'Basic Forearm to Fingers Model' },
+  hoverImage: { src: 'neurotech/test-finger-2-curled.jpg', caption: 'Version 2 Finger Curled by Pulling the Tendon String' },
 
   /*
   highlights: [

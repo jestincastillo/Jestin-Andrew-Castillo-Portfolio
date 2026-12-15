@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import ScrollToTop from './components/ScrollToTop'
@@ -10,11 +10,14 @@ import ProjectDetail from './pages/ProjectDetail'
 // /projects, /experience, /skills and /contact open that page scrolled to the
 // matching section, so old links and the navbar both work.
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <>
       <ScrollToTop />
       <Navbar />
       <main id="main">
+        {/* Keyed on the URL so each page change replays the fade-and-unblur entrance. */}
+        <div key={pathname} className="page-enter">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Home section="projects" />} />
@@ -26,6 +29,7 @@ export default function App() {
           <Route path="/experience/:id" element={<ProjectDetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </div>
       </main>
       <Footer />
     </>

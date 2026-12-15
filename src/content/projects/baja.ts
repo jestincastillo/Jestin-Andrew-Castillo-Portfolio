@@ -32,6 +32,7 @@ const baja = {
   ],
   materials: ['Manual / CNC mill and lathe (in-house)'],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
+  hoverImage: { src: 'baja/cad-assembly2.jpg', caption: 'Brake Pedal in Full Vehicle Assembly' },
 
   highlights: [
     // 'Reduced [component] mass by [X]% while keeping a minimum factor of safety of [X]',

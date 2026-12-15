@@ -6,6 +6,7 @@ import { useResume } from './ResumeButton'
 
 // Each link opens the home page scrolled to that section (see App.tsx).
 const LINKS = [
+  { to: '/', label: 'Home' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
   { to: '/skills', label: 'Skills' },
@@ -27,7 +28,9 @@ export default function Navbar() {
   }, [open])
 
   // A project page counts as being inside its section, e.g. /projects/x → Projects.
-  const linkClass = (to: string) => () => `nav__link ${pathname === to || pathname.startsWith(`${to}/`) ? 'is-active' : ''}`
+  // Home is only active on the home page itself.
+  const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`))
+  const linkClass = (to: string) => () => `nav__link ${isActive(to) ? 'is-active' : ''}`
 
   const links = LINKS.map((link) => (
     <NavLink key={link.to} to={link.to} className={linkClass(link.to)}>

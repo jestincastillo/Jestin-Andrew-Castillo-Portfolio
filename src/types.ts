@@ -91,6 +91,8 @@ export interface Project {
   tags: string[]
   /** Card thumbnail and the large image at the top of the project page. */
   cover?: ProjectImage
+  /** Optional second picture that crossfades in when hovering the cover on the home page. Defaults to the first section image. */
+  hoverImage?: ProjectImage
   /** Optional "Key outcomes" callout shown above the sections. */
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */

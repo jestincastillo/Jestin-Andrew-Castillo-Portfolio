@@ -33,9 +33,11 @@ export function briefSummary(project: Project) {
 
 /**
  * A second view of the project for the hover crossfade on the home page: the
- * first picture in its sections that isn't the cover image.
+ * project's `hoverImage` if set, otherwise the first picture in its sections
+ * that isn't the cover image.
  */
 export function secondaryImage(project: Project) {
+  if (project.hoverImage) return project.hoverImage
   const walk = (sections: ProjectSection[]): ProjectImage | undefined => {
     for (const section of sections) {
       const found = section.images?.find((img) => img.src !== project.cover?.src) ?? (section.subsections && walk(section.subsections))

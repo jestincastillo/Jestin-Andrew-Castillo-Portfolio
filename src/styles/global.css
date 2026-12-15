@@ -459,17 +459,10 @@ section[id] {
   color: var(--text);
 }
 
-.nav__link.is-active {
-  color: var(--text);
-}
-
-.nav__link.is-active::after {
-  content: '';
-  width: 5px;
-  height: 5px;
-  margin-left: 8px;
-  border-radius: 50%;
-  background: var(--accent);
+/* The page you're on is highlighted in the accent blue. */
+.nav__link.is-active,
+.nav__link.is-active:hover {
+  color: var(--accent);
 }
 
 .nav__resume {
@@ -1340,6 +1333,23 @@ section[id] {
 }
 
 /* Reduced motion: everything is simply shown, still and static. */
+/* Page change: each new page fades in from a soft blur. No fill-mode, so the
+   filter is gone once it ends (a lingering filter would break the fixed lightbox). */
+.page-enter {
+  animation: page-in 520ms var(--ease);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

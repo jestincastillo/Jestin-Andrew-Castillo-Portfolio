@@ -22,6 +22,7 @@ const enable = {
   ],
   materials: ['PETG (FDM)', 'Velcro grip pads and strap', 'Rubber bands and zip ties'],
   cover: { src: 'enable/cover.jpg', caption: 'Assembled prosthetic hand' },
+  hoverImage: { src: 'enable/print3.jpg', caption: 'Grip Test, Water Bottle' },
 
   /*
   highlights: [

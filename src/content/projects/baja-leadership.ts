@@ -267,7 +267,7 @@ const bajaLeadership = {
         {
           title: 'Brake Pedal',
           images: [
-            { src: 'baja/2027-brake-pedal-assembly.png', caption: 'Brake Pedal Assembly CAD' },
+            { src: 'baja/2027-brake-pedal-assembly.png', caption: 'Brake Pedal Assembly V3 CAD' },
             { src: 'baja/2027-brake-pedal-assembly-v1.png', caption: 'Brake Pedal Assembly V1' },
             { src: 'baja/2027-brake-pedal-assembly-v2.png', caption: 'Brake Pedal Assembly V2' },
             { src: 'baja/2027-brake-pedal-arm-fos-fea.png', caption: 'Brake Pedal Arm Factor of Safety FEA' },

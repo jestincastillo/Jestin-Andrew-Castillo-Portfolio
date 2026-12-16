@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Gallery from '../components/Gallery'
 import ImageFrame from '../components/ImageFrame'
@@ -38,14 +38,19 @@ function Dossier({ project }: { project: Project }) {
   // 'sections' layout: each top-level section is its own part, shown without repeating its title.
   const bySection = project.layout === 'sections'
 
-  const phases = useMemo<{ id: string; title: string; sections: ProjectSection[]; pinned?: boolean }[]>(
+  const phases = useMemo<
+    { id: string; title: string; sections: ProjectSection[]; pinned?: boolean; group?: string; groupLabel?: string }[]
+  >(
     () =>
       bySection
         ? project.sections.map((section) => ({
-            id: slugify(section.title),
+            // The group is part of the id, so two seasons can each have e.g. a "Pedal Box" part.
+            id: slugify(`${section.group ?? ''} ${section.title}`),
             title: section.title,
             sections: [section],
             pinned: section.pinned,
+            group: section.group,
+            groupLabel: section.groupLabel,
           }))
         : // Group sections into the four dossier parts.
           PHASES.map((phase) => ({
@@ -77,7 +82,26 @@ function Dossier({ project }: { project: Project }) {
     phaseId === 'phase-role' ? roleTitle : phases.find((p) => `phase-${p.id}` === phaseId)?.title
   const active = useActivePhase(phaseIds)
 
+  // The first part of each group gets the group's large heading above it.
+  const groupStarts = new Set(
+    phases.filter((p, i) => p.group && p.group !== phases[i - 1]?.group).map((p) => p.id),
+  )
+
   function renderPhase(phase: (typeof phases)[number]) {
+    return (
+      <Fragment key={phase.id}>
+        {groupStarts.has(phase.id) && (
+          <header id={`group-${slugify(phase.group!)}`} className="phase-group">
+            {phase.groupLabel && <p className="phase-group__label label">{phase.groupLabel}</p>}
+            <h2 className="phase-group__head">{phase.group}</h2>
+          </header>
+        )}
+        {renderPhaseBody(phase)}
+      </Fragment>
+    )
+  }
+
+  function renderPhaseBody(phase: (typeof phases)[number]) {
     return (
       <section key={phase.id} id={`phase-${phase.id}`} className="phase">
         <h2 className="phase__head">{phase.title}</h2>
@@ -151,8 +175,12 @@ function Dossier({ project }: { project: Project }) {
 
             <p className="spec__title label">Contents</p>
             <ol className="spec__toc">
-              {phaseIds.map((phaseId) => (
-                <li key={phaseId}>
+              {phaseIds.map((phaseId) => {
+                const phase = phases.find((p) => `phase-${p.id}` === phaseId)
+                return (
+                <Fragment key={phaseId}>
+                {phase && groupStarts.has(phase.id) && <li className="spec__toc-group label">{phase.group}</li>}
+                <li className={phase?.group ? 'is-grouped' : ''}>
                   <button
                     type="button"
                     className={active === phaseId ? 'is-active' : ''}
@@ -161,7 +189,9 @@ function Dossier({ project }: { project: Project }) {
                     {titleOf(phaseId)}
                   </button>
                 </li>
-              ))}
+                </Fragment>
+                )
+              })}
             </ol>
 
             {project.links && project.links.length > 0 && (
@@ -243,7 +273,7 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
       )}
       {section.video && <VideoClip video={section.video} />}
       {section.images && section.images.length > 0 && (
-        <Gallery images={section.images} columns={section.columns} centered={section.centered} />
+        <Gallery images={section.images} columns={section.columns} centered={section.centered} size={section.imageSize} />
       )}
       {section.subsections?.map((subsection, k) => (
         <Section key={`${subsection.title}-${k}`} section={subsection} sub={!bare} />

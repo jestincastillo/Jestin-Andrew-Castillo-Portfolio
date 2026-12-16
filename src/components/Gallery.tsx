@@ -8,16 +8,18 @@ interface GalleryProps {
   columns?: 1 | 2 | 3
   /** Center the images and captions instead of lining them up on the left. */
   centered?: boolean
+  /** 'small' caps the gallery's width, for reference diagrams that don't need to be large. */
+  size?: 'small'
 }
 
 /** A grid of captioned images. Clicking one opens it full-screen. */
-export default function Gallery({ images, columns, centered = false }: GalleryProps) {
+export default function Gallery({ images, columns, centered = false, size }: GalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const cols = columns ?? (images.length === 1 ? 1 : 2)
 
   return (
     <>
-      <div className={`gallery ${centered ? 'gallery--centered' : ''}`} style={{ '--cols': cols } as CSSProperties}>
+      <div className={`gallery ${centered ? 'gallery--centered' : ''} ${size === 'small' ? 'gallery--small' : ''}`} style={{ '--cols': cols } as CSSProperties}>
         {images.map((image, i) => (
           <figure key={`${image.src}-${i}`} className="gallery__item">
             <ImageFrame image={image} fit={cols === 1 ? 'natural' : 'contain'} onOpen={() => setOpenIndex(i)} />

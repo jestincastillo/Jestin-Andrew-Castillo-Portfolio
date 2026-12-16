@@ -937,6 +937,13 @@ section[id] {
   text-align: center;
 }
 
+/* Reference diagrams: shown small, still clickable to enlarge. */
+.gallery--small {
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 @media (max-width: 860px) {
   .gallery {
     --per-row: min(var(--cols, 2), 2);
@@ -1263,6 +1270,34 @@ section[id] {
 .phase__head {
   margin: 0 0 40px;
   font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+}
+
+/* A larger heading grouping several parts (e.g. a race season). */
+.phase-group {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  margin: 24px 0 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.phase-group__label {
+  margin: 0 0 10px;
+}
+
+.phase-group__head {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  color: var(--text);
+}
+
+/* Contents list: group names sit above their parts, which are indented. */
+.spec__toc .spec__toc-group {
+  margin: 18px 0 6px;
+  color: var(--text-3);
+}
+
+.spec__toc .is-grouped button {
+  padding-left: 28px;
 }
 
 .ticks--outcomes {

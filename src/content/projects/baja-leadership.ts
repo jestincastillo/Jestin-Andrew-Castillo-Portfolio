@@ -5,15 +5,20 @@ import type { Project } from '../../types'
 //
 // Featured first in the home page's Leadership section and in the Experience
 // menu. Each top-level section below is one part of the page, in this order
-// (layout: 'sections'); `subsections` are the blocks inside it.
+// (layout: 'sections'); `subsections` are the blocks inside it. Parts with the
+// same `group` sit under one large heading (one per race season).
 //
 // The "Leadership Overview" part at the top comes from the Baja entry in
 // src/content/about.ts (edit those bullets there).
 //
 // Anything in [square brackets] is a placeholder for details only you know.
 // Replace it with the real information, or delete the line if it doesn't apply.
+// Pictures that don't exist yet show an empty frame with the expected file path.
 // The full brake pedal write-up stays in baja.ts (the Projects page).
 // ─────────────────────────────────────────────────────────────────────────────
+
+const SEASON_2026 = '2025–2026 Season'
+const SEASON_2027 = '2026–2027 Season'
 
 const bajaLeadership = {
   id: 'baja-leadership',
@@ -36,14 +41,15 @@ const bajaLeadership = {
     { label: 'Endurance race', value: '4 hr' },
     { label: 'Brake pedal design load', value: '2000 N' },
   ],
-  cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
+  cover: { src: 'baja/dsc05781.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' },
   hoverImage: { src: 'baja/ohio-endurance-poster.jpg', caption: 'Driver POV, endurance race, Baja SAE Ohio 2026' },
 
   sections: [
-    // Shown first (pinned), above the Leadership Overview: the finished car in action.
+    // ── 2025–2026 SEASON: Car 185, raced at Baja SAE Ohio 2026 ──────────────
     {
-      title: 'On Track: Baja SAE Ohio 2026',
-      pinned: true,
+      group: SEASON_2026,
+      groupLabel: 'Car 185 · Baja SAE Ohio 2026',
+      title: 'On Track at Ohio 2026',
       paragraphs: [
         'Our car raced the 4-hour endurance event at Baja SAE Ohio 2026. On track, the vehicle took more side-to-side impacts than I expected, which is why my next brake pedal revision increases the pedal thickness and the height of the mounting bracket.',
       ],
@@ -59,6 +65,7 @@ const bajaLeadership = {
 
     // A short overview; the full write-up is the brake pedal project page (baja.ts).
     {
+      group: SEASON_2026,
       title: 'Pedal Box Assembly (Brake & Throttle)',
       paragraphs: [
         'I lead the full pedal box: the brake and throttle pedals, their mounting, and how they package in the front of the chassis alongside the steering and suspension. One fixed pedal could not serve all four drivers, so I designed an adjustable brake pedal each driver can set to their own feel.',
@@ -84,12 +91,12 @@ const bajaLeadership = {
     },
 
     {
+      group: SEASON_2026,
       title: 'Steering Wheel & Steering Ergonomics',
       paragraphs: [
         'I lead the design and fabrication of our custom steering wheel. The goal: every driver can turn to full steering lock without the wheel, their hands, or their arms hitting the roll cage, and stays comfortable and in control over 4 hours of rugged off-road terrain.',
       ],
-      // Drop steering wheel photos/renders into public/images/baja/ with these names
-      // (or change the names here). Until then, a placeholder frame shows.
+      // Drop steering wheel photos/renders into public/images/baja/ with these names.
       images: [
         { src: 'baja/steering-wheel-cad.jpg', caption: 'Steering Wheel CAD' },
         { src: 'baja/steering-wheel-installed.jpg', caption: 'Steering Wheel Installed in the Cockpit' },
@@ -135,6 +142,7 @@ const bajaLeadership = {
     },
 
     {
+      group: SEASON_2026,
       title: 'Seat Design, Fitment & Cockpit Packaging',
       paragraphs: [
         'I lead the design and fabrication of our custom seat and the fitment of every driver in the cockpit, making sure each of our four drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage.',
@@ -149,7 +157,7 @@ const bajaLeadership = {
           title: 'Design Constraints',
           bullets: [
             'Driver range: 5th percentile female to 95th percentile male, in full safety gear',
-            'Seat: rigid shell with a 65°–90° seat-back angle and at least ¾ in of rated foam under every driver',
+            'Seat: rigid metal or composite shell (no thermoplastic or suspension seats) at a 65°–90° seat-back angle, with up to 2 in of foam padding',
             'Mounting: six or more frame mounts, each at least 6 in apart',
           ],
         },
@@ -157,12 +165,13 @@ const bajaLeadership = {
     },
 
     {
+      group: SEASON_2026,
       title: 'Driver Equipment & Safety Systems',
       paragraphs: [
         'Ergonomics on our team covers driver comfort and safety as well as the vehicle’s controls. Safety drove packaging decisions: for example, I mounted the brake fluid reservoirs directly on the pedal assembly so drivers’ legs and feet cannot catch on them during egress.',
       ],
       bullets: [
-        'Harness: [where you placed the shoulder, lap, and anti-submarine belt mounts and how each angle lands inside the ranges below]',
+        'Harness: [where you placed the shoulder, lap, and anti-submarine belt mounts and how each lands inside the ranges below]',
         'Egress: [how your drivers performed in the 5-second egress test]',
         'Technical inspection: [how the cockpit and driver equipment passed Baja SAE tech inspection]',
       ],
@@ -170,24 +179,83 @@ const bajaLeadership = {
         {
           title: 'Harness Geometry',
           paragraphs: [
-            'Every harness strap has to land inside a narrow angle window for every driver, and the seat foam, seat-back angle, and roll cage tubes all shift those angles.',
+            'Every harness strap has to land inside a set window for every driver, and the seat padding, seat-back angle, and roll cage tubes all shift where it lands.',
           ],
           bullets: [
-            'Shoulder belts: 0° to 20° below horizontal (10° nominal), mounted 4–7 in apart',
+            'Shoulder belts: mounted level with to 4 in below each driver’s shoulders, 6–9 in apart',
             'Lap belt: 45° to 80°, across the pelvis below the hip bones',
-            'Anti-submarine belt: 0° to 20°, mounted on or behind the chest line',
+            'Anti-submarine belt: mounted behind the chest line and ahead of the lap belt mounts, redirected no more than 30°',
             'Seat back: 65° to 90°, with every belt meeting at one quick-release buckle',
           ],
           images: [
             {
-              src: 'baja/rules-harness-angles.png',
-              caption: 'Driver harness geometry: shoulder belt 0–20° window, lap belt angle L, anti-submarine angle S, and seat angle (Diagram: Baja SAE Rules)',
+              src: 'baja/rules-harness-2026.png',
+              caption: 'Driver harness geometry: 4 in max shoulder belt drop, lap belt angle L, anti-submarine angle S, and seat angle (Diagram: Baja SAE Rules)',
             },
           ],
           columns: 1,
           centered: true,
+          imageSize: 'small',
         },
       ],
+    },
+
+    // ── 2026–2027 SEASON: the next car, in design ─────────────────────────────
+    {
+      group: SEASON_2027,
+      groupLabel: 'Next car · In design',
+      title: 'What Changes for 2027',
+      paragraphs: [
+        'The 2027 rules rework driver restraint and seating, so every cockpit system I own is being revisited for the new car. The key changes:',
+      ],
+      bullets: [
+        'Shoulder belts: from 0–4 in below the shoulders to 0°–20° below horizontal (10° nominal), now 4–7 in apart and never tapering outward',
+        'Harness webbing: 2 in belts now allowed, with 3 in belts phased out after 2027',
+        'Anti-submarine belt: a set 0°–20° angle, and no redirection allowed (previously up to 30°)',
+        'Seat: shell at least 2 mm thick, built as one stand-alone structure, with side bolsters encouraged',
+        'Seat foam: at least ¾ in of SFI-rated foam under every driver, with extra comfort foam capped at ¼ in (previously up to 2 in of padding)',
+        'Driver gear: a frontal head restraint is now required for every driver, and the shoulder belts must fit it',
+        'Brake pedal: the bias bar bearing housing must match factory dimensions, and the brakes must still stop the car after one circuit fails',
+      ],
+    },
+
+    // Drop the new car's CAD/FEA images into public/images/baja/ with these names.
+    {
+      group: SEASON_2027,
+      title: 'Pedal Box Revision',
+      paragraphs: [
+        'Ohio 2026 showed the car takes more side-to-side impacts than I designed for, so the next brake pedal increases the pedal thickness and the height of the mounting bracket.',
+        '[What else changes on the pedal box, and how the design is progressing.]',
+      ],
+      images: [
+        { src: 'baja/2027-pedal-box-cad.jpg', caption: 'Revised Pedal Box CAD' },
+        { src: 'baja/2027-pedal-box-fea.jpg', caption: 'Revised Pedal Box FEA' },
+      ],
+      columns: 2,
+      centered: true,
+    },
+
+    {
+      group: SEASON_2027,
+      title: 'Seat & Harness Redesign',
+      paragraphs: [
+        '[How the new seat shell, foam inserts, and harness mounts meet the 2027 rules for all four drivers.]',
+      ],
+      images: [
+        { src: 'baja/2027-seat-cad.jpg', caption: 'New Seat and Harness Mounts CAD' },
+        { src: 'baja/2027-seat-fea.jpg', caption: 'Seat FEA' },
+      ],
+      columns: 2,
+      centered: true,
+    },
+
+    {
+      group: SEASON_2027,
+      title: 'Steering Wheel',
+      paragraphs: ['[What you are changing on the steering wheel for the new car, and why.]'],
+      images: [{ src: 'baja/2027-steering-wheel-cad.jpg', caption: 'Steering Wheel CAD' }],
+      columns: 1,
+      centered: true,
     },
   ],
 } satisfies Project

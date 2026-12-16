@@ -46,6 +46,12 @@ export interface ProjectSection {
   link?: { label: string; projectId: string }
   /** With layout 'sections': true shows this part first, above the Leadership / Role overview. */
   pinned?: boolean
+  /** With layout 'sections': parts with the same group (e.g. '2025–2026 Season') sit under one large heading, in order. */
+  group?: string
+  /** Optional label above the group heading, e.g. 'Baja SAE Ohio 2026'. Set on the group's first part. */
+  groupLabel?: string
+  /** 'small' shows this section's pictures at a small size (e.g. reference diagrams). */
+  imageSize?: 'small'
   /**
    * Which part of the project dossier this section belongs to. Usually left out:
    * it's worked out from the title (e.g. "FEA" → analysis, "Results" → outcomes).

@@ -1390,6 +1390,24 @@ section[id] {
   margin-top: 56px;
 }
 
+/* Subsections shown next to each other (sideBySide), stacking on narrow screens. */
+.dsub-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  align-items: start;
+}
+
+.dsub-cols > .dsub {
+  margin-top: 32px;
+}
+
+@media (max-width: 700px) {
+  .dsub-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Room between a section's pictures and the first block after them. */
 .dsec > .gallery + .dsec,
 .dsec > .clip + .dsec {

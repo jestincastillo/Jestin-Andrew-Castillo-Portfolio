@@ -31,8 +31,8 @@ const steeringWheel = {
   // { label: 'Design load', value: '[X] N' },
   metrics: [],
   materials: ['[Material / process]'],
-  cover: { src: 'steering-wheel/cover.jpg', caption: '[Steering wheel on the car]' },
-  hoverImage: { src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' },
+  cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
+  hoverImage: { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
 
   highlights: [],
 

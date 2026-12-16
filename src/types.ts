@@ -54,6 +54,8 @@ export interface ProjectSection {
   groupLabel?: string
   /** 'small' shows this section's pictures at a small size (e.g. reference diagrams). */
   imageSize?: 'small'
+  /** Show the subsections next to each other in columns (e.g. throttle on the left, brake on the right). */
+  sideBySide?: boolean
   /**
    * Which part of the project dossier this section belongs to. Usually left out:
    * it's worked out from the title (e.g. "FEA" → analysis, "Results" → outcomes).

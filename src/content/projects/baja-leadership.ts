@@ -167,6 +167,9 @@ const bajaLeadership = {
         'Driver range: [the range of driver heights accommodated and how you measured or tested fit]',
         'Cockpit packaging: [how the seat, pedal box, and steering wheel positions were set together]',
       ],
+      images: [{ src: 'baja/2026-driver-fitment-packaging.png', caption: 'Driver Fitment & Packaging: driver model in the 2025–2026 cockpit' }],
+      columns: 1,
+      centered: true,
       subsections: [
         {
           title: 'Design Constraints',
@@ -232,6 +235,12 @@ const bajaLeadership = {
         'Driver gear: a frontal head restraint is now required for every driver, and the shoulder belts must fit it',
         'Brake pedal: the bias bar bearing housing must match factory dimensions, and the brakes must still stop the car after one circuit fails',
       ],
+      images: [
+        { src: 'baja/2027-full-car-assembly.png', caption: '2026–2027 Full Car Assembly' },
+        { src: 'baja/2027-ergonomics-assembly.png', caption: '2026–2027 Ergonomics Assembly' },
+      ],
+      columns: 2,
+      centered: true,
     },
 
     // Drop the new car's CAD/FEA images into public/images/baja/ with these names.
@@ -242,17 +251,34 @@ const bajaLeadership = {
         'Ohio 2026 showed the car takes more side-to-side impacts than I designed for, so the next brake pedal increases the pedal thickness and the height of the mounting bracket.',
         '[What else changes on the pedal box, and how the design is progressing.]',
       ],
-      images: [
-        { src: 'baja/2027-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly' },
-        { src: 'baja/2027-throttle-mounting-bracket-von-mises-fea.png', caption: 'Throttle Mounting Bracket Von Mises Stress FEA' },
-        { src: 'baja/2027-throttle-mounting-bracket-fos-fea.png', caption: 'Throttle Mounting Bracket Factor of Safety FEA' },
-        { src: 'baja/2027-throttle-mounting-bracket-total-deformation.png', caption: 'Throttle Mounting Bracket Total Deformation' },
-        { src: 'baja/2027-brake-pedal-assembly-v1.png', caption: 'Brake Pedal Assembly V1' },
-        { src: 'baja/2027-brake-pedal-assembly-v2.png', caption: 'Brake Pedal Assembly V2' },
-        { src: 'baja/2027-brake-pedal-arm-fatigue-fea.png', caption: 'Brake Pedal Arm Fatigue FEA' },
+      // Throttle on the left, brake on the right.
+      sideBySide: true,
+      subsections: [
+        {
+          title: 'Throttle Pedal',
+          images: [
+            { src: 'baja/2027-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly' },
+            { src: 'baja/2027-throttle-mounting-bracket-von-mises-fea.png', caption: 'Throttle Mounting Bracket Von Mises Stress FEA' },
+            { src: 'baja/2027-throttle-mounting-bracket-fos-fea.png', caption: 'Throttle Mounting Bracket Factor of Safety FEA' },
+            { src: 'baja/2027-throttle-mounting-bracket-total-deformation.png', caption: 'Throttle Mounting Bracket Total Deformation' },
+          ],
+          columns: 1,
+          centered: true,
+        },
+        {
+          title: 'Brake Pedal',
+          images: [
+            { src: 'baja/2027-brake-pedal-assembly.png', caption: 'Brake Pedal Assembly CAD' },
+            { src: 'baja/2027-brake-pedal-assembly-v1.png', caption: 'Brake Pedal Assembly V1' },
+            { src: 'baja/2027-brake-pedal-assembly-v2.png', caption: 'Brake Pedal Assembly V2' },
+            { src: 'baja/2027-brake-pedal-arm-fos-fea.png', caption: 'Brake Pedal Arm Factor of Safety FEA' },
+            { src: 'baja/2027-brake-pedal-arm-fatigue-fea.png', caption: 'Brake Pedal Arm Fatigue Life FEA' },
+            { src: 'baja/2027-brake-mounting-bracket-fos-fea.png', caption: 'Brake Mounting Bracket Factor of Safety FEA' },
+          ],
+          columns: 1,
+          centered: true,
+        },
       ],
-      columns: 2,
-      centered: true,
     },
 
     {
@@ -260,6 +286,7 @@ const bajaLeadership = {
       title: 'Steering Wheel',
       paragraphs: ['[What you are changing on the steering wheel for the new car, and why.]'],
       images: [
+        { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
         { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
         { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
       ],

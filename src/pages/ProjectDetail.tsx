@@ -282,9 +282,17 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
       {section.images && section.images.length > 0 && (
         <Gallery images={section.images} columns={section.columns} centered={section.centered} size={section.imageSize} />
       )}
-      {section.subsections?.map((subsection, k) => (
-        <Section key={`${subsection.title}-${k}`} section={subsection} sub={!bare} />
-      ))}
+      {section.sideBySide ? (
+        <div className="dsub-cols">
+          {section.subsections?.map((subsection, k) => (
+            <Section key={`${subsection.title}-${k}`} section={subsection} sub />
+          ))}
+        </div>
+      ) : (
+        section.subsections?.map((subsection, k) => (
+          <Section key={`${subsection.title}-${k}`} section={subsection} sub={!bare} />
+        ))
+      )}
       {linked && section.link && (
         <p className="dsec__link">
           <Link to={projectPath(linked)} className="label-link">

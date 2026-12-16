@@ -249,10 +249,23 @@ section[id] {
 /* ── Entries on the home page: open rows, one subtle divider between ───── */
 
 .entry {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px 64px;
-  padding: 56px 0;
+  padding: 56px 0 56px 28px;
+}
+
+/* A thin accent bar down the left of each row, from the date to the last line. */
+.entry::before {
+  content: '';
+  position: absolute;
+  top: 56px;
+  bottom: 56px;
+  left: 0;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .entry + .entry {
@@ -359,6 +372,14 @@ section[id] {
 }
 
 @media (max-width: 900px) {
+  .entry {
+    padding-left: 18px;
+  }
+
+  .entry::before {
+    width: 3px;
+  }
+
   .entry--media {
     grid-template-columns: minmax(0, 1fr);
   }

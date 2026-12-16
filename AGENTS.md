@@ -28,7 +28,7 @@ Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, Rea
 ## Design rules (keep these)
 - Colors only from `theme.css` variables. One accent (`--accent`, cobalt), used only for active states, links and status. `--text-3` is the darkest text color allowed anywhere: don't add a darker text color or fade text below it with opacity.
 - **The owner's name is the largest text on the home page.** The headline/tagline sits below it, smaller.
-- **No boxes or grid frames.** Open dark space, generous spacing, and a single 1px `--line` divider only where it helps (between entries, under the navbar). No gradients, drop shadows, or glows.
+- **No boxes or grid frames.** Open dark space, generous spacing, and a single 1px `--line` divider only where it helps (between entries, under the navbar). The one exception the owner chose: a thin `--accent` bar down the left of each Experience/Leadership/Projects row. No gradients, drop shadows, or glows.
 - **Never use `//` as a separator and never number sections, nav links, or labels (no `01`, `02`, ...).** Use plain words; use `·` or `—` if a separator is needed.
 - **Labels and metadata use Calibri** via `--font-label` (`'Calibri', 'Carlito', sans-serif`) and the `.label` class. Headings and body use Inter (`--font-sans`).
 - Motion: `var(--dur)` (200ms) with `var(--ease)`. No springs, particles, or scroll-jacking.

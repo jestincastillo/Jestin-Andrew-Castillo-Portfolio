@@ -714,22 +714,6 @@ section[id] {
   color: var(--text-2);
 }
 
-/* Quick facts under the hero, as open text columns. */
-.specstrip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px 48px;
-  margin: 0;
-  padding: 40px 0 0;
-  border-top: 1px solid var(--line);
-}
-
-.specstrip dd {
-  margin: 6px 0 0;
-  color: var(--text);
-  font-weight: 500;
-}
-
 @media (max-width: 800px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -739,10 +723,6 @@ section[id] {
   .hero__photo {
     order: -1;
     width: 180px;
-  }
-
-  .specstrip {
-    gap: 24px 40px;
   }
 }
 

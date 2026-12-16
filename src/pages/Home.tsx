@@ -65,15 +65,6 @@ function Hero() {
           </div>
           <ProfilePhoto />
         </div>
-
-        <dl className="specstrip">
-          {profile.quickSpecs.map((spec) => (
-            <div key={spec.label} className="specstrip__cell">
-              <dt className="label">{spec.label}</dt>
-              <dd>{spec.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )

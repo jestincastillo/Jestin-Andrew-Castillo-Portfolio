@@ -56,7 +56,7 @@ const bajaLeadership = {
       video: {
         src: 'videos/baja/ohio-endurance-40s.mp4',
         poster: 'baja/ohio-endurance-poster.jpg',
-        caption: 'Endurance race, Baja SAE Ohio 2026: 40 seconds of driver POV footage (Video: @glawrence_photography)',
+        caption: 'Baja SAE, Ohio 2026, Completion of 4-Hour Endurance Race: Driver POV, (Video: @glawrence_photography)',
       },
       images: [{ src: 'baja/dsc05794.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' }],
       columns: 1,

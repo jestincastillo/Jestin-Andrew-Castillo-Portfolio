@@ -18,7 +18,7 @@ const steeringWheel = {
   id: 'lbr-steering-wheel',
   org: 'Longhorn Baja Racing',
   title: 'Steering Wheel for a Baja SAE Off-Road Vehicle',
-  navLabel: 'Baja Steering Wheel',
+  navLabel: 'Baja SAE Steering Wheel',
   summary: '[One or two sentences: what the steering wheel is and the main goal of the design.]',
   brief: '[One sentence for the home page row: what it does, who it fits, and one key number.]',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
@@ -80,10 +80,10 @@ const steeringWheel = {
       title: 'FEA',
       paragraphs: ['[Analysis type, load cases, boundary conditions, and results.]'],
       images: [
-        { src: 'steering-wheel/fea-von-mises.jpg', caption: '[Von Mises Stress, load case]' },
-        { src: 'steering-wheel/fea-total-deformation.jpg', caption: '[Total Deformation, load case]' },
+        { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
+        { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
       ],
-      columns: 1,
+      columns: 2,
       centered: true,
     },
     {

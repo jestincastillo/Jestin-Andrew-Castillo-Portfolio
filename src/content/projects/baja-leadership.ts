@@ -58,6 +58,20 @@ const bajaLeadership = {
         poster: 'baja/ohio-endurance-poster.jpg',
         caption: 'Baja SAE, Ohio 2026, Completion of 4-Hour Endurance Race: Driver POV, (Video: @glawrence_photography)',
       },
+      // Two-column row under the race video. Save the brake test clip as
+      // public/videos/baja/brake-test-pass.mp4 and it appears automatically.
+      videos: [
+        {
+          src: 'videos/baja/egress-test-pass.mp4',
+          poster: 'baja/egress-test-poster.jpg',
+          caption: 'Peter Egress Test Pass: out in 3.56 seconds, under the 5-second egress requirement',
+        },
+        {
+          src: 'videos/baja/brake-test-pass.mp4',
+          caption:
+            'Brake Test Pass, Technical Inspection: the car must reach max speed, begin braking when the front tires line up with the first two cones, and come to a full stop between the four cones',
+        },
+      ],
       images: [{ src: 'baja/dsc05794.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' }],
       columns: 1,
       centered: true,

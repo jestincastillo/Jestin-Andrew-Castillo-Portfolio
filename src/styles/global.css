@@ -897,6 +897,33 @@ section[id] {
   background: var(--media);
 }
 
+/* A row of two smaller clips. Square frames show the whole clip, portrait
+   (phone) or landscape, without cropping. */
+.clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 8px 0 40px;
+}
+
+.clips .clip {
+  margin: 0;
+}
+
+.clips .clip__frame {
+  aspect-ratio: 1 / 1;
+}
+
+.clips .clip video {
+  object-fit: contain;
+}
+
+@media (max-width: 560px) {
+  .clips {
+    grid-template-columns: 1fr;
+  }
+}
+
 .clip figcaption {
   margin-top: 12px;
   text-align: center;

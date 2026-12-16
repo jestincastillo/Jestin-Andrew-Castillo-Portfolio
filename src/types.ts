@@ -34,6 +34,8 @@ export interface ProjectSection {
   images?: ProjectImage[]
   /** Optional short video clip shown after the text, before the pictures. */
   video?: ProjectVideo
+  /** Optional row of smaller clips, two per row, shown after `video` and before the pictures. */
+  videos?: ProjectVideo[]
   /** How many images per row on desktop (defaults to 1 for a single image, otherwise 2). */
   columns?: 1 | 2 | 3
   /** true = center the images and their captions (a leftover image on the last row sits in the middle). */

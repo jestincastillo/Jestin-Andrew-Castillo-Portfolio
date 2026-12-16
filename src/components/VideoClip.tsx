@@ -8,7 +8,7 @@ import Icon from './Icon'
  * A short muted clip that loops quietly once it scrolls into view, with
  * controls to unmute or pause. People who prefer reduced motion get a paused
  * clip they can start themselves. If the file hasn't been added yet, a
- * placeholder shows where to put it (locally) or hides it (live site).
+ * placeholder shows where to put it (locally) or "Video coming soon" (live site).
  */
 export default function VideoClip({ video }: { video: ProjectVideo }) {
   const [failed, setFailed] = useState(false)
@@ -21,15 +21,15 @@ export default function VideoClip({ video }: { video: ProjectVideo }) {
     if (inView && !reduceMotion) videoRef.current?.play().catch(() => {})
   }, [inView, reduceMotion])
 
+  // A clip that hasn't been added yet keeps its spot, like a missing picture.
   if (failed) {
-    if (!import.meta.env.DEV) return null
     return (
-      <figure className="clip">
+      <figure className="clip is-in">
         <div className="frame frame--missing clip__frame">
           <div className="frame__placeholder">
             <Icon name="image" size={26} />
-            <span>Add video clip</span>
-            <code>public/{video.src}</code>
+            <span>{import.meta.env.DEV ? 'Add video clip' : 'Video coming soon'}</span>
+            {import.meta.env.DEV && <code>public/{video.src}</code>}
           </div>
         </div>
         {video.caption && <figcaption>{video.caption}</figcaption>}

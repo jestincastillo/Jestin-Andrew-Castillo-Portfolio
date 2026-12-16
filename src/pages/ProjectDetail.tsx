@@ -272,6 +272,13 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
         </ul>
       )}
       {section.video && <VideoClip video={section.video} />}
+      {section.videos && section.videos.length > 0 && (
+        <div className="clips">
+          {section.videos.map((clip) => (
+            <VideoClip key={clip.src} video={clip} />
+          ))}
+        </div>
+      )}
       {section.images && section.images.length > 0 && (
         <Gallery images={section.images} columns={section.columns} centered={section.centered} size={section.imageSize} />
       )}

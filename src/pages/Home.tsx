@@ -140,7 +140,7 @@ function Leadership() {
       <div className="shell">
         <SectionHead title="Leadership" />
         <div className="entries">
-          {/* Dedicated leadership pages (e.g. Longhorn Baja Racing) come first, as full rows with a button. */}
+          {/* Dedicated leadership pages (e.g. Longhorn Baja Racing) come first, as full rows with an image. */}
           {leadership
             .filter(({ project }) => project.category === 'leadership')
             .map(({ project }) => (
@@ -155,8 +155,6 @@ function Leadership() {
                 image={project.cover}
                 altImage={secondaryImage(project)}
                 to={projectPath(project)}
-                cta={project.cta}
-                featured
               />
             ))}
           {leadership.filter(({ project }) => project.category !== 'leadership').map(({ project, points }) => (

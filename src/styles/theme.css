@@ -1,17 +1,17 @@
 /* ───────────────────────────────────────────────────────────────────────────
-   DESIGN TOKENS: near-black indigo (#060414) with one restrained accent.
+   DESIGN TOKENS: near-black indigo (#06041e) with one restrained accent.
    Every color, font and timing on the site comes from here.
    ─────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Surfaces: all tuned to the #060414 page background */
-  --bg: #060414; /* page background, every page */
-  --surface: #0f0c23; /* slightly lifted (buttons, lightbox controls) */
-  --surface-hover: #171331; /* hover / active */
-  --media: #0b091d; /* behind images while they load or letterbox */
+  /* Surfaces: all tuned to the #06041e page background */
+  --bg: #06041e; /* page background, every page */
+  --surface: #0f0c2d; /* slightly lifted (buttons, lightbox controls) */
+  --surface-hover: #17133b; /* hover / active */
+  --media: #0b0927; /* behind images while they load or letterbox */
 
   /* Hairlines */
-  --line: #221e3b;
+  --line: #221e45;
 
   /* Text: soft whites and cool greys that read well on near-black */
   --text: #f3f3f8; /* primary */
@@ -23,8 +23,8 @@
   --accent-hover: #60a5fa;
   --accent-ink: #ffffff;
 
-  --overlay: rgba(6, 4, 20, 0.96);
-  --nav-bg: rgba(6, 4, 20, 0.85);
+  --overlay: rgba(6, 4, 30, 0.96);
+  --nav-bg: rgba(6, 4, 30, 0.85);
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

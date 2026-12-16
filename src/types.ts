@@ -79,8 +79,6 @@ export interface Project {
    * own part, in the order written, with its subsections inside.
    */
   layout?: 'dossier' | 'sections'
-  /** Text of the main button on this page's home page row. Defaults to "View case study ->". */
-  cta?: string
   /** Organization or team, e.g. "Longhorn Baja Racing". */
   org: string
   /** Optional label on the project card and navbar dropdown, e.g. 'In Progress'. */

@@ -21,7 +21,7 @@ body {
   background: var(--bg);
   color: var(--text-2);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
@@ -85,7 +85,7 @@ code {
 
 .label {
   font-family: var(--font-label);
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 400;
   letter-spacing: 0.07em;
   line-height: 1.5;
@@ -95,7 +95,7 @@ code {
 
 .label-link {
   font-family: var(--font-label);
-  font-size: 0.85rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -113,7 +113,7 @@ code {
   align-items: center;
   gap: 7px;
   font-family: var(--font-label);
-  font-size: 0.78rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -140,7 +140,7 @@ code {
   border: 1px solid var(--line);
   border-radius: 4px;
   font-family: var(--font-label);
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -446,7 +446,7 @@ section[id] {
   padding: 0 14px;
   border-radius: 4px;
   font-family: var(--font-label);
-  font-size: 0.86rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -495,11 +495,13 @@ section[id] {
 }
 
 .nav__group + .nav__group {
-  margin-top: 10px;
+  margin-top: 14px;
 }
 
+/* margin: 0 overrides the site-wide paragraph spacing, keeping each heading tight to its items. */
 .nav__group-head {
-  padding: 0 10px 4px;
+  margin: 0;
+  padding: 0 10px 2px;
   color: var(--text-3);
 }
 
@@ -508,7 +510,7 @@ section[id] {
   padding: 8px 10px;
   border-radius: 4px;
   color: var(--text-2);
-  font-size: 0.95rem;
+  font-size: 1.02rem;
 }
 
 .nav__item:hover {
@@ -658,7 +660,7 @@ section[id] {
 .hero__photo-caption {
   margin-top: 12px;
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--text-2);
 }
@@ -789,7 +791,7 @@ section[id] {
   padding: 16px;
   text-align: center;
   font-family: var(--font-label);
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -898,7 +900,7 @@ section[id] {
 .clip figcaption {
   margin-top: 12px;
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--text-2);
 }
 
@@ -921,7 +923,7 @@ section[id] {
 
 .gallery__item figcaption {
   margin-top: 12px;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--text-2);
   white-space: pre-line;
@@ -986,7 +988,7 @@ section[id] {
   justify-content: space-between;
   gap: 16px;
   margin-top: 14px;
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   color: var(--text-2);
   white-space: pre-line;
 }
@@ -994,7 +996,7 @@ section[id] {
 .lightbox__count {
   margin-left: auto;
   font-family: var(--font-label);
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   letter-spacing: 0.07em;
   color: var(--text-3);
 }
@@ -1115,14 +1117,14 @@ section[id] {
   min-width: 4em;
   text-align: center;
   font-family: var(--font-label);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--text);
 }
 
 .zoom__hint {
   margin-left: 8px;
   font-family: var(--font-label);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -1208,7 +1210,7 @@ section[id] {
 .spec__row dd {
   margin: 6px 0 0;
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 1.02rem;
   line-height: 1.5;
 }
 
@@ -1227,7 +1229,7 @@ section[id] {
   background: none;
   text-align: left;
   font-family: var(--font-label);
-  font-size: 0.86rem;
+  font-size: 0.98rem;
   letter-spacing: 0.04em;
   color: var(--text-2);
   cursor: pointer;

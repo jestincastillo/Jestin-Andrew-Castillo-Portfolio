@@ -21,17 +21,13 @@ interface EntryRowProps {
   altImage?: ProjectImage
   /** The case study page this row links to. */
   to: string
-  /** Button text. Defaults to "View case study ->". */
-  cta?: string
-  /** Shows the link as a solid button instead of a text link, for rows that must stand out. */
-  featured?: boolean
 }
 
 /**
  * One open, unboxed row on the home page: just the essentials and a link to the
  * full case study. All deeper detail lives on the case study page.
  */
-export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, to, cta, featured }: EntryRowProps) {
+export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, to }: EntryRowProps) {
   const shownMetrics = metrics?.slice(0, 2) ?? []
   const shownTools = tools?.slice(0, 3) ?? []
 
@@ -66,8 +62,8 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
 
         <div className="entry__foot">
           {shownTools.length > 0 && <span className="label">{shownTools.join(' / ')}</span>}
-          <Link to={to} className={featured ? 'btn btn--primary entry__cta' : 'label-link entry__cta'}>
-            {cta ?? 'View case study ->'}
+          <Link to={to} className="label-link entry__cta">
+            View case study -&gt;
           </Link>
         </div>
       </div>

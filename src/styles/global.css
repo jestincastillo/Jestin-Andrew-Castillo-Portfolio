@@ -459,6 +459,80 @@ section[id] {
   color: var(--text);
 }
 
+/* Experience dropdown: opens on hover or keyboard focus (desktop). */
+.nav__drop {
+  position: relative;
+}
+
+.nav__caret {
+  margin-left: 6px;
+  font-size: 0.7em;
+  opacity: 0.7;
+}
+
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  padding: 14px 8px 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    visibility var(--dur);
+}
+
+.nav__drop:hover .nav__menu,
+.nav__drop:focus-within .nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.nav__group + .nav__group {
+  margin-top: 10px;
+}
+
+.nav__group-head {
+  padding: 0 10px 4px;
+  color: var(--text-3);
+}
+
+.nav__item {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.nav__item:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.nav__item.is-active {
+  color: var(--accent);
+}
+
+/* Phone menu: the same items, indented under Experience. */
+.nav__sub-items {
+  padding: 0 0 8px 16px;
+}
+
+.nav__sub-items .nav__item {
+  padding: 8px 0;
+}
+
+.nav__sub-items .nav__item:hover {
+  background: none;
+}
+
 /* The page you're on is highlighted in the accent blue. */
 .nav__link.is-active,
 .nav__link.is-active:hover {

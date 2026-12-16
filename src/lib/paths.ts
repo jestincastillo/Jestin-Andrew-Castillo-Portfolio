@@ -2,9 +2,11 @@ import type { Project } from '../types'
 
 const BASE = import.meta.env.BASE_URL
 
-/** Page address for a project: /experience/<id> for industry work, /projects/<id> otherwise. */
+/** Page address: /experience/<id> for industry work, /leadership/<id> for leadership roles, /projects/<id> otherwise. */
 export function projectPath(project: Project) {
-  return project.category === 'industry' ? `/experience/${project.id}` : `/projects/${project.id}`
+  if (project.category === 'industry') return `/experience/${project.id}`
+  if (project.category === 'leadership') return `/leadership/${project.id}`
+  return `/projects/${project.id}`
 }
 
 /**

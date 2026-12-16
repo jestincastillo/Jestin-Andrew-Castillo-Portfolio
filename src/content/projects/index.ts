@@ -1,6 +1,7 @@
 import type { Project } from '../../types'
 import agentic from './agentic'
 import baja from './baja'
+import bajaLeadership from './baja-leadership'
 import enable from './enable'
 import neurotech from './neurotech'
 
@@ -20,7 +21,7 @@ import neurotech from './neurotech'
 // the "Industry Experience" menu; everything else shows under "Projects".
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const projects: Project[] = [neurotech, baja, enable, agentic]
+export const projects: Project[] = [neurotech, baja, enable, agentic, bajaLeadership]
 
 /** Shown under the Industry Experience list. Set to '' to hide it. */
 export const industryMoreNote = 'More to come…'
@@ -29,10 +30,13 @@ export const industryMoreNote = 'More to come…'
 export const projectsMoreNote = 'More to come…'
 
 /** Student and design-team projects (Projects menu and page). */
-export const designProjects = projects.filter((p) => p.category !== 'industry')
+export const designProjects = projects.filter((p) => !p.category || p.category === 'project')
 
 /** Jobs and internships (Industry Experience menu). */
 export const industryExperience = projects.filter((p) => p.category === 'industry')
+
+/** Dedicated leadership role pages (Leadership section and the Experience menu). */
+export const leadershipPages = projects.filter((p) => p.category === 'leadership')
 
 export function getProject(id: string | undefined) {
   return projects.find((p) => p.id === id)

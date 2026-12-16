@@ -67,10 +67,20 @@ export interface Project {
   /** Used in the URL: /projects/<id>. Lowercase letters, numbers, and dashes only. */
   id: string
   /**
-   * Which navbar menu this belongs in. 'project' (the default if left out) goes
-   * under Projects; 'industry' goes under Industry Experience.
+   * Where this page lives. 'project' (the default if left out) goes under
+   * Projects (/projects/<id>); 'industry' under Experience (/experience/<id>);
+   * 'leadership' is a leadership role page (/leadership/<id>), featured in the
+   * Leadership section and the Experience menu.
    */
-  category?: 'project' | 'industry'
+  category?: 'project' | 'industry' | 'leadership'
+  /**
+   * 'dossier' (default) groups sections into the four fixed parts (Objective,
+   * Design, Validation, Outcomes). 'sections' makes each top-level section its
+   * own part, in the order written, with its subsections inside.
+   */
+  layout?: 'dossier' | 'sections'
+  /** Text of the main button on this page's home page row. Defaults to "View case study ->". */
+  cta?: string
   /** Organization or team, e.g. "Longhorn Baja Racing". */
   org: string
   /** Optional label on the project card and navbar dropdown, e.g. 'In Progress'. */

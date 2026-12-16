@@ -129,19 +129,7 @@ const baja = {
       ],
       images: [{ src: 'baja/manufactured.jpg', caption: 'Finished part installed on the car' }],
     }, */
-    {
-      // Footage and photos from competition. Shown with the testing/validation part of the page.
-      title: 'On Track at Baja SAE Ohio 2026',
-      phase: 'validation',
-      video: {
-        src: 'videos/baja/ohio-endurance-40s.mp4',
-        poster: 'baja/ohio-endurance-poster.jpg',
-        caption: 'Endurance race, Baja SAE Ohio 2026: 40 seconds of driver POV footage (Video: @glawrence_photography)',
-      },
-      images: [{ src: 'baja/dsc05794.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' }],
-      columns: 1,
-      centered: true,
-    },
+    // The Ohio 2026 race video and Car 185 photo live on the leadership page (baja-leadership.ts).
     {
       title: 'Results & Next Steps',
       //status: 'In Progress',

@@ -16,7 +16,8 @@ Version 2 of a personal engineering portfolio: React 18 + TypeScript + Vite, Rea
 - `src/content/about.ts`: leadership entries (shown under Experience and on each case study)
 - `src/content/projects/*.ts`: one file per project; each default-exports an object that `satisfies Project`, including `metrics` (2–3 hard numbers) and `materials`
 - `src/content/projects/index.ts`: ordered project list, plus `designProjects`, `industryExperience`, and the "More to come…" notes
-- A project with `category: 'industry'` appears under Experience with its page at `/experience/<id>`; all others are Projects at `/projects/<id>`. Build links with `projectPath()` from `src/lib/paths.ts`.
+- A project with `category: 'industry'` appears under Experience with its page at `/experience/<id>`; `category: 'leadership'` is a leadership role page at `/leadership/<id>` (featured first in the home page Leadership section and in the Experience nav dropdown; its Leadership Overview bullets come from its entry in `src/content/about.ts`); all others are Projects at `/projects/<id>`. Build links with `projectPath()` from `src/lib/paths.ts`.
+- `layout: 'sections'` on a project makes each top-level section its own part of the page, in written order (used by `baja-leadership.ts`); the default groups sections into Objective / Design / Validation / Outcomes.
 - `src/types.ts`: content types (`Project`, `ProjectSection`, `ProjectMetric`, `DossierPhase`, ...)
 - `src/lib/format.ts`: year range, short summaries, and which case-study part a section belongs to
 - `src/pages/`: `Home` (the single scrolling page), `ProjectDetail` (dossier), `NotFound`

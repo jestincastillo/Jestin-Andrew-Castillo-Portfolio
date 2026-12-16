@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../content/profile'
+import { industryExperience, leadershipPages } from '../content/projects'
+import { projectPath } from '../lib/paths'
 import Icon from './Icon'
 import { useResume } from './ResumeButton'
 
@@ -13,12 +15,23 @@ const LINKS = [
   { to: '/contact', label: 'Contact' },
 ]
 
+// The Experience menu lists every role page, grouped, so a visitor can jump
+// straight to one (e.g. Leadership → Longhorn Baja Racing) from anywhere.
+const EXPERIENCE_MENU = [
+  { heading: 'Leadership', items: leadershipPages },
+  { heading: 'Industry', items: industryExperience },
+].filter((group) => group.items.length > 0)
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const resume = useResume()
 
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    setOpen(false)
+    // Closes the Experience dropdown after choosing an item (it stays open while a link inside has focus).
+    if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.nav__drop')) document.activeElement.blur()
+  }, [pathname])
 
   useEffect(() => {
     if (!open) return
@@ -27,16 +40,43 @@ export default function Navbar() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
-  // A project page counts as being inside its section, e.g. /projects/x → Projects.
-  // Home is only active on the home page itself.
-  const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`))
+  // A project page counts as being inside its section, e.g. /projects/x → Projects,
+  // and leadership pages count as Experience. Home is only active on the home page itself.
+  const isActive = (to: string) => {
+    if (to === '/') return pathname === '/'
+    if (to === '/experience' && pathname.startsWith('/leadership/')) return true
+    return pathname === to || pathname.startsWith(`${to}/`)
+  }
   const linkClass = (to: string) => () => `nav__link ${isActive(to) ? 'is-active' : ''}`
+  const itemClass = (to: string) => `nav__item ${pathname === to ? 'is-active' : ''}`
 
-  const links = LINKS.map((link) => (
-    <NavLink key={link.to} to={link.to} className={linkClass(link.to)}>
-      {link.label}
-    </NavLink>
+  const menuItems = EXPERIENCE_MENU.map((group) => (
+    <div key={group.heading} className="nav__group">
+      <p className="nav__group-head label">{group.heading}</p>
+      {group.items.map((project) => (
+        <Link key={project.id} to={projectPath(project)} className={itemClass(projectPath(project))}>
+          {project.org}
+        </Link>
+      ))}
+    </div>
   ))
+
+  const links = (mobile: boolean) =>
+    LINKS.map((link) =>
+      link.to === '/experience' && EXPERIENCE_MENU.length > 0 ? (
+        <div key={link.to} className={mobile ? 'nav__sub' : 'nav__drop'}>
+          <NavLink to={link.to} className={linkClass(link.to)} aria-haspopup={mobile ? undefined : 'true'}>
+            {link.label}
+            {!mobile && <span className="nav__caret" aria-hidden="true">▾</span>}
+          </NavLink>
+          <div className={mobile ? 'nav__sub-items' : 'nav__menu'}>{menuItems}</div>
+        </div>
+      ) : (
+        <NavLink key={link.to} to={link.to} className={linkClass(link.to)}>
+          {link.label}
+        </NavLink>
+      ),
+    )
 
   const resumeLink = resume.available ? (
     <a href={resume.url} download={resume.fileName} className="nav__resume">
@@ -52,7 +92,7 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav__links" aria-label="Main">
-          {links}
+          {links(false)}
           {resumeLink}
         </nav>
 
@@ -70,7 +110,7 @@ export default function Navbar() {
 
       {open && (
         <nav id="mobile-menu" className="nav__mobile shell" aria-label="Mobile">
-          {links}
+          {links(true)}
           {resumeLink}
         </nav>
       )}

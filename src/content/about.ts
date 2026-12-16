@@ -38,7 +38,8 @@ export const about = {
       ],
     },
     {
-      projectId: 'longhorn-baja-racing',
+      // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.
+      projectId: 'baja-leadership',
       points: [
         "Driving 7 interdisciplinary subteams to refine and optimize integration, streamlining cross-functional workflows and eliminating pre-existing bottlenecks",
         "Optimizing an all-terrain race car's ergonomics, which encapsulates driver comfort, safety, and the vehicle's control systems for a 4-hour endurance race along a rugged track",

@@ -5,9 +5,9 @@ import ImageFrame from '../components/ImageFrame'
 import MetricsStrip from '../components/MetricsStrip'
 import VideoClip from '../components/VideoClip'
 import { about } from '../content/about'
-import { designProjects, getProject, industryExperience } from '../content/projects'
+import { designProjects, getProject, industryExperience, leadershipPages } from '../content/projects'
 import { PHASES, projectCategory, projectYear, sectionPhase } from '../lib/format'
-import { projectPath } from '../lib/paths'
+import { projectPath, slugify } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Project, ProjectSection } from '../types'
 import NotFound from './NotFound'
@@ -28,25 +28,30 @@ export default function ProjectDetail() {
 
 function Dossier({ project }: { project: Project }) {
   const isIndustry = project.category === 'industry'
-  const group = isIndustry ? industryExperience : designProjects
+  const isLeadership = project.category === 'leadership'
+  const group = isIndustry ? industryExperience : isLeadership ? leadershipPages : designProjects
   const index = group.findIndex((p) => p.id === project.id)
   const prev = group.length > 1 ? group[(index - 1 + group.length) % group.length] : null
   const next = group.length > 1 ? group[(index + 1) % group.length] : null
 
   const highlights = project.highlights?.filter((h) => h.trim() !== '') ?? []
+  // 'sections' layout: each top-level section is its own part, shown without repeating its title.
+  const bySection = project.layout === 'sections'
 
-  // Group sections into the four dossier parts, keeping each part's fixed number (01–04).
-  const phases = useMemo(
+  const phases = useMemo<{ id: string; title: string; sections: ProjectSection[] }[]>(
     () =>
-      PHASES.map((phase, i) => ({
-        ...phase,
-        // Software/industry work isn't mechanical, so its design part gets a neutral name.
-        title: isIndustry && phase.id === 'design' ? 'System Architecture & Design' : phase.title,
-        num: String(i + 1).padStart(2, '0'),
-        sections: project.sections.filter((s) => sectionPhase(s) === phase.id),
-      })).filter((phase) => phase.sections.length > 0 || (phase.id === 'outcomes' && highlights.length > 0)),
-    [project, highlights.length, isIndustry],
+      bySection
+        ? project.sections.map((section) => ({ id: slugify(section.title), title: section.title, sections: [section] }))
+        : // Group sections into the four dossier parts.
+          PHASES.map((phase) => ({
+            ...phase,
+            // Software/industry work isn't mechanical, so its design part gets a neutral name.
+            title: isIndustry && phase.id === 'design' ? 'System Architecture & Design' : phase.title,
+            sections: project.sections.filter((s) => sectionPhase(s) === phase.id),
+          })).filter((phase) => phase.sections.length > 0 || (phase.id === 'outcomes' && highlights.length > 0)),
+    [project, highlights.length, isIndustry, bySection],
   )
+  const roleTitle = isLeadership ? 'Leadership Overview' : 'Role & Responsibilities'
   // Leadership bullets from src/content/about.ts, if this project has a leadership entry.
   const responsibilities = about.leadership.find((entry) => entry.projectId === project.id)?.points ?? []
   const hasRole = responsibilities.length > 0
@@ -65,15 +70,16 @@ function Dossier({ project }: { project: Project }) {
     ['Materials / Mfg', project.materials?.join(' · ')],
     ['Tools', tools?.join(' · ')],
     ['Focus', project.tags.join(' · ')],
-    ['Status', project.status ?? 'Complete'],
+    // A leadership role's timeline ("... – Present") already says whether it's ongoing.
+    ['Status', isLeadership ? project.status : (project.status ?? 'Complete')],
   ]
 
   return (
     <article className="band dossier">
       <div className="shell">
         <div className="dossier__crumbs label">
-          <Link to={isIndustry ? '/experience' : '/projects'} className="label-link">
-            &larr; {isIndustry ? 'All experience' : 'All projects'}
+          <Link to={isIndustry ? '/experience' : isLeadership ? '/experience' : '/projects'} className="label-link">
+            &larr; {isIndustry ? 'All experience' : isLeadership ? 'Back to experience' : 'All projects'}
           </Link>
           <span>{projectCategory(project)}</span>
           <span>{projectYear(project.timeline)}</span>
@@ -117,7 +123,7 @@ function Dossier({ project }: { project: Project }) {
                     className={active === 'phase-role' ? 'is-active' : ''}
                     onClick={() => document.getElementById('phase-role')?.scrollIntoView({ block: 'start' })}
                   >
-                    Role &amp; Responsibilities
+                    {roleTitle}
                   </button>
                 </li>
               )}
@@ -148,7 +154,7 @@ function Dossier({ project }: { project: Project }) {
           <div className="dossier__main">
             {hasRole && (
               <section id="phase-role" className="phase">
-                <h2 className="phase__head">Role &amp; Responsibilities</h2>
+                <h2 className="phase__head">{roleTitle}</h2>
                 <div className="dsec">
                   <h3 className="dsec__title">{project.role.trim()}</h3>
                   <ul className="ticks">
@@ -173,7 +179,7 @@ function Dossier({ project }: { project: Project }) {
                 )}
 
                 {phase.sections.map((section, j) => (
-                  <Section key={`${section.title}-${j}`} section={section} />
+                  <Section key={`${section.title}-${j}`} section={section} bare={bySection} />
                 ))}
               </section>
             ))}
@@ -197,17 +203,23 @@ function Dossier({ project }: { project: Project }) {
   )
 }
 
-function Section({ section, sub = false }: { section: ProjectSection; sub?: boolean }) {
+/**
+ * One section. `bare` skips its title (used when the part heading above already
+ * shows it); its subsections then render as full-size blocks.
+ */
+function Section({ section, sub = false, bare = false }: { section: ProjectSection; sub?: boolean; bare?: boolean }) {
   // Skip blank paragraphs like '' so they don't leave an empty gap.
   const paragraphs = section.paragraphs?.filter((p) => p.trim() !== '') ?? []
   const Heading = sub ? 'h4' : 'h3'
 
   return (
     <div className={sub ? 'dsub' : 'dsec'}>
-      <Heading className="dsec__title">
-        {section.title}
-        {section.status && <span className="status">{section.status}</span>}
-      </Heading>
+      {!bare && (
+        <Heading className="dsec__title">
+          {section.title}
+          {section.status && <span className="status">{section.status}</span>}
+        </Heading>
+      )}
       {paragraphs.map((paragraph, i) => (
         <p key={i}>{paragraph}</p>
       ))}
@@ -223,7 +235,7 @@ function Section({ section, sub = false }: { section: ProjectSection; sub?: bool
         <Gallery images={section.images} columns={section.columns} centered={section.centered} />
       )}
       {section.subsections?.map((subsection, k) => (
-        <Section key={`${subsection.title}-${k}`} section={subsection} sub />
+        <Section key={`${subsection.title}-${k}`} section={subsection} sub={!bare} />
       ))}
     </div>
   )

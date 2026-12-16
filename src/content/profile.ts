@@ -18,7 +18,7 @@ export const profile = {
 
   /** The strip of key facts along the bottom of the home page hero. */
   quickSpecs: [
-    { label: 'Discipline', value: 'Mechanical Design' },
+    { label: 'Discipline', value: 'Mechanical Engineering & Business Foundations' },
     { label: 'CAD', value: 'SolidWorks · Fusion 360' },
     { label: 'Analysis', value: 'FEA · ANSYS' },
     { label: 'Fabrication', value: 'FDM · Machining' },

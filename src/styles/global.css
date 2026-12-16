@@ -300,8 +300,14 @@ section[id] {
   color: var(--text);
 }
 
+/* Description and metric labels in white, so they read at a glance. */
 .entry__summary {
   margin-bottom: 28px;
+  color: var(--text);
+}
+
+.entry__metrics dt {
+  color: var(--text);
 }
 
 /* Up to two numbers, as plain text. */
@@ -661,7 +667,7 @@ section[id] {
 .specstrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px 64px;
+  gap: 28px 48px;
   margin: 0;
   padding: 40px 0 0;
   border-top: 1px solid var(--line);

@@ -274,6 +274,9 @@ section[id] {
 
 .entry--media {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
+  /* A picture taller than the text adds its extra height below the text,
+     instead of spreading it between the date and the title. */
+  grid-template-rows: auto 1fr;
 }
 
 /* coverFill rows get a wider picture column, so less of the picture is trimmed. */
@@ -389,19 +392,35 @@ section[id] {
     min-height: 240px;
   }
 
-  .entry--fill .entry__media .frame,
-  .entry--fill:hover .entry__media .frame--swap {
-    position: absolute;
-    inset: 0;
+  /* The pictures sit on top of the frame (absolute), so they never push the row
+     taller; the frame just fills the stretched picture area. */
+  .entry--fill .entry__media .frame {
     height: 100%;
     aspect-ratio: auto;
     max-height: none;
+    interpolate-size: allow-keywords; /* lets the height below animate to its hover size */
+    transition: height 0.45s var(--ease);
   }
 
-  .entry--fill .entry__media .frame img,
-  .entry--fill .entry__media .frame--swap .frame__img--alt {
+  .entry--fill .entry__media .frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* On hover the frame keeps its width and grows (or shrinks) to the hover
+     picture's own shape, showing all of it, like the other rows do. */
+  @media (hover: hover) {
+    .entry--fill:hover .entry__media .frame--swap {
+      height: auto;
+      aspect-ratio: var(--ar-alt, auto);
+    }
+
+    .entry--fill .entry__media .frame--swap .frame__img--alt {
+      object-fit: contain;
+    }
   }
 }
 
@@ -422,6 +441,7 @@ section[id] {
 
   .entry--media {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
   .entry__media {

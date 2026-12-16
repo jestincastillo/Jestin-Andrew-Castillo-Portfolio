@@ -257,20 +257,6 @@ const bajaLeadership = {
 
     {
       group: SEASON_2027,
-      title: 'Seat & Harness Redesign',
-      paragraphs: [
-        '[How the new seat shell, foam inserts, and harness mounts meet the 2027 rules for all four drivers.]',
-      ],
-      images: [
-        { src: 'baja/2027-seat-cad.jpg', caption: 'New Seat and Harness Mounts CAD' },
-        { src: 'baja/2027-seat-fea.jpg', caption: 'Seat FEA' },
-      ],
-      columns: 2,
-      centered: true,
-    },
-
-    {
-      group: SEASON_2027,
       title: 'Steering Wheel',
       paragraphs: ['[What you are changing on the steering wheel for the new car, and why.]'],
       images: [

@@ -282,6 +282,9 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
       {section.images && section.images.length > 0 && (
         <Gallery images={section.images} columns={section.columns} centered={section.centered} size={section.imageSize} />
       )}
+      {section.imageRows?.map((row, k) => (
+        <Gallery key={k} images={row.images} columns={row.columns} centered={section.centered} size={section.imageSize} />
+      ))}
       {section.sideBySide ? (
         <div className="dsub-cols">
           {section.subsections?.map((subsection, k) => (

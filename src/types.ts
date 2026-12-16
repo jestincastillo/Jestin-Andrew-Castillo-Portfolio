@@ -54,6 +54,8 @@ export interface ProjectSection {
   groupLabel?: string
   /** 'small' shows this section's pictures at a small size (e.g. reference diagrams). */
   imageSize?: 'small'
+  /** Picture rows shown one after another, each with its own column count (use instead of `images`). */
+  imageRows?: { images: ProjectImage[]; columns?: 1 | 2 | 3 }[]
   /** Show the subsections next to each other in columns (e.g. throttle on the left, brake on the right). */
   sideBySide?: boolean
   /**

@@ -296,12 +296,17 @@ const bajaLeadership = {
       group: SEASON_2027,
       title: 'Steering Wheel',
       paragraphs: ['[What you are changing on the steering wheel for the new car, and why.]'],
-      images: [
-        { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
-        { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
-        { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
+      // CAD full width on top, the two FEA results side by side below it.
+      imageRows: [
+        { images: [{ src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' }], columns: 1 },
+        {
+          images: [
+            { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
+            { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
+          ],
+          columns: 2,
+        },
       ],
-      columns: 2,
       centered: true,
     },
   ],

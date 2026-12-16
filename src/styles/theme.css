@@ -17,6 +17,8 @@
   --text: #f3f3f8; /* primary */
   --text-2: #a9abc0; /* body */
   --text-3: #7a7c94; /* metadata and labels */
+  --text-row: #cecfdc; /* experience/project row descriptions: halfway between --text-2 and --text */
+  --text-row-label: #b6b8c6; /* row number labels: halfway between --text-3 and --text */
 
   /* The one accent: active states, links, status indicators only */
   --accent: #3b82f6;

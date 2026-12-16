@@ -1,3 +1,4 @@
+import { useEffect, useRef, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { ProjectImage, ProjectMetric } from '../types'
 import ImageFrame from './ImageFrame'
@@ -32,9 +33,57 @@ interface EntryRowProps {
 export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, fill, to }: EntryRowProps) {
   const shownMetrics = metrics?.slice(0, 2) ?? []
   const shownTools = tools?.slice(0, 3) ?? []
+  const mediaRef = useRef<HTMLAnchorElement>(null)
+  // The picture area's latest height, kept up to date so that on mouse-out we still
+  // know how tall it was while hovered (by then the browser has already reset it).
+  const lastHeight = useRef(0)
+
+  useEffect(() => {
+    const media = mediaRef.current
+    if (!fill || !media) return
+    const observer = new ResizeObserver(([entry]) => {
+      lastHeight.current = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height
+    })
+    observer.observe(media)
+    return () => observer.disconnect()
+  }, [fill])
+
+  // For full-height (fill) rows, the hover picture's own height pushes the row taller,
+  // which CSS animates. On mouse-out the row would snap back, so hold it at its hovered
+  // height and ease it down to normal: the reverse of the grow animation.
+  const retract = (e: MouseEvent<HTMLElement>) => {
+    const media = mediaRef.current
+    const meta = e.currentTarget.querySelector('.entry__meta')
+    const main = e.currentTarget.querySelector('.entry__main')
+    if (!media || !meta || !main) return
+    // Resting height: the picture area spans from the date line to the bottom of the text.
+    const rest = main.getBoundingClientRect().bottom - meta.getBoundingClientRect().top
+    if (lastHeight.current <= rest + 1) return // the hover picture didn't make the row taller
+    media.style.transition = 'none'
+    media.style.minHeight = `${lastHeight.current}px`
+    void media.offsetHeight // apply the held height before animating away from it
+    media.style.transition = 'min-height 0.45s var(--ease)'
+    media.style.minHeight = `${rest}px`
+    const done = (t: TransitionEvent) => {
+      if (t.target !== media || t.propertyName !== 'min-height') return
+      media.removeEventListener('transitionend', done)
+      clearRetract()
+    }
+    media.addEventListener('transitionend', done)
+  }
+  const clearRetract = () => {
+    const media = mediaRef.current
+    if (!media) return
+    media.style.transition = ''
+    media.style.minHeight = ''
+  }
 
   return (
-    <article className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''}`}>
+    <article
+      className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''}`}
+      onMouseLeave={image && fill ? retract : undefined}
+      onMouseEnter={image && fill ? clearRetract : undefined}
+    >
       <div className="entry__meta label">
         {index && <span className="entry__index">{index}</span>}
         <span>{dates}</span>
@@ -71,7 +120,7 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
       </div>
 
       {image && (
-        <Link to={to} className="entry__media" tabIndex={-1} aria-hidden="true">
+        <Link ref={mediaRef} to={to} className="entry__media" tabIndex={-1} aria-hidden="true">
           <ImageFrame image={image} altImage={altImage} fit="contain" />
         </Link>
       )}

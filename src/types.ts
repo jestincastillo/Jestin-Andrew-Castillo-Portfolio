@@ -11,6 +11,11 @@ export interface ProjectImage {
   src: string
   /** Shown under the image. */
   caption?: string
+  /**
+   * Which part to keep in view when a frame trims the picture to fill it, as
+   * "x% y%" (e.g. '60% 50%' keeps slightly right of center). Defaults to the center.
+   */
+  focus?: string
   /** Screen-reader description. Falls back to the caption. */
   alt?: string
 }

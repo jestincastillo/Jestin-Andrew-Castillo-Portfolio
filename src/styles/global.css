@@ -273,7 +273,7 @@ section[id] {
 }
 
 .entry--media {
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 540px);
 }
 
 .entry__meta {
@@ -353,26 +353,29 @@ section[id] {
   color: var(--text);
 }
 
+/* On wide screens the picture runs the full height of the row, level with the
+   blue bar from top to bottom, and fills it edge to edge (trimming the sides if needed). */
 .entry__media {
+  position: relative;
   grid-column: 2;
   grid-row: 1 / span 2;
-  align-self: start;
+  align-self: stretch;
+  min-height: 240px;
   overflow: hidden;
   border-radius: 6px;
 }
 
-/* The frame takes the shape of the picture it shows (4:3 until the picture loads),
-   and reshapes smoothly when the hover picture fades in, so neither is shrunk to fit. */
 .entry__media .frame {
-  aspect-ratio: var(--ar, 4 / 3);
-  max-height: 80vh;
-  transition: aspect-ratio 0.45s var(--ease);
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
 }
 
-@media (hover: hover) {
-  .entry:hover .entry__media .frame--swap {
-    aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
-  }
+.entry__media .frame img,
+.entry__media .frame--swap .frame__img--alt {
+  height: 100%;
+  object-fit: cover;
 }
 
 
@@ -399,6 +402,25 @@ section[id] {
     grid-row: auto;
     order: -1;
     max-width: 560px;
+    min-height: 0;
+  }
+
+  /* Stacked above the text, the frame takes the picture's own shape and
+     reshapes when the hover picture fades in, so nothing is trimmed. */
+  .entry__media .frame {
+    position: relative;
+    aspect-ratio: var(--ar, 4 / 3);
+    max-height: 80vh;
+    transition: aspect-ratio 0.45s var(--ease);
+  }
+
+  .entry__media .frame img,
+  .entry__media .frame--swap .frame__img--alt {
+    object-fit: contain;
+  }
+
+  .entry:hover .entry__media .frame--swap {
+    aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
   }
 }
 

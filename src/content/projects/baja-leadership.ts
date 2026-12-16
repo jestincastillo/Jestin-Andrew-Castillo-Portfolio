@@ -37,11 +37,10 @@ const bajaLeadership = {
   tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS', 'Manual Milling'],
   metrics: [
     { label: 'Drivers fitted', value: '4' },
-    { label: 'Subteams integrated', value: '7' },
     { label: 'Endurance race', value: '4 hr' },
     { label: 'Brake pedal design load', value: '2000 N' },
   ],
-  cover: { src: 'baja/lbr-checkered-flag.jpg', caption: 'Car 185 under the checkered flag' },
+  cover: { src: 'baja/lbr-checkered-flag.jpg', caption: 'Car 185 under the checkered flag', focus: '60% 50%' },
   hoverImage: { src: 'baja/lbr-american-flag.jpg', caption: 'Car 185 in front of the American flag' },
 
   sections: [

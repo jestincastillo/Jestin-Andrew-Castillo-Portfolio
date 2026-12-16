@@ -46,6 +46,7 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
         alt={image?.alt ?? image?.caption ?? ''}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        style={image?.focus ? { objectPosition: image.focus } : undefined}
         onLoad={(e) => setRatio(ratioOf(e))}
         onError={() => setFailedSrc(src)}
       />
@@ -57,6 +58,7 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
           aria-hidden="true"
           loading="lazy"
           decoding="async"
+          style={altImage?.focus ? { objectPosition: altImage.focus } : undefined}
           onLoad={(e) => setAltRatio(ratioOf(e))}
           onError={() => setAltFailed(true)}
         />

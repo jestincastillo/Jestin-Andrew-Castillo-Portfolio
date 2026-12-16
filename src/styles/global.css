@@ -542,6 +542,11 @@ section[id] {
   font-size: 1.02rem;
 }
 
+/* Keeps each project name on one line in the desktop dropdowns. */
+.nav__menu .nav__item {
+  white-space: nowrap;
+}
+
 .nav__item:hover {
   color: var(--text);
   background: var(--surface-hover);

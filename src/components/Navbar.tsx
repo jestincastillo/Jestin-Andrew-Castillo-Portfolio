@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../content/profile'
-import { industryExperience, leadershipPages } from '../content/projects'
+import { designProjects, industryExperience, leadershipPages } from '../content/projects'
 import { projectPath } from '../lib/paths'
 import Icon from './Icon'
 import { useResume } from './ResumeButton'
@@ -21,6 +21,14 @@ const EXPERIENCE_MENU = [
   { heading: 'Leadership', items: leadershipPages },
   { heading: 'Industry', items: industryExperience },
 ].filter((group) => group.items.length > 0)
+
+// The Projects menu lists every project page in the same order as the home page.
+const PROJECTS_MENU = [{ heading: '', items: designProjects }].filter((group) => group.items.length > 0)
+
+const MENUS: Record<string, typeof EXPERIENCE_MENU> = {
+  '/experience': EXPERIENCE_MENU,
+  '/projects': PROJECTS_MENU,
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -50,26 +58,28 @@ export default function Navbar() {
   const linkClass = (to: string) => () => `nav__link ${isActive(to) ? 'is-active' : ''}`
   const itemClass = (to: string) => `nav__item ${pathname === to ? 'is-active' : ''}`
 
-  const menuItems = EXPERIENCE_MENU.map((group) => (
-    <div key={group.heading} className="nav__group">
-      <p className="nav__group-head label">{group.heading}</p>
-      {group.items.map((project) => (
-        <Link key={project.id} to={projectPath(project)} className={itemClass(projectPath(project))}>
-          {project.org}
-        </Link>
-      ))}
-    </div>
-  ))
+  // Experience items show the organization; Projects items show the project's name.
+  const menuItems = (to: string) =>
+    MENUS[to].map((group) => (
+      <div key={group.heading || to} className="nav__group">
+        {group.heading && <p className="nav__group-head label">{group.heading}</p>}
+        {group.items.map((project) => (
+          <Link key={project.id} to={projectPath(project)} className={itemClass(projectPath(project))}>
+            {to === '/projects' ? project.navLabel ?? project.title : project.org}
+          </Link>
+        ))}
+      </div>
+    ))
 
   const links = (mobile: boolean) =>
     LINKS.map((link) =>
-      link.to === '/experience' && EXPERIENCE_MENU.length > 0 ? (
+      MENUS[link.to]?.length > 0 ? (
         <div key={link.to} className={mobile ? 'nav__sub' : 'nav__drop'}>
           <NavLink to={link.to} className={linkClass(link.to)} aria-haspopup={mobile ? undefined : 'true'}>
             {link.label}
             {!mobile && <span className="nav__caret" aria-hidden="true">▾</span>}
           </NavLink>
-          <div className={mobile ? 'nav__sub-items' : 'nav__menu'}>{menuItems}</div>
+          <div className={mobile ? 'nav__sub-items' : 'nav__menu'}>{menuItems(link.to)}</div>
         </div>
       ) : (
         <NavLink key={link.to} to={link.to} className={linkClass(link.to)}>

@@ -96,6 +96,8 @@ export interface Project {
   /** Optional label on the project card and navbar dropdown, e.g. 'In Progress'. */
   status?: string
   title: string
+  /** Optional short name for the Projects dropdown. Left out, the dropdown uses `title`. */
+  navLabel?: string
   /** One or two sentences. Shown at the top of the project page. */
   summary: string
   /**

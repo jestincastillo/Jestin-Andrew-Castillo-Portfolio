@@ -18,6 +18,7 @@ const steeringWheel = {
   id: 'lbr-steering-wheel',
   org: 'Longhorn Baja Racing',
   title: 'Steering Wheel for a Baja SAE Off-Road Vehicle',
+  navLabel: 'Baja Steering Wheel',
   summary: '[One or two sentences: what the steering wheel is and the main goal of the design.]',
   brief: '[One sentence for the home page row: what it does, who it fits, and one key number.]',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done

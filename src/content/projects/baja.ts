@@ -16,6 +16,7 @@ const baja = {
   id: 'longhorn-baja-racing',
   org: 'Longhorn Baja Racing',
   title: 'Ergonomic Brake Pedal Assembly for a Baja SAE Off-Road Vehicle',
+  navLabel: 'Baja Brake Pedal Assembly',
   summary:
     "I am designing an easily adjustable brake pedal assembly, capable of fitting all four of our drivers during the Baja SAE 4-hour endurance race.",
   brief:

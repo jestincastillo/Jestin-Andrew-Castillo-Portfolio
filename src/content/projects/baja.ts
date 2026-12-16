@@ -18,6 +18,8 @@ const baja = {
   title: 'Ergonomic Brake Pedal Assembly for a Baja SAE Off-Road Vehicle',
   summary:
     "I am designing an easily adjustable brake pedal assembly, capable of fitting all four of our drivers during the Baja SAE 4-hour endurance race.",
+  brief:
+    'An adjustable brake pedal that gives each of our four drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads at 3.42 lbs.',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Vice-Captain | Co-Founder | Ergonomics Lead Engineer',
   timeline: 'March 2025 – Present',

@@ -9,6 +9,8 @@ const neurotech = {
   title: '6-Axis Robotic Prosthetic Arm',
   summary:
     'Designing the mechanical linkages, electronic housing components, and thermal dissipation systems for a wearable 6-axis bionic limb. The prosthetic arm is actuated via an EMG-reading Mudra Link armband, capable of individual finger movement for hand gestures. Modularly designed to be removed from its base and worn as a functional prosthetic, if the user desires.',
+  brief:
+    'Leading the mechanical design of a 3D-printable, 6-axis prosthetic arm controlled by an EMG armband, with individually actuated fingers and a target payload over 5 lbs.',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Prosthetic Mechanical Lead Engineer',
   timeline: 'September 2026 – Present',

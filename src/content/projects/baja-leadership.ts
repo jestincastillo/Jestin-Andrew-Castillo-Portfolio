@@ -23,9 +23,9 @@ const bajaLeadership = {
   title: 'Leading Ergonomics at Longhorn Baja Racing',
   role: 'Ergonomics Lead | Vice-Captain | Co-Founder',
   summary:
-    "As Ergonomics Lead, Vice-Captain, and Co-Founder of UT Austin's Baja SAE team, I own the human side of our off-road race car: packaging the cockpit so every one of our four drivers can reach full pedal travel and full steering lock, leading the design and fabrication of the custom seat, steering wheel, body panels, and brake and throttle pedals, and driving integration across 7 interdisciplinary subteams ahead of the 4-hour endurance race.",
+    "As Ergonomics Lead, Vice-Captain, and Co-Founder of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting four drivers into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and coordinating 7 subteams ahead of the 4-hour endurance race.",
   brief:
-    'Ergonomics Lead, Vice-Captain, and Co-Founder: I package the cockpit for four drivers, lead the seat, steering wheel, and pedal box designs, and keep open communication with every driver so each one is confident in their control systems and driver equipment before they take the wheel.',
+    'I fit four drivers into one cockpit and lead the seat, steering wheel, and pedal box designs, staying in close contact with every driver so each one trusts their controls and equipment before taking the wheel.',
   timeline: 'March 2025 – Present',
   team: 'Ergonomics',
   tags: ['Vehicle Ergonomics', 'Leadership', 'CAD', 'FEA'],
@@ -73,11 +73,10 @@ const bajaLeadership = {
       centered: true,
       subsections: [
         {
-          title: 'Governing Rules (Baja SAE 2027)',
+          title: 'Design Constraints',
           bullets: [
-            'B.7.1.1 Brake pedal: steel or aluminum, built to withstand at least 450 lbf (2000 N), with unobstructed pedal travel even after a single hydraulic circuit fails, backed by travel calculations shown at inspection',
-            'B.7.1 / B.7.1.2 Brake system: one foot pedal acting on a rigid link to the master cylinder, able to lock all wheels, split into two independent hydraulic circuits',
-            'B.7.2 Throttle: mechanical foot pedal on a cable, a solid wide-open-throttle stop at the pedal, a fail-safe return to idle, and pedals placed so a driver’s foot can never be trapped',
+            'Brake pedal: steel or aluminum, rated for 450 lbf (2000 N), with full travel even if one hydraulic circuit fails',
+            'Throttle: mechanical cable pedal with a solid wide-open stop, a fail-safe return to idle, and no way to trap a driver’s foot',
           ],
         },
       ],
@@ -125,12 +124,11 @@ const bajaLeadership = {
           ],
         },
         {
-          title: 'Governing Rules (Baja SAE 2027)',
+          title: 'Design Constraints',
           bullets: [
-            'B.1.2 Reach: every driver, from a 5th percentile female to a 95th percentile male, must comfortably reach all cockpit controls',
-            'B.3.3 Clearance: hands, arms, and elbows need 76 mm (3 in) of clearance to a straight edge laid across the roll cage; the helmet needs 152 mm (6 in)',
-            'B.8.2 Egress: any driver must be fully out of the car, on either side, within 5 seconds, timed from the moment a hand leaves the steering wheel',
-            'B.8.7 Shielding: steering links in the cockpit sit behind a continuous metal cover (no gaps over 6.35 mm), and steering universal joints near the feet are shielded',
+            'Reach: every driver, 5th percentile female to 95th percentile male, comfortably reaches all controls',
+            'Clearance: 3 in from the roll cage for hands and arms, 6 in for the helmet',
+            'Egress: out of the car on either side within 5 seconds, starting with hands on the wheel',
           ],
         },
       ],
@@ -148,12 +146,11 @@ const bajaLeadership = {
       ],
       subsections: [
         {
-          title: 'Governing Rules (Baja SAE 2027)',
+          title: 'Design Constraints',
           bullets: [
-            'B.1.2 Driver range: the cockpit must fit drivers from a 5th percentile female to a 95th percentile male in full safety gear, in a comfortable driving position',
-            'B.4.5 Seat: a rigid metal or composite shell (at least 2.0 mm thick, no thermoplastic or suspension seats) with a seat-back angle of 65° to 90° from horizontal',
-            'B.4.5.1.3 Foam: at least 19 mm (¾ in) of SFI 45.2 foam under every driver; driver-specific inserts are allowed, and they shift the shoulder belt angle',
-            'B.4.5.3 Mounting: at least six mounting points to the frame (four on the seat bottom, two on the seat back), each at least 153 mm (6 in) apart',
+            'Driver range: 5th percentile female to 95th percentile male, in full safety gear',
+            'Seat: rigid shell with a 65°–90° seat-back angle and at least ¾ in of rated foam under every driver',
+            'Mounting: six or more frame mounts, each at least 6 in apart',
           ],
         },
       ],
@@ -171,32 +168,24 @@ const bajaLeadership = {
       ],
       subsections: [
         {
-          title: 'Harness Geometry (Baja SAE 2027, B.4.2)',
+          title: 'Harness Geometry',
           paragraphs: [
-            'The harness mounts have to put every strap inside a narrow angular window for every driver, while the seat foam, seat-back angle, and roll cage tubes all move those angles.',
+            'Every harness strap has to land inside a narrow angle window for every driver, and the seat foam, seat-back angle, and roll cage tubes all shift those angles.',
           ],
           bullets: [
-            'Shoulder belts (Z): nominally 10° below horizontal from shoulder to mount, never above 0° or more than 20° below; mounts 102–178 mm (4–7 in) apart, running parallel or tapering inward',
-            'Lap belt (X–Y): 45° to 80° from horizontal in side view, crossing the pelvis below the hip bones, never the abdomen',
-            'Anti-submarine belt (W–Y): angle S between 0° and 20°, with its mount on or behind the chest line',
-            'Seat back: 65° to 90° from horizontal; all belts meet at one metal-to-metal, lever-type quick-release buckle',
+            'Shoulder belts: 0° to 20° below horizontal (10° nominal), mounted 4–7 in apart',
+            'Lap belt: 45° to 80°, across the pelvis below the hip bones',
+            'Anti-submarine belt: 0° to 20°, mounted on or behind the chest line',
+            'Seat back: 65° to 90°, with every belt meeting at one quick-release buckle',
           ],
           images: [
             {
               src: 'baja/rules-harness-angles.png',
-              caption: 'Driver Harness Schematic: shoulder belt 0–20° window, lap belt angle L, anti-submarine angle S, and seat angle\n(Figure B-30, Baja SAE Rules 2027 Rev A, SAE International)',
+              caption: 'Driver harness geometry: shoulder belt 0–20° window, lap belt angle L, anti-submarine angle S, and seat angle (Diagram: Baja SAE Rules)',
             },
           ],
           columns: 1,
           centered: true,
-        },
-        {
-          title: 'Other Driver Safety Rules',
-          bullets: [
-            'B.4.4 Head restraint: at least 20 mm (¾ in) thick and mechanically fastened, limiting rearward head motion',
-            'B.4.3 / B.5.3 Driver gear: SFI 3.3 arm restraints released with the harness buckle, and an SFI 38.1 frontal head restraint that the shoulder belts must fit',
-            'B.8.2 Egress: out of the car, on either side, within 5 seconds in full gear',
-          ],
         },
       ],
     },

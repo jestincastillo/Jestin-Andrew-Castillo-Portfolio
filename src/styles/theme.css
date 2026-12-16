@@ -24,7 +24,7 @@
   --accent-ink: #ffffff;
 
   --overlay: rgba(20, 21, 37, 0.96);
-  --nav-bg: #222352; /* top banner: lifted so it stands out from the page */
+  --nav-bg: #0f102f; /* top banner: lifted so it stands out from the page */
 
   /* Type */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;

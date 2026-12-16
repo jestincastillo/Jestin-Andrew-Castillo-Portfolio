@@ -27,7 +27,7 @@ export const profile = {
 
   /** Opening paragraph of the About Me page (not shown on the home page). */
   intro:
-    "I'm a mechanical engineering student at The University of Texas at Austin who likes taking an idea from a rough sketch to an assembly I can hold, test, and improve upon.",
+    "I'm a mechanical engineering student at UT Austin who takes ideas from rough sketch to tested hardware: leading driver ergonomics on a Baja SAE race car, the mechanical design of a 6-axis prosthetic arm, and custom 3D-printed prosthetics.",
 
   /** Each string is one paragraph, shown in the home page's About section and on the About Me page. */
   bio: [

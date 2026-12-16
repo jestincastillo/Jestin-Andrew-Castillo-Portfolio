@@ -12,6 +12,8 @@ const agentic = {
   org: 'Agentic Innovations',
   title: 'AI-Powered Supply Chain Tracker',
   summary: 'An autonomous all-in-one platform for engineering teams to track purchased parts, component dependencies, workflow patterns, and potential impacts to an assembly.',
+  brief:
+    "An AI-powered platform that tracks an engineering team's purchased parts, dependencies, and their impact on the assembly. Used on Longhorn Baja Racing, it cut the budget by 10.2% and critical-path delivery by 10 days.",
   role: 'Applied AI Engineering Intern',
   timeline: 'May – August 2026',
   tags: ['Generative AI', 'Supply Chain', 'Customer Discovery'],

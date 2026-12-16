@@ -32,7 +32,7 @@ export const about = {
     {
       projectId: 'longhorn-neurotech',
       points: [
-        'Leading the mechanical subteam of the 6-axis robotic arm prosthetic project',
+        'Leading the mechanical subteam designing a 3D-printable, 6-axis robotic prosthetic arm',
         "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",
         'Designing a humanoid, 3D-printable robotic arm that can carry objects over 5 lbs, support multiple grip styles, and actuate individual fingers to replicate hand gestures',
       ],
@@ -41,12 +41,12 @@ export const about = {
       // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.
       projectId: 'baja-leadership',
       points: [
-        "Driving 7 interdisciplinary subteams to refine and optimize integration, streamlining cross-functional workflows and eliminating pre-existing bottlenecks",
-        "Optimizing an all-terrain race car's ergonomics, which encapsulates driver comfort, safety, and the vehicle's control systems for a 4-hour endurance race along a rugged track",
-        "Leading the design and fabrication of our custom seat, steering wheel, body panels, and brake & throttle pedals",
-        "Ensuring proper fitment between all drivers within the vehicle and ensuring each driver can fully actuate the control systems at full range of motion without any obstructions from within the roll cage",
-        "Designing an adjustable brake pedal assembly that gives each of our four drivers their own personalized setting for braking stiffness and pedal range of motion",
-        'Saw firsthand how difficult it was for the team to track its bills of materials, which inspired the supply chain tracker I built at Agentic Innovations',
+        'Coordinating integration across 7 subteams, streamlining cross-team workflows and clearing long-standing bottlenecks',
+        "Owning the car's ergonomics: driver comfort, safety, and control systems for a 4-hour endurance race on rugged terrain",
+        'Leading the design and fabrication of the custom seat, steering wheel, body panels, and brake and throttle pedals',
+        'Fitting every driver so each can reach full pedal travel and full steering lock without touching the roll cage',
+        'Designing an adjustable brake pedal that gives each of four drivers their own braking stiffness and pedal travel',
+        "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
       ],
     },
     {

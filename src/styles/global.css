@@ -274,9 +274,19 @@ section[id] {
 
 .entry--media {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
-  /* A picture taller than the text adds its extra height below the text,
-     instead of spreading it between the date and the title. */
-  grid-template-rows: auto 1fr;
+  /* The text sits between two flexible rows, so when the picture is taller than
+     the text the extra height splits evenly above and below it (text stays centered). */
+  grid-template-rows: 1fr auto auto 1fr;
+  row-gap: 0;
+}
+
+.entry--media .entry__meta {
+  grid-row: 2;
+}
+
+.entry--media .entry__main {
+  grid-row: 3;
+  margin-top: 20px;
 }
 
 /* coverFill rows get a wider picture column, so less of the picture is trimmed. */
@@ -364,7 +374,7 @@ section[id] {
 .entry__media {
   position: relative;
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1 / -1;
   align-self: start;
   overflow: hidden;
   border-radius: 6px;
@@ -442,6 +452,13 @@ section[id] {
   .entry--media {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
+    row-gap: 20px;
+  }
+
+  .entry--media .entry__meta,
+  .entry--media .entry__main {
+    grid-row: auto;
+    margin-top: 0;
   }
 
   .entry__media {

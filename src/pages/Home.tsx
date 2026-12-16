@@ -84,6 +84,7 @@ function ProjectRow({ project }: { project: Project }) {
       tools={project.tools && project.tools.length > 0 ? project.tools : project.tags}
       image={project.cover}
       altImage={secondaryImage(project)}
+      fill={project.coverFill}
       to={projectPath(project)}
     />
   )
@@ -143,6 +144,7 @@ function Leadership() {
                 metrics={project.metrics}
                 image={project.cover}
                 altImage={secondaryImage(project)}
+                fill={project.coverFill}
                 to={projectPath(project)}
               />
             ))}

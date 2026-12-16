@@ -120,6 +120,11 @@ export interface Project {
   team?: string
   /** Short labels shown as chips on the card and project page. */
   tags: string[]
+  /**
+   * On the home page, stretch the picture to the full height of its row (trimming
+   * edges to fill it). Left out, the picture keeps its own shape.
+   */
+  coverFill?: boolean
   /** Card thumbnail and the large image at the top of the project page. */
   cover?: ProjectImage
   /** Optional second picture that crossfades in when hovering the cover on the home page. Defaults to the first section image. */

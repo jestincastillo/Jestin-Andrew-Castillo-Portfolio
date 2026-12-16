@@ -19,6 +19,8 @@ interface EntryRowProps {
   image?: ProjectImage
   /** Optional second view that crossfades in when hovering the image. */
   altImage?: ProjectImage
+  /** Stretch the picture to the full height of the row instead of keeping its own shape. */
+  fill?: boolean
   /** The case study page this row links to. */
   to: string
 }
@@ -27,12 +29,12 @@ interface EntryRowProps {
  * One open, unboxed row on the home page: just the essentials and a link to the
  * full case study. All deeper detail lives on the case study page.
  */
-export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, to }: EntryRowProps) {
+export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, fill, to }: EntryRowProps) {
   const shownMetrics = metrics?.slice(0, 2) ?? []
   const shownTools = tools?.slice(0, 3) ?? []
 
   return (
-    <article className={`entry ${image ? 'entry--media' : ''}`}>
+    <article className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''}`}>
       <div className="entry__meta label">
         {index && <span className="entry__index">{index}</span>}
         <span>{dates}</span>

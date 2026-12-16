@@ -273,6 +273,11 @@ section[id] {
 }
 
 .entry--media {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
+}
+
+/* coverFill rows get a wider picture column, so less of the picture is trimmed. */
+.entry--fill {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 540px);
 }
 
@@ -353,29 +358,51 @@ section[id] {
   color: var(--text);
 }
 
-/* On wide screens the picture runs the full height of the row, level with the
-   blue bar from top to bottom, and fills it edge to edge (trimming the sides if needed). */
 .entry__media {
   position: relative;
   grid-column: 2;
   grid-row: 1 / span 2;
-  align-self: stretch;
-  min-height: 240px;
+  align-self: start;
   overflow: hidden;
   border-radius: 6px;
 }
 
+/* Each row's frame takes the shape of its own picture (4:3 until it loads), and
+   reshapes smoothly when the hover picture fades in, so neither is shrunk to fit. */
 .entry__media .frame {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  aspect-ratio: auto;
+  aspect-ratio: var(--ar, 4 / 3);
+  max-height: 80vh;
+  transition: aspect-ratio 0.45s var(--ease);
 }
 
-.entry__media .frame img,
-.entry__media .frame--swap .frame__img--alt {
-  height: 100%;
-  object-fit: cover;
+@media (hover: hover) {
+  .entry:hover .entry__media .frame--swap {
+    aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
+  }
+}
+
+/* coverFill rows (wide screens): the picture runs the full height of the row, level
+   with the blue bar top to bottom, filling it edge to edge (trimming edges if needed). */
+@media (min-width: 901px) {
+  .entry--fill .entry__media {
+    align-self: stretch;
+    min-height: 240px;
+  }
+
+  .entry--fill .entry__media .frame,
+  .entry--fill:hover .entry__media .frame--swap {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  .entry--fill .entry__media .frame img,
+  .entry--fill .entry__media .frame--swap .frame__img--alt {
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 
@@ -402,25 +429,6 @@ section[id] {
     grid-row: auto;
     order: -1;
     max-width: 560px;
-    min-height: 0;
-  }
-
-  /* Stacked above the text, the frame takes the picture's own shape and
-     reshapes when the hover picture fades in, so nothing is trimmed. */
-  .entry__media .frame {
-    position: relative;
-    aspect-ratio: var(--ar, 4 / 3);
-    max-height: 80vh;
-    transition: aspect-ratio 0.45s var(--ease);
-  }
-
-  .entry__media .frame img,
-  .entry__media .frame--swap .frame__img--alt {
-    object-fit: contain;
-  }
-
-  .entry:hover .entry__media .frame--swap {
-    aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
   }
 }
 

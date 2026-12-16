@@ -40,6 +40,7 @@ const bajaLeadership = {
     { label: 'Endurance race', value: '4 hr' },
     { label: 'Brake pedal design load', value: '2000 N' },
   ],
+  coverFill: true, // home page picture runs the full height of the row
   cover: { src: 'baja/lbr-checkered-flag.jpg', caption: 'Car 185 under the checkered flag', focus: '60% 50%' },
   hoverImage: { src: 'baja/lbr-american-flag.jpg', caption: 'Car 185 in front of the American flag' },
 

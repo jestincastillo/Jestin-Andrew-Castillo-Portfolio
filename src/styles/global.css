@@ -534,6 +534,7 @@ section[id] {
 }
 
 .nav__item {
+  position: relative;
   display: block;
   padding: 8px 10px;
   border-radius: 4px;
@@ -544,6 +545,25 @@ section[id] {
 .nav__item:hover {
   color: var(--text);
   background: var(--surface-hover);
+}
+
+/* The same blue bar as the home page rows, shown on the item under the mouse. */
+.nav__item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.nav__item:hover::before,
+.nav__item:focus-visible::before {
+  opacity: 1;
 }
 
 .nav__item.is-active {
@@ -561,6 +581,10 @@ section[id] {
 
 .nav__sub-items .nav__item:hover {
   background: none;
+}
+
+.nav__sub-items .nav__item::before {
+  display: none;
 }
 
 /* The page you're on is highlighted in the accent blue. */

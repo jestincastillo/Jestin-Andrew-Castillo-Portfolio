@@ -153,6 +153,7 @@ const bajaLeadership = {
           ],
         },
       ],
+      link: { label: 'Full steering wheel case study', projectId: 'lbr-steering-wheel' },
     },
 
     {

@@ -41,8 +41,8 @@ const bajaLeadership = {
     { label: 'Endurance race', value: '4 hr' },
     { label: 'Brake pedal design load', value: '2000 N' },
   ],
-  cover: { src: 'baja/dsc05781.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' },
-  hoverImage: { src: 'baja/ohio-endurance-poster.jpg', caption: 'Driver POV, endurance race, Baja SAE Ohio 2026' },
+  cover: { src: 'baja/lbr-checkered-flag.jpg', caption: 'Car 185 under the checkered flag' },
+  hoverImage: { src: 'baja/lbr-american-flag.jpg', caption: 'Car 185 in front of the American flag' },
 
   sections: [
     // ── 2025–2026 SEASON: Car 185, raced at Baja SAE Ohio 2026 ──────────────

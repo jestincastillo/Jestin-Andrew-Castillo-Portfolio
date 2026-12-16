@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties, type SyntheticEvent } from 'react'
 import { imageUrl } from '../lib/paths'
 import { useInView } from '../lib/useInView'
 import type { ProjectImage } from '../types'
@@ -31,8 +31,12 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const [altFailed, setAltFailed] = useState(false)
   const [ref, inView] = useInView<HTMLDivElement>()
+  // Each picture's own width/height ratio, so a frame can take the shape of whichever picture it shows.
+  const [ratio, setRatio] = useState<number | null>(null)
+  const [altRatio, setAltRatio] = useState<number | null>(null)
   const missing = !src || failedSrc === src
   const showAlt = !missing && altSrc && !altFailed
+  const ratioOf = (e: SyntheticEvent<HTMLImageElement>) => e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || null
 
   const img = !missing && (
     <>
@@ -42,6 +46,7 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
         alt={image?.alt ?? image?.caption ?? ''}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        onLoad={(e) => setRatio(ratioOf(e))}
         onError={() => setFailedSrc(src)}
       />
       {showAlt && (
@@ -52,15 +57,22 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
           aria-hidden="true"
           loading="lazy"
           decoding="async"
+          onLoad={(e) => setAltRatio(ratioOf(e))}
           onError={() => setAltFailed(true)}
         />
       )}
     </>
   )
 
+  const shape = {
+    ...(ratio ? { '--ar': ratio } : {}),
+    ...(altRatio ? { '--ar-alt': altRatio } : {}),
+  } as CSSProperties
+
   return (
     <div
       ref={ref}
+      style={shape}
       className={`frame reveal frame--${fit} ${missing ? 'frame--missing' : ''} ${showAlt ? 'frame--swap' : ''} ${inView ? 'is-in' : ''} ${className}`}
     >
       {missing ? (

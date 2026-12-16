@@ -361,8 +361,18 @@ section[id] {
   border-radius: 6px;
 }
 
+/* The frame takes the shape of the picture it shows (4:3 until the picture loads),
+   and reshapes smoothly when the hover picture fades in, so neither is shrunk to fit. */
 .entry__media .frame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--ar, 4 / 3);
+  max-height: 80vh;
+  transition: aspect-ratio 0.45s var(--ease);
+}
+
+@media (hover: hover) {
+  .entry:hover .entry__media .frame--swap {
+    aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
+  }
 }
 
 

@@ -20,6 +20,10 @@
   --text-row: #cecfdc; /* experience/project row descriptions, between --text-2 and --text */
   --text-row-label: #b6b8c6; /* row number labels, between --text-3 and --text */
 
+  /* Heading tints: a soft periwinkle instead of pure white, by level */
+  --heading: #bcceff; /* headers: section titles ("Experience"), season and part titles */
+  --subheading: #9fb9ff; /* subheaders: entry titles, subsection titles */
+
   /* The one accent: active states, links, status indicators only */
   --accent: #3b82f6;
   --accent-hover: #60a5fa;

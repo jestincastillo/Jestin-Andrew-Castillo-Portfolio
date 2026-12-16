@@ -1297,6 +1297,17 @@ section[id] {
   margin-top: 56px;
 }
 
+/* Room between a section's pictures and the first block after them. */
+.dsec > .gallery + .dsec,
+.dsec > .clip + .dsec {
+  margin-top: 64px;
+}
+
+/* "Full case study ->" link at the end of a section. */
+.dsec__link {
+  margin: 32px 0 0;
+}
+
 .dsub .dsec__title {
   font-size: 1.08rem;
   color: var(--text);

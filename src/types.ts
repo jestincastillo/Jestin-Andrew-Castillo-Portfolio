@@ -42,6 +42,10 @@ export interface ProjectSection {
   status?: string
   /** Optional smaller sub-headings shown inside this section, after its own text and images. */
   subsections?: ProjectSection[]
+  /** Optional link to another project's page, shown at the end of the section, e.g. { label: 'Full brake pedal case study', projectId: 'longhorn-baja-racing' }. */
+  link?: { label: string; projectId: string }
+  /** With layout 'sections': true shows this part first, above the Leadership / Role overview. */
+  pinned?: boolean
   /**
    * Which part of the project dossier this section belongs to. Usually left out:
    * it's worked out from the title (e.g. "FEA" → analysis, "Results" → outcomes).

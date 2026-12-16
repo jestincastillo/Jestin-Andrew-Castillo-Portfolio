@@ -38,10 +38,15 @@ function Dossier({ project }: { project: Project }) {
   // 'sections' layout: each top-level section is its own part, shown without repeating its title.
   const bySection = project.layout === 'sections'
 
-  const phases = useMemo<{ id: string; title: string; sections: ProjectSection[] }[]>(
+  const phases = useMemo<{ id: string; title: string; sections: ProjectSection[]; pinned?: boolean }[]>(
     () =>
       bySection
-        ? project.sections.map((section) => ({ id: slugify(section.title), title: section.title, sections: [section] }))
+        ? project.sections.map((section) => ({
+            id: slugify(section.title),
+            title: section.title,
+            sections: [section],
+            pinned: section.pinned,
+          }))
         : // Group sections into the four dossier parts.
           PHASES.map((phase) => ({
             ...phase,
@@ -56,11 +61,41 @@ function Dossier({ project }: { project: Project }) {
   const responsibilities = about.leadership.find((entry) => entry.projectId === project.id)?.points ?? []
   const hasRole = responsibilities.length > 0
 
+  // Pinned parts come first, then the Role / Leadership Overview, then the rest.
+  const pinnedPhases = phases.filter((p) => p.pinned)
+  const restPhases = phases.filter((p) => !p.pinned)
+
   const phaseIds = useMemo(
-    () => [...(hasRole ? ['phase-role'] : []), ...phases.map((p) => `phase-${p.id}`)],
+    () => [
+      ...phases.filter((p) => p.pinned).map((p) => `phase-${p.id}`),
+      ...(hasRole ? ['phase-role'] : []),
+      ...phases.filter((p) => !p.pinned).map((p) => `phase-${p.id}`),
+    ],
     [phases, hasRole],
   )
+  const titleOf = (phaseId: string) =>
+    phaseId === 'phase-role' ? roleTitle : phases.find((p) => `phase-${p.id}` === phaseId)?.title
   const active = useActivePhase(phaseIds)
+
+  function renderPhase(phase: (typeof phases)[number]) {
+    return (
+      <section key={phase.id} id={`phase-${phase.id}`} className="phase">
+        <h2 className="phase__head">{phase.title}</h2>
+
+        {phase.id === 'outcomes' && highlights.length > 0 && (
+          <ul className="ticks ticks--outcomes">
+            {highlights.map((h, i) => (
+              <li key={i}>{h}</li>
+            ))}
+          </ul>
+        )}
+
+        {phase.sections.map((section, j) => (
+          <Section key={`${section.title}-${j}`} section={section} bare={bySection} />
+        ))}
+      </section>
+    )
+  }
 
   const tools = project.tools && project.tools.length > 0 ? project.tools : null
   const specRows: [string, string | undefined][] = [
@@ -116,25 +151,14 @@ function Dossier({ project }: { project: Project }) {
 
             <p className="spec__title label">Contents</p>
             <ol className="spec__toc">
-              {hasRole && (
-                <li>
+              {phaseIds.map((phaseId) => (
+                <li key={phaseId}>
                   <button
                     type="button"
-                    className={active === 'phase-role' ? 'is-active' : ''}
-                    onClick={() => document.getElementById('phase-role')?.scrollIntoView({ block: 'start' })}
+                    className={active === phaseId ? 'is-active' : ''}
+                    onClick={() => document.getElementById(phaseId)?.scrollIntoView({ block: 'start' })}
                   >
-                    {roleTitle}
-                  </button>
-                </li>
-              )}
-              {phases.map((phase) => (
-                <li key={phase.id}>
-                  <button
-                    type="button"
-                    className={active === `phase-${phase.id}` ? 'is-active' : ''}
-                    onClick={() => document.getElementById(`phase-${phase.id}`)?.scrollIntoView({ block: 'start' })}
-                  >
-                    {phase.title}
+                    {titleOf(phaseId)}
                   </button>
                 </li>
               ))}
@@ -152,6 +176,8 @@ function Dossier({ project }: { project: Project }) {
           </aside>
 
           <div className="dossier__main">
+            {pinnedPhases.map(renderPhase)}
+
             {hasRole && (
               <section id="phase-role" className="phase">
                 <h2 className="phase__head">{roleTitle}</h2>
@@ -166,23 +192,7 @@ function Dossier({ project }: { project: Project }) {
               </section>
             )}
 
-            {phases.map((phase) => (
-              <section key={phase.id} id={`phase-${phase.id}`} className="phase">
-                <h2 className="phase__head">{phase.title}</h2>
-
-                {phase.id === 'outcomes' && highlights.length > 0 && (
-                  <ul className="ticks ticks--outcomes">
-                    {highlights.map((h, i) => (
-                      <li key={i}>{h}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {phase.sections.map((section, j) => (
-                  <Section key={`${section.title}-${j}`} section={section} bare={bySection} />
-                ))}
-              </section>
-            ))}
+            {restPhases.map(renderPhase)}
           </div>
         </div>
 
@@ -211,6 +221,7 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
   // Skip blank paragraphs like '' so they don't leave an empty gap.
   const paragraphs = section.paragraphs?.filter((p) => p.trim() !== '') ?? []
   const Heading = sub ? 'h4' : 'h3'
+  const linked = section.link ? getProject(section.link.projectId) : undefined
 
   return (
     <div className={sub ? 'dsub' : 'dsec'}>
@@ -237,6 +248,13 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
       {section.subsections?.map((subsection, k) => (
         <Section key={`${subsection.title}-${k}`} section={subsection} sub={!bare} />
       ))}
+      {linked && section.link && (
+        <p className="dsec__link">
+          <Link to={projectPath(linked)} className="label-link">
+            {section.link.label} -&gt;
+          </Link>
+        </p>
+      )}
     </div>
   )
 }

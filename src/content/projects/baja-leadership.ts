@@ -40,91 +40,10 @@ const bajaLeadership = {
   hoverImage: { src: 'baja/ohio-endurance-poster.jpg', caption: 'Driver POV, endurance race, Baja SAE Ohio 2026' },
 
   sections: [
+    // Shown first (pinned), above the Leadership Overview: the finished car in action.
     {
-      title: 'Pedal Box Assembly (Brake & Throttle)',
-      paragraphs: [
-        'I lead the design and fabrication of the full pedal box: the brake and throttle pedals, their mounting, and how they package inside the front of the chassis alongside the steering and suspension.',
-      ],
-      subsections: [
-        {
-          title: 'Adjustable Brake Pedal',
-          paragraphs: [
-            'A brake pedal fixed at one angle and stiffness could not serve all four of our drivers. I designed an adjustable assembly that is easy to change under race pressure and gives each driver their own setting for braking stiffness and pedal range of motion.',
-          ],
-          bullets: [
-            'Pin holes in the pedal arm and mounting bracket let each driver quickly select their setting during a pit-stop driver change',
-            'Designed for 450 lbf / 2000 N driver loads, and weighs 3.42 lbs against a target of 3 ± 0.5 lbs (most commercial racing assemblies weigh about 3 lbs)',
-            'Manufacturable in-house on a manual/CNC mill and lathe, and fits the existing chassis, steering, and suspension packaging under the Baja SAE 2026 rulebook',
-            'A curved arm spreads stress more evenly, so the arm is the least likely part to fail',
-          ],
-          images: [
-            { src: 'baja/sketch-1.jpg', caption: 'Side View Sketch, Adjustable Pin Setup for Different Settings' },
-            { src: 'baja/cad-assembly2.jpg', caption: 'Brake Pedal in Full Vehicle Assembly' },
-          ],
-          columns: 1,
-          centered: true,
-        },
-        {
-          title: 'Structural Validation',
-          paragraphs: [
-            'I ran static structural analyses in ANSYS for driver-applied load cases, with a pin support at the base of the arm and the master cylinder force acting back on the pedal, and iterated between FEA and CAD until the design met every requirement.',
-          ],
-          images: [{ src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 2000 N Load Case, Applied Near The Top' }],
-          columns: 1,
-          centered: true,
-        },
-        {
-          title: 'Throttle Pedal',
-          paragraphs: [
-            '[Describe the throttle pedal: travel and return spring, how it sits next to the brake for heel-toe or left-foot braking, any stops, and how it adjusts or fits each driver.]',
-          ],
-        },
-        {
-          title: 'Competition Status & Next Steps',
-          bullets: [
-            'The design was structurally sound, rule-compliant, and ready for technical inspection, but experienced teams and machinists advised us to run an off-the-shelf brake pedal at our first competition and study endurance-race loads on a proven assembly first',
-            'I am using that testing to improve my design for the next competition; the full write-up is on the Ergonomic Brake Pedal Assembly project page',
-          ],
-        },
-      ],
-    },
-    {
-      title: 'Steering Wheel & Steering Ergonomics',
-      paragraphs: [
-        'I lead the design and fabrication of our custom steering wheel, with the goal that every driver can turn to full steering lock without the wheel, their hands, or their arms hitting the roll cage, and stay comfortable over 4 hours of rugged off-road terrain.',
-      ],
-      bullets: [
-        'Grip geometry and diameter: [wheel diameter, grip shape and thickness, and why]',
-        'Reach and placement: [steering wheel height and distance from the seat, and how it accommodates each driver]',
-        'Sightlines and clearance: [how you kept the driver’s view clear and the wheel clear of the roll cage and chassis]',
-        'Quick release and controls: [quick-release hub or mounting, and any controls on the wheel]',
-      ],
-    },
-    {
-      title: 'Seat Design, Fitment & Cockpit Packaging',
-      paragraphs: [
-        'I lead the design and fabrication of our custom seat and the fitment of every driver in the cockpit, making sure each of our four drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage.',
-      ],
-      bullets: [
-        'Seat geometry: [seat-back angle, mounting points, and lumbar or lateral support]',
-        'Driver range: [the range of driver heights accommodated and how you measured or tested fit]',
-        'Cockpit packaging: [how the seat, pedal box, and steering wheel positions were set together]',
-      ],
-    },
-    {
-      title: 'Driver Equipment & Safety Systems',
-      paragraphs: [
-        'Ergonomics on our team covers driver comfort and safety as well as the vehicle’s controls. Safety drove packaging decisions: for example, I mounted the brake fluid reservoirs directly on the pedal assembly so drivers’ legs and feet cannot catch on them during egress.',
-      ],
-      bullets: [
-        'Harness: [harness mounting points and angles]',
-        'Helmet and head clearance: [helmet and head-and-neck restraint clearances to the roll cage]',
-        'Egress: [egress time requirement and how drivers performed]',
-        'Technical inspection: [how the cockpit and driver equipment passed Baja SAE tech inspection]',
-      ],
-    },
-    {
-      title: 'Competition Validation: Baja SAE Ohio 2026',
+      title: 'On Track: Baja SAE Ohio 2026',
+      pinned: true,
       paragraphs: [
         'Our car raced the 4-hour endurance event at Baja SAE Ohio 2026. On track, the vehicle took more side-to-side impacts than I expected, which is why my next brake pedal revision increases the pedal thickness and the height of the mounting bracket.',
       ],
@@ -136,6 +55,91 @@ const bajaLeadership = {
       images: [{ src: 'baja/dsc05794.jpg', caption: 'Car 185 at Baja SAE Ohio 2026 (Photo: @glawrence_photography)' }],
       columns: 1,
       centered: true,
+    },
+
+    // A short overview; the full write-up is the brake pedal project page (baja.ts).
+    {
+      title: 'Pedal Box Assembly (Brake & Throttle)',
+      paragraphs: [
+        'I lead the full pedal box: the brake and throttle pedals, their mounting, and how they package in the front of the chassis alongside the steering and suspension. One fixed pedal could not serve all four drivers, so I designed an adjustable brake pedal each driver can set to their own feel.',
+      ],
+      bullets: [
+        'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
+        'Validated in ANSYS for 450 lbf / 2000 N driver loads, iterating between FEA and CAD',
+        '3.42 lbs, within the 3 ± 0.5 lb target set by commercial racing assemblies, and machinable in-house',
+      ],
+      images: [{ src: 'baja/cad-assembly2.jpg', caption: 'Brake Pedal in Full Vehicle Assembly' }],
+      columns: 1,
+      centered: true,
+      link: { label: 'Full brake pedal case study', projectId: 'longhorn-baja-racing' },
+    },
+
+    {
+      title: 'Steering Wheel & Steering Ergonomics',
+      paragraphs: [
+        'I lead the design and fabrication of our custom steering wheel. The goal: every driver can turn to full steering lock without the wheel, their hands, or their arms hitting the roll cage, and stays comfortable and in control over 4 hours of rugged off-road terrain.',
+      ],
+      // Drop steering wheel photos/renders into public/images/baja/ with these names
+      // (or change the names here). Until then, a placeholder frame shows.
+      images: [
+        { src: 'baja/steering-wheel-cad.jpg', caption: 'Steering Wheel CAD' },
+        { src: 'baja/steering-wheel-installed.jpg', caption: 'Steering Wheel Installed in the Cockpit' },
+      ],
+      columns: 2,
+      centered: true,
+      subsections: [
+        {
+          title: 'Grip Ergonomics & Geometry',
+          paragraphs: [
+            '[Wheel diameter, grip shape and thickness, and why you chose them: how the geometry balances steering effort against how far drivers have to move their hands.]',
+          ],
+        },
+        {
+          title: 'Fatigue Over a 4-Hour Endurance Race',
+          paragraphs: [
+            '[How the grip, hand position, and wheel angle reduce hand and wrist fatigue across a long, rough race, and any driver feedback you collected.]',
+          ],
+        },
+        {
+          title: 'Sightlines & Roll Cage Clearance',
+          bullets: [
+            'Clearance: [how you checked the wheel, hands, and arms clear the roll cage at full steering lock]',
+            'Sightlines: [how the wheel height keeps the driver’s view of the course clear]',
+            'Reach: [steering wheel height and distance from the seat, and how it fits each driver]',
+          ],
+        },
+        {
+          title: 'Quick Release & Integration',
+          paragraphs: [
+            '[Quick-release hub or mounting, how drivers remove it for egress, and how it connects to the steering column.]',
+          ],
+        },
+      ],
+    },
+
+    {
+      title: 'Seat Design, Fitment & Cockpit Packaging',
+      paragraphs: [
+        'I lead the design and fabrication of our custom seat and the fitment of every driver in the cockpit, making sure each of our four drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage.',
+      ],
+      bullets: [
+        'Seat geometry: [seat-back angle, mounting points, and lumbar or lateral support]',
+        'Driver range: [the range of driver heights accommodated and how you measured or tested fit]',
+        'Cockpit packaging: [how the seat, pedal box, and steering wheel positions were set together]',
+      ],
+    },
+
+    {
+      title: 'Driver Equipment & Safety Systems',
+      paragraphs: [
+        'Ergonomics on our team covers driver comfort and safety as well as the vehicle’s controls. Safety drove packaging decisions: for example, I mounted the brake fluid reservoirs directly on the pedal assembly so drivers’ legs and feet cannot catch on them during egress.',
+      ],
+      bullets: [
+        'Harness: [harness mounting points and angles]',
+        'Helmet and head clearance: [helmet and head-and-neck restraint clearances to the roll cage]',
+        'Egress: [egress time requirement and how drivers performed]',
+        'Technical inspection: [how the cockpit and driver equipment passed Baja SAE tech inspection]',
+      ],
     },
   ],
 } satisfies Project

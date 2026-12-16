@@ -61,7 +61,7 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
   return (
     <div
       ref={ref}
-      className={`frame reveal frame--${fit}${missing ? 'frame--missing' : ''} ${showAlt ? 'frame--swap' : ''} ${inView ? 'is-in' : ''} ${className}`}
+      className={`frame reveal frame--${fit} ${missing ? 'frame--missing' : ''} ${showAlt ? 'frame--swap' : ''} ${inView ? 'is-in' : ''} ${className}`}
     >
       {missing ? (
         <Placeholder src={image?.src} />

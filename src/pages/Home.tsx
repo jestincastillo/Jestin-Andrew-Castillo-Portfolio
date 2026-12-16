@@ -53,7 +53,6 @@ function Hero() {
             <p className="hero__status label">{profile.statusLine}</p>
             <h1 className="hero__name">{profile.name}</h1>
             <p className="hero__headline">{profile.headline}</p>
-            <p className="hero__summary">{profile.intro}</p>
             <p className="hero__meta label">{profile.title}</p>
             <div className="hero__actions">
               <Link to="/projects" className="btn btn--primary">

@@ -600,12 +600,7 @@ section[id] {
   grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
   gap: 64px;
   align-items: center;
-  padding: clamp(72px, 11vw, 150px) 0 clamp(56px, 7vw, 96px);
-}
-
-.hero__status {
-  margin-bottom: 28px;
-  color: var(--text-2);
+  padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 96px);
 }
 
 .hero__name {

@@ -261,7 +261,8 @@ const bajaLeadership = {
         'Ohio 2026 showed the car takes more side-to-side impacts than I designed for, so the next brake pedal increases the pedal thickness and the height of the mounting bracket.',
         '[What else changes on the pedal box, and how the design is progressing.]',
       ],
-      // Brake on the left, throttle on the right.
+      // Brake on the left, throttle on the right. The grid fills two at a time,
+      // so the CAD row and the FEA row each start level.
       sideBySide: true,
       subsections: [
         {
@@ -270,9 +271,6 @@ const bajaLeadership = {
             { src: 'baja/2027-brake-pedal-assembly.png', caption: 'Brake Pedal Assembly V3' },
             { src: 'baja/2027-brake-pedal-assembly-v2.png', caption: 'Brake Pedal Assembly V2' },
             { src: 'baja/2027-brake-pedal-assembly-v1.png', caption: 'Brake Pedal Assembly V1' },
-            { src: 'baja/2027-brake-pedal-arm-fos-fea.png', caption: 'Brake Pedal Arm Factor of Safety FEA' },
-            { src: 'baja/2027-brake-pedal-arm-fatigue-fea.png', caption: 'Brake Pedal Arm Fatigue Life FEA' },
-            { src: 'baja/2027-brake-mounting-bracket-fos-fea.png', caption: 'Brake Mounting Bracket Factor of Safety FEA' },
           ],
           columns: 1,
           centered: true,
@@ -282,9 +280,26 @@ const bajaLeadership = {
           images: [
             { src: 'baja/2027-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly, Isometric View' },
             { src: 'baja/2027-throttle-pedal-assembly-side.png', caption: 'Throttle Pedal Assembly, Side View' },
+          ],
+          columns: 1,
+          centered: true,
+        },
+        {
+          title: 'Brake Pedal FEA',
+          images: [
+            { src: 'baja/2027-brake-pedal-arm-fos-fea.png', caption: 'Brake Pedal Arm Factor of Safety FEA' },
+            { src: 'baja/2027-brake-pedal-arm-fatigue-fea.png', caption: 'Brake Pedal Arm Fatigue Life FEA' },
+            { src: 'baja/2027-brake-mounting-bracket-fos-fea.png', caption: 'Brake Mounting Bracket Factor of Safety FEA' },
+          ],
+          columns: 1,
+          centered: true,
+        },
+        {
+          title: 'Throttle Pedal FEA',
+          images: [
             { src: 'baja/2027-throttle-mounting-bracket-von-mises-fea.png', caption: 'Throttle Mounting Bracket Von Mises Stress FEA' },
             { src: 'baja/2027-throttle-mounting-bracket-fos-fea.png', caption: 'Throttle Mounting Bracket Factor of Safety FEA' },
-            { src: 'baja/2027-throttle-mounting-bracket-total-deformation.png', caption: 'Throttle Mounting Bracket Total Deformation' },
+            { src: 'baja/2027-throttle-mounting-bracket-total-deformation.png', caption: 'Throttle Mounting Bracket Total Deformation FEA' },
           ],
           columns: 1,
           centered: true,

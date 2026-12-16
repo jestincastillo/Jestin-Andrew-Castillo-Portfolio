@@ -257,7 +257,8 @@ const bajaLeadership = {
         {
           title: 'Throttle Pedal',
           images: [
-            { src: 'baja/2027-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly' },
+            { src: 'baja/2027-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly, Isometric View' },
+            { src: 'baja/2027-throttle-pedal-assembly-side.png', caption: 'Throttle Pedal Assembly, Side View' },
             { src: 'baja/2027-throttle-mounting-bracket-von-mises-fea.png', caption: 'Throttle Mounting Bracket Von Mises Stress FEA' },
             { src: 'baja/2027-throttle-mounting-bracket-fos-fea.png', caption: 'Throttle Mounting Bracket Factor of Safety FEA' },
             { src: 'baja/2027-throttle-mounting-bracket-total-deformation.png', caption: 'Throttle Mounting Bracket Total Deformation' },

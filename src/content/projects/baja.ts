@@ -21,7 +21,7 @@ const baja = {
   brief:
     'An adjustable brake pedal that gives each of our four drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads at 3.42 lbs.',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
-  role: 'Vice-Captain | Co-Founder | Ergonomics Lead Engineer',
+  role: 'Co-Founder | Ergonomics Lead Engineer',
   timeline: 'March 2025 – Present',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],

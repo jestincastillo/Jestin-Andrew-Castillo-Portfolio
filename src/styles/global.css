@@ -1502,6 +1502,14 @@ section[id] {
 
 /* ── Case study page ────────────────────────────────────────────────────── */
 
+/* Project pages sit on a background picture, so their body text is the primary
+   white instead of the softer body grey. Labels and headings keep their colors. */
+.dossier {
+  --text-2: var(--text);
+  --text-row: var(--text);
+  color: var(--text);
+}
+
 .dossier__crumbs {
   display: flex;
   flex-wrap: wrap;

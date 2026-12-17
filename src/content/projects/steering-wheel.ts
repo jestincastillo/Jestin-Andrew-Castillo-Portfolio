@@ -20,7 +20,7 @@ const steeringWheel = {
   title: 'Steering Wheel, Baja SAE Off-Road Racecar',
   navLabel: 'Baja SAE Steering Wheel',
   summary: 'I am designing a 3D-printed steering wheel for our 3 drivers to use in the Baja SAE 4-hour endurance race.',
-  brief: 'A 3D-printed, yoke-style steering wheel on a quick-release hub, shaped by feedback from all 3 of our drivers for the 2026-2027 season.',
+  brief: "A 3D-printed, yoke-style steering wheel on a quick-release hub, shaped by all 3 of our drivers.",
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Co-Founder | Ergonomics Lead Engineer',
   timeline: '2026 - Present',

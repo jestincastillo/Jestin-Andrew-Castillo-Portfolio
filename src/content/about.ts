@@ -14,6 +14,8 @@ export interface LeadershipEntry {
   /** The `id` of a project in src/content/projects/ (e.g. 'longhorn-baja-racing'). */
   projectId: string
   points: string[]
+  /** One short line for the home page card. Left out, the card uses the first bullet. */
+  cardSummary?: string
 }
 
 /**
@@ -52,6 +54,7 @@ export const about = {
     },
     {
       projectId: 'enable-ut-austin',
+      cardSummary: 'Led the 15-member Test Hands team in 3D printing 15 custom-fit prosthetics.',
       points: [
         'Led the 15-member Test Hands team in designing and 3D printing 15 custom-fit prosthetics for clients across the world',
         "Collaborated with 6 colleagues to design and fabricate a prosthetic for a young client across the globe with a below-the-elbow amputation",

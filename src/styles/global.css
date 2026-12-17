@@ -336,8 +336,18 @@ section[id] {
 }
 
 .card__media .frame {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: 0;
+}
+
+/* Four-across cards are narrower, so their pictures are square to stand as tall
+   as the pictures in the three-across rows. */
+.cards--4 .card__media .frame {
+  aspect-ratio: 1 / 1;
+}
+
+.card__media--cad .frame {
+  background: var(--cad-bg);
 }
 
 /* The card itself does the entrance, so the picture doesn't drift in a second time. */

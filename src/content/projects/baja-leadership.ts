@@ -29,8 +29,7 @@ const bajaLeadership = {
   role: 'Co-Founder | Ergonomics Lead Engineer',
   summary:
     "As Co-Founder and Ergonomics Lead Engineer of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting every driver into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and collaborating with each subteam on driver packaging and control system integration ahead of the 4-hour endurance race.",
-  brief:
-    'I fit all 3 of our drivers into one cockpit and lead the seat, steering wheel, and pedal box designs, staying in close contact with every driver so each one trusts their controls and equipment before taking the wheel.',
+  brief: "I fit all 3 of our drivers into one cockpit and lead the seat, steering wheel, and pedal designs.",
   timeline: 'March 2025 - Present',
   team: 'Ergonomics',
   tags: ['Vehicle Ergonomics', 'Leadership', 'CAD', 'FEA'],

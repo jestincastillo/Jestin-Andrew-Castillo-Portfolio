@@ -23,6 +23,8 @@ interface CardProps {
 }
 
 
+const isRender = (image?: ProjectImage) => !!image && /\.png$/i.test(image.src)
+
 /**
  * One home page card: picture on top, then the essentials. The whole card opens
  * the case study (the title link stretches over it).
@@ -36,9 +38,10 @@ export default function Card({ dates, org, title, role, status, summary, image, 
       className={`card ${inView ? 'is-in' : ''}`}
       style={{ '--order': order } as CSSProperties}
     >
-      <div className="card__media">
-        {/* Every picture fills the frame edge to edge; a picture's `focus` sets which part stays in view. */}
-        <ImageFrame image={image} altImage={altImage} fit="cover" />
+      {/* Photos fill the frame edge to edge (a picture's `focus` sets which part stays in view).
+          CAD renders (PNG) are shown whole on a matching light grey, so nothing is cropped off. */}
+      <div className={`card__media ${isRender(image) ? 'card__media--cad' : ''}`}>
+        <ImageFrame image={image} altImage={altImage} fit={isRender(image) ? 'contain' : 'cover'} />
       </div>
 
       <div className="card__body">

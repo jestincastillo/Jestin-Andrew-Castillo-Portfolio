@@ -94,7 +94,7 @@ function ProjectCard({ project, order }: { project: Project; order: number }) {
 /** One row of cards; `columns` keeps cards the same width across sections. */
 function Cards({ columns, children }: { columns: number; children: ReactNode }) {
   return (
-    <div className="cards" style={{ '--cols': columns } as CSSProperties}>
+    <div className={`cards cards--${columns}`} style={{ '--cols': columns } as CSSProperties}>
       {children}
     </div>
   )
@@ -124,7 +124,7 @@ function Leadership() {
       <div className="shell">
         <SectionHead index={2} title="Leadership" />
         <Cards columns={3}>
-          {leadership.map(({ project, points }, i) =>
+          {leadership.map(({ project, points, cardSummary }, i) =>
             project.category === 'leadership' ? (
               <ProjectCard key={project.id} project={project} order={i} />
             ) : (
@@ -135,7 +135,7 @@ function Leadership() {
                 dates={projectYear(project.timeline)}
                 org={project.org}
                 title={project.role.trim()}
-                summary={firstSentences(points[0] ?? project.summary)}
+                summary={cardSummary ?? firstSentences(points[0] ?? project.summary)}
                 image={secondaryImage(project) ?? project.cover}
                 altImage={project.cover}
                 to={projectPath(project)}

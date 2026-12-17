@@ -9,8 +9,7 @@ const enable = {
   title: 'Custom 3D-Printed Prosthetic Hand',
   summary:
     'I designed and 3D printed a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
-  brief:
-    'A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas: scaled down 10% so they can grow into it, and tuned to grip objects up to 5 lbs.',
+  brief: "A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas.",
   role: 'Test Hands Team Lead',
   timeline: 'October 2025 - October 2026',
   team: 'Test Hands',

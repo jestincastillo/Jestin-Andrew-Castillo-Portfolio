@@ -24,8 +24,7 @@ const neurotechLeadership = {
   role: 'Prosthetic Mechanical Lead Engineer',
   summary:
     "As Prosthetic Mechanical Lead Engineer at Longhorn Neurotech, I lead the mechanical subteam designing a 3D-printable, EMG-controlled prosthetic arm, with the goal of 6 axes of motion. I focus the team on mechanical design, failure modes and effects analysis, and heat transfer, and I integrate and assemble every member's parts into one working arm.",
-  brief:
-    "I lead the mechanical subteam of a 3D-printable prosthetic arm, integrating every member's parts, setting tolerances, and verifying that each linkage actuates properly ahead of our April 2027 conference presentation.",
+  brief: "I lead the mechanical subteam and integrate every member's parts into one working arm.",
   timeline: 'September 2026 - Present',
   team: 'Prosthetic, Mechanical',
   tags: ['Assistive Tech', 'Leadership', 'CAD', 'Prototyping'],

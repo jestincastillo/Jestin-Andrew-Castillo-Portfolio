@@ -110,8 +110,8 @@ export interface Project {
   /** One or two sentences. Shown at the top of the project page. */
   summary: string
   /**
-   * Optional shorter summary for the home page list. Left out, the home page
-   * uses the first sentence of `summary`.
+   * One short sentence for the home page card (keep it to about 15 words so the
+   * picture above it stays large). Left out, the card uses the start of `summary`.
    */
   brief?: string
   role: string

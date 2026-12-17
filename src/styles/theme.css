@@ -9,6 +9,7 @@
   --surface: #0f1628; /* slightly lifted (buttons, lightbox controls) */
   --surface-hover: #172038; /* hover / active */
   --media: #0b1121; /* behind images while they load or letterbox */
+  --cad-bg: #d8d8d8; /* behind CAD renders on home page cards, matching their light grey */
 
   /* Hairlines */
   --line: #1c2640;

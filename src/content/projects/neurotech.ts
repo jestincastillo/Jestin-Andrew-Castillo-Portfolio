@@ -94,7 +94,7 @@ const neurotech = {
             { src: 'neurotech/cad-finger7.png', caption: 'Distal Finger Segment (Fingertip)' },
             {
               src: 'neurotech/cad-finger-splay-joint.png',
-              caption: "Splaying Joint\nLets the Finger Splay Side to Side Without Limiting the First Knuckle's Curling Range of Motion",
+              caption: "Splaying Joint\nLets Fingers Splay Side-to-Side",
             },
             { src: 'neurotech/cad-finger6.png', caption: 'Complete Finger Flexion, Side View' },
             { src: 'neurotech/cad-finger5-front.png', caption: 'Four-Finger Assembly Mounted to Palm Frame, Front View' },

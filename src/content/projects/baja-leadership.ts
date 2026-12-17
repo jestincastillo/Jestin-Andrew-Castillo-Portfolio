@@ -25,7 +25,7 @@ const bajaLeadership = {
   category: 'leadership',
   layout: 'sections',
   org: 'Longhorn Baja Racing',
-  title: 'Leading Ergonomics at Longhorn Baja Racing',
+  title: 'Ergonomics Team',
   role: 'Ergonomics Lead | Co-Founder',
   summary:
     "As Ergonomics Lead and Co-Founder of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting four drivers into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and coordinating 7 subteams ahead of the 4-hour endurance race.",

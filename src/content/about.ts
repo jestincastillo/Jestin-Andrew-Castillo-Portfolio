@@ -42,13 +42,13 @@ export const about = {
 
   /** Full-width picture behind the Projects section of the home page. */
   projectsBackground: {
-    src: 'neurotech/cad-arm-forearm-hand-v2.png',
+    src: 'baja/cad-assembly2.jpg',
     focus: '50% 50%',
   } satisfies ProjectImage as ProjectImage,
 
   /** Full-width picture behind the Skills section of the home page. */
   skillsBackground: {
-    src: 'baja/cad-assembly2.jpg',
+    src: 'neurotech/cad-arm-forearm-hand-v2.png',
     focus: '50% 50%',
   } satisfies ProjectImage as ProjectImage,
 

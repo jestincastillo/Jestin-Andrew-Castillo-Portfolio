@@ -91,7 +91,7 @@ const steeringWheel = {
             { src: 'steering-wheel/cad-v1.png', caption: 'Steering Wheel CAD, V1' },
             { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD, V2' },
           ],
-          columns: 2,
+          columns: 1, // one per row, full width, so each version is large and clear
         },
         {
           images: [{ src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' }],

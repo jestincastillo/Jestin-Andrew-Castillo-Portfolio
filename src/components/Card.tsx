@@ -64,9 +64,15 @@ export default function Card({ dates, org, title, role, status, summary, image, 
 }
 
 /** A dashed placeholder card that fills an empty slot in a row ("More to come…"). */
-export function MoreCard({ note, span = 1 }: { note: string; span?: number }) {
+export function MoreCard({ note, span = 1, order = 0 }: { note: string; span?: number; order?: number }) {
+  const [ref, inView] = useInView<HTMLDivElement>()
   return (
-    <div className="card card--more is-in" aria-hidden="true" style={{ '--span': span } as CSSProperties}>
+    <div
+      ref={ref}
+      className={`card card--more ${inView ? 'is-in' : ''}`}
+      aria-hidden="true"
+      style={{ '--span': span, '--order': order } as CSSProperties}
+    >
       <span className="label">{note}</span>
     </div>
   )

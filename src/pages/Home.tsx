@@ -110,7 +110,7 @@ function Experience() {
           {industryExperience.map((project, i) => (
             <ProjectCard key={project.id} project={project} order={i} />
           ))}
-          {industryMoreNote && <MoreCard note={industryMoreNote} span={Math.max(1, 3 - industryExperience.length)} />}
+          {industryMoreNote && <MoreCard note={industryMoreNote} span={Math.max(1, 3 - industryExperience.length)} order={industryExperience.length} />}
         </Cards>
       </div>
     </section>

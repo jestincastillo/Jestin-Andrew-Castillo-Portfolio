@@ -218,6 +218,8 @@ code {
 
 .section {
   padding: clamp(96px, 12vw, 160px) 0 0;
+  /* Cards slide in from off screen; clip them so the page never scrolls sideways. */
+  overflow-x: clip;
 }
 
 /* The first section sits closer to the intro (half the usual gap). */
@@ -347,19 +349,42 @@ section[id] {
   border-radius: 10px;
   background: var(--surface);
   overflow: hidden;
-  /* Entrance: each card rises into place, one after another along the row. */
+  /* Hidden until it scrolls into view, then slides in (below). */
   opacity: 0;
-  transform: translateY(32px);
   transition:
-    opacity 700ms var(--ease) calc(var(--order, 0) * 90ms),
-    transform 900ms var(--ease) calc(var(--order, 0) * 90ms),
     border-color var(--dur) var(--ease),
     box-shadow 400ms var(--ease);
 }
 
+/* Entrance: each card slides in from past the right edge of the screen, one after
+   another along the row, and fades in over the last part of the slide. */
 .card.is-in {
   opacity: 1;
-  transform: none;
+  animation: card-in 1300ms var(--ease) both;
+  animation-delay: calc(var(--order, 0) * 140ms);
+}
+
+@keyframes card-in {
+  0% {
+    opacity: 0;
+    transform: translateX(100vw);
+  }
+  18% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.is-in {
+    animation: none;
+  }
 }
 
 /* An accent line that draws across the top of the card on hover. */

@@ -60,8 +60,9 @@ const steeringWheel = {
         'I researched the steering wheel types used on Baja SAE cars. The two most common were a round wheel and a yoke (like those used in Formula SAE). I showed both to our 3 drivers and asked which they preferred. 2 out of 3 preferred the yoke, which led to my initial sketch of a yoke-style steering wheel.',
       ],
       images: [
-        { src: 'steering-wheel/research-round-wheel.jpg', caption: 'Round Baja SAE Steering Wheel' },
-        { src: 'steering-wheel/research-yoke.jpg', caption: 'Yoke-Style Steering Wheel' },
+        // Both photos are from Wikimedia Commons under CC BY 2.0, which requires the credit in the caption.
+        { src: 'steering-wheel/research-round-wheel.jpg', caption: 'Round Steering Wheel (Photo: Owen, CC BY 2.0)' },
+        { src: 'steering-wheel/research-yoke.jpg', caption: 'Yoke-Style Steering Wheel (Photo: Paul Lamplough, CC BY 2.0)' },
       ],
       columns: 2,
       centered: true,

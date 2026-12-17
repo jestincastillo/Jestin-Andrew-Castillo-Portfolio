@@ -30,7 +30,7 @@ const steeringWheel = {
   // Key numbers for the card and dossier. Add them once you have real values, e.g.
   // { label: 'Design load', value: '[X] N' },
   metrics: [],
-  materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed'],
+  materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed', 'AISI 4130 steel insert'],
   cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
   hoverImage: { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
   // This page's design part covers the concept research as well as the CAD.
@@ -89,15 +89,12 @@ const steeringWheel = {
         {
           images: [
             { src: 'steering-wheel/cad-v1.png', caption: 'Steering Wheel CAD, V1' },
-            { src: 'steering-wheel/cad-v2.png', caption: 'Steering Wheel CAD, V2' },
+            { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD, V2' },
           ],
           columns: 2,
         },
         {
-          images: [
-            { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD, Latest Version' },
-            { src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' },
-          ],
+          images: [{ src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' }],
           columns: 1,
         },
       ],
@@ -118,6 +115,7 @@ const steeringWheel = {
       phase: 'validation', // after the FEA, before Results
       paragraphs: [
         'As a team, we discussed the trade-offs between PA6-CF, PA6-GF, and PA12. At the Ohio 2026 competition, a proven team recommended PA, since that was what they ran during that competition. We opted for PA6-GF: PA12 is too costly for our budget, and glass fiber is more impact resistant than the more brittle carbon fiber.',
+        'Inside the wheel sits an AISI 4130 steel plate, which gives the three bolts to the quick-release hub behind the wheel a better bite and a firmer hold than the printed nylon alone.',
       ],
     },
     {

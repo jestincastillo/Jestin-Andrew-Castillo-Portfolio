@@ -103,7 +103,7 @@ const steeringWheel = {
         { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
         { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
       ],
-      columns: 2,
+      columns: 1, // one per row, full width
       centered: true,
     },
     {

@@ -28,6 +28,7 @@ export default function ProjectDetail() {
 
 function Dossier({ project }: { project: Project }) {
   const isIndustry = project.category === 'industry'
+  const pageCover = (project.pageShowsHoverImage && project.hoverImage) || project.cover
   const isLeadership = project.category === 'leadership'
   const group = isIndustry ? industryExperience : isLeadership ? leadershipPages : designProjects
   const index = group.findIndex((p) => p.id === project.id)
@@ -155,9 +156,9 @@ function Dossier({ project }: { project: Project }) {
 
         <MetricsStrip metrics={project.metrics} large />
 
-        {project.cover && (
+        {pageCover && (
           <div className="dossier__cover">
-            <ImageFrame image={project.cover} fit="contain" eager />
+            <ImageFrame image={pageCover} fit="contain" eager />
           </div>
         )}
 

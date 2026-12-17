@@ -279,6 +279,47 @@ section[id] {
   margin-top: 0;
 }
 
+/* ── A section with a full-width photo behind it (Leadership) ───────────── */
+
+.section--photo {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(96px, 12vw, 160px);
+}
+
+.section__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.section__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A dark tint over the photo, fading into the page at the top and bottom edges
+   so the section blends in and the cards stay easy to read. */
+.section__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--bg), transparent 28%, transparent 72%, var(--bg)),
+    var(--photo-tint);
+}
+
+.section__photo-credit {
+  position: absolute;
+  right: var(--pad);
+  bottom: 20px;
+  z-index: 1;
+  font-size: 0.95rem;
+  color: var(--text-3);
+}
+
 /* ── Cards on the home page: one row per section, picture above the text ── */
 
 .cards {

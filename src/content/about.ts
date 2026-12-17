@@ -34,6 +34,13 @@ export function getLeadership() {
 }
 
 export const about = {
+  /** Full-width photo behind the Leadership section of the home page. */
+  leadershipBackground: {
+    src: 'baja/dsc05781.jpg',
+    caption: 'Car 185 (Photo: @glawrence_photography)',
+    focus: '50% 40%',
+  } satisfies ProjectImage,
+
   leadership: [
     {
       // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.

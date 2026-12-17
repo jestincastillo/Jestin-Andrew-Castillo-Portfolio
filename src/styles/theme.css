@@ -14,6 +14,7 @@
   /* Hairlines */
   --line: #1c2640;
   --grid: rgba(171, 194, 255, 0.07); /* faint blueprint grid behind the hero */
+  --photo-tint: rgba(6, 11, 25, 0.55); /* darkens the photo behind the Leadership section */
 
   /* Text: soft whites and cool greys that read well on near-black */
   --text: #f3f3f8; /* primary */

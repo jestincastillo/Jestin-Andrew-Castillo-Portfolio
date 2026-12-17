@@ -105,15 +105,16 @@ const enable = {
         { src: 'enable/print3.jpg', caption: 'Grip Test, Water Bottle' },
       ],
       centered: true
-    }, /*
+    },
     {
-      title: 'Impact & Lessons Learned',
+      // Shown under Quantified Outcomes, like the other project pages (no Next Steps here).
+      title: 'Results',
       bullets: [
-        '[Impact: what the recipient can now do]',
-        '[Lesson: designing with and for a real user]',
-        '[Lesson: printing tolerances, part orientation, or iteration speed]',
+        'The hand held a 5 lb dumbbell vertically in a hammer position during grip testing, and gripped a water bottle',
+        'Adjusting the rubber band stiffness and velcro strap tightness during the fitting session made the hand close reliably and feel comfortable',
+        'Scaled 10% smaller than the adult model, giving the recipient a hand they can grow into',
       ],
-    }, */
+    },
   ],
 } satisfies Project
 

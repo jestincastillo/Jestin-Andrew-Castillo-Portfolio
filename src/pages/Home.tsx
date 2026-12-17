@@ -121,11 +121,12 @@ function Leadership() {
       <div className="shell">
         <SectionHead index={2} title="Leadership" />
         <Cards columns={3}>
-          {leadership.map(({ project, points, cardSummary }, i) =>
+          {leadership.map(({ project, points, cardSummary, cardImage, cardHoverImage }, i) =>
             project.category === 'leadership' ? (
               <ProjectCard key={project.id} project={project} order={i} />
             ) : (
-              // A role without its own page (e-NABLE): its project's hover picture leads,
+              // A role without its own page (Neurotech, e-NABLE) opens its project page. Unless
+              // about.ts gives the card its own pictures, the project's hover picture leads,
               // so the card doesn't repeat the one in Projects.
               <Card
                 key={project.id}
@@ -133,8 +134,8 @@ function Leadership() {
                 org={project.org}
                 title={project.role.trim()}
                 summary={cardSummary ?? firstSentences(points[0] ?? project.summary)}
-                image={secondaryImage(project) ?? project.cover}
-                altImage={project.cover}
+                image={cardImage ?? secondaryImage(project) ?? project.cover}
+                altImage={cardImage ? cardHoverImage : project.cover}
                 to={projectPath(project)}
                 order={i}
               />

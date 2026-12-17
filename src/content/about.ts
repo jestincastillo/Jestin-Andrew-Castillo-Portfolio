@@ -8,6 +8,7 @@
 // These bullets were written from what you described on each project page.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { ProjectImage } from '../types'
 import { getProject } from './projects'
 
 export interface LeadershipEntry {
@@ -16,6 +17,9 @@ export interface LeadershipEntry {
   points: string[]
   /** One short line for the home page card. Left out, the card uses the first bullet. */
   cardSummary?: string
+  /** Pictures for the home page card. Left out, it uses the project's own pictures. */
+  cardImage?: ProjectImage
+  cardHoverImage?: ProjectImage
 }
 
 /**
@@ -44,8 +48,11 @@ export const about = {
       ],
     },
     {
-      // Links to the dedicated Neurotech leadership page (neurotech-leadership.ts), where these bullets appear as the Leadership Overview.
-      projectId: 'neurotech-leadership',
+      // Opens the prosthetic arm project page (neurotech.ts), where these bullets appear as Role & Responsibilities.
+      projectId: 'longhorn-neurotech',
+      cardSummary: "I lead the mechanical subteam and integrate every member's parts into one working arm.",
+      cardImage: { src: 'neurotech/finger-1-vs-2.jpg', caption: 'Version 1 (Blue) vs. Version 2 (White) Finger' },
+      cardHoverImage: { src: 'neurotech/test-finger-2-curled.jpg', caption: 'Version 2 Finger Curled by Pulling the Tendon String' },
       points: [
         'Leading the mechanical subteam designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
         "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",

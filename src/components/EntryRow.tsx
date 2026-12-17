@@ -62,7 +62,7 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
     media.style.transition = 'none'
     media.style.minHeight = `${lastHeight.current}px`
     void media.offsetHeight // apply the held height before animating away from it
-    media.style.transition = 'min-height 0.45s var(--ease)'
+    media.style.transition = 'min-height 500ms var(--ease)' // same timing as the crossfade
     media.style.minHeight = `${rest}px`
     const done = (t: TransitionEvent) => {
       if (t.target !== media || t.propertyName !== 'min-height') return

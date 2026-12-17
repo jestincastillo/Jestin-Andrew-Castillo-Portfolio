@@ -278,6 +278,9 @@ section[id] {
      the text the extra height splits evenly above and below it (text stays centered). */
   grid-template-rows: 1fr auto auto 1fr;
   row-gap: 0;
+  /* Stops the browser from scrolling the page to "hold" the text in place while a row
+     grows on hover, which slid the picture out from under the mouse and made it flicker. */
+  overflow-anchor: none;
 }
 
 .entry--media .entry__meta {
@@ -385,7 +388,7 @@ section[id] {
 .entry__media .frame {
   aspect-ratio: var(--ar, 4 / 3);
   max-height: 80vh;
-  transition: aspect-ratio 0.45s var(--ease);
+  transition: aspect-ratio 500ms var(--ease); /* same timing as the picture crossfade */
 }
 
 @media (hover: hover) {
@@ -428,7 +431,7 @@ section[id] {
     .entry--fill:hover .entry__media .frame--swap {
       height: auto;
       aspect-ratio: var(--ar-alt, auto);
-      transition: height 0.45s var(--ease);
+      transition: height 500ms var(--ease); /* same timing as the picture crossfade */
     }
 
     /* Fills the frame's width throughout the grow and shrink; at full hover size the

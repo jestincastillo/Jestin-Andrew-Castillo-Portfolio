@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Gallery from '../components/Gallery'
 import ImageFrame from '../components/ImageFrame'
 import MetricsStrip from '../components/MetricsStrip'
+import PageBackground from '../components/PageBackground'
 import VideoClip from '../components/VideoClip'
 import { about } from '../content/about'
 import { designProjects, getProject, industryExperience, leadershipPages } from '../content/projects'
@@ -137,6 +138,7 @@ function Dossier({ project }: { project: Project }) {
 
   return (
     <article className="band dossier">
+      {project.pageBackground && <PageBackground image={project.pageBackground} />}
       <div className="shell">
         <div className="dossier__crumbs label">
           <Link to={isIndustry ? '/experience' : isLeadership ? '/experience' : '/projects'} className="label-link">

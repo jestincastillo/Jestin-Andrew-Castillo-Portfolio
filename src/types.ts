@@ -131,8 +131,12 @@ export interface Project {
   partTitles?: Partial<Record<DossierPhase, string>>
   /** Card thumbnail and the large image at the top of the project page. */
   cover?: ProjectImage
+  /** Optional picture for the home page card instead of the cover (the cover still leads the project page). */
+  cardImage?: ProjectImage
   /** Optional second picture that crossfades in when hovering the cover on the home page. Defaults to the first section image. */
   hoverImage?: ProjectImage
+  /** Optional picture that sits dimmed behind the whole project page, staying in place while the page scrolls. */
+  pageBackground?: ProjectImage
   /** Optional "Key outcomes" callout shown above the sections. */
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */

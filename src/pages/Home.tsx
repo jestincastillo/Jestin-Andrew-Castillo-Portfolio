@@ -82,7 +82,7 @@ function ProjectCard({ project, order }: { project: Project; order: number }) {
       role={project.role.trim() === project.title ? undefined : project.role.trim()}
       status={project.status}
       summary={briefSummary(project)}
-      image={project.cover}
+      image={project.cardImage ?? project.cover}
       altImage={secondaryImage(project)}
       to={projectPath(project)}
       order={order}

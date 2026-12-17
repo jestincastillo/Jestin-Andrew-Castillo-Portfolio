@@ -100,7 +100,11 @@ const neurotech = {
         },
         {
           title: 'Palm/Wrist',
-          images: [{ src: 'neurotech/cad-palmwrist7.png', caption: 'Forearm-Wrist-Palm Assembly (In Progress)' }],
+          images: [
+            { src: 'neurotech/cad-palmwrist7.png', caption: 'Forearm-Wrist-Palm Assembly (In Progress)' },
+            { src: 'neurotech/cad-palm-back.png', caption: 'Back of the Palm' },
+          ],
+          columns: 2,
           centered: true,
         },
         {

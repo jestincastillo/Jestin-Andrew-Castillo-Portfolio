@@ -65,9 +65,6 @@ function Hero() {
           </div>
           <ProfilePhoto />
         </div>
-        <a href="#experience" className="hero__scroll label">
-          Scroll <span className="hero__scroll-line" aria-hidden="true" />
-        </a>
       </div>
     </section>
   )

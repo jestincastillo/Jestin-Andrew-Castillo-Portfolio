@@ -42,8 +42,8 @@ const bajaLeadership = {
   coverFill: true, // home page picture runs the full height of the row
   cover: { src: 'baja/lbr-checkered-flag.jpg', caption: 'Car 185 under the checkered flag', focus: '60% 50%' },
   hoverImage: { src: 'baja/lbr-american-flag.jpg', caption: 'Car 185 in front of the American flag' },
-  // Dimmed behind the whole page: Car 185 at Baja SAE Ohio 2026.
-  pageBackground: { src: 'baja/dsc05781.jpg', focus: '50% 40%' },
+  // Dimmed behind the whole page: the team with Car 185 at Baja SAE Ohio 2026.
+  pageBackground: { src: 'baja/dsc05976.jpg', focus: '50% 45%' },
 
   sections: [
     // Team introduction, ahead of the seasons (moved here from the brake pedal page).

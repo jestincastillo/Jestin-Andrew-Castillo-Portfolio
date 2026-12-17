@@ -352,7 +352,7 @@ section[id] {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(var(--bg), transparent 30%, transparent 70%, var(--bg)),
+    linear-gradient(var(--bg), var(--bg) 14%, transparent 42%, transparent 58%, var(--bg) 86%, var(--bg)),
     var(--photo-tint-page);
 }
 #skills .section__photo::after,

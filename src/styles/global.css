@@ -229,7 +229,13 @@ section[id] {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-bottom: 56px;
+  margin-bottom: 28px;
+}
+
+/* Rows carry their own top padding, so pull the first one up to keep the gap under
+   the heading the same half-size as in the other sections. */
+.sechead + .entries {
+  margin-top: -28px;
 }
 
 .sechead__title {

@@ -54,6 +54,11 @@ const steeringWheel = {
         "Turn through its full travel comfortably for every driver, within the natural reach of their arms and elbows",
         'Fit within the existing chassis and steering packaging and comply with the Baja SAE rulebook',
       ],
+      images: [
+        { src: 'steering-wheel/2026-off-the-shelf-steering-wheel.jpg', caption: 'The off-the-shelf steering wheel we used at the Baja SAE Ohio 2026 competition' },
+      ],
+      columns: 1,
+      centered: true,
     },
     {
       title: 'Concept Research',

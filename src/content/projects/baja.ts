@@ -33,6 +33,8 @@ const baja = {
   ],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
   hoverImage: { src: 'baja/cad-assembly2.jpg', caption: 'Brake Pedal in Full Vehicle Assembly' },
+  // Dimmed behind the whole page: the brake pedal in the full vehicle assembly.
+  pageBackground: { src: 'baja/cad-assembly2.jpg' },
 
   highlights: [
     // 'Reduced [component] mass by [X]% while keeping a minimum factor of safety of [X]',

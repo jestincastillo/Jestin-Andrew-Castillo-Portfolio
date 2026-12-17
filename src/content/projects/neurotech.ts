@@ -25,6 +25,8 @@ const neurotech = {
   materials: ['3D-printed (FDM) components', 'Tendon-string finger actuation'],
   cover: { src: 'neurotech/cad-arm-forearm-hand-v2.png', caption: 'Forearm and Hand Assembly' },
   hoverImage: { src: 'neurotech/cad-arm-full-v2.png', caption: 'Full Prosthetic Arm Assembly on Its Base' },
+  // Dimmed behind the whole page: the version 2 finger prototype.
+  pageBackground: { src: 'neurotech/test-finger-2-curled.jpg' },
 
   /*
   highlights: [

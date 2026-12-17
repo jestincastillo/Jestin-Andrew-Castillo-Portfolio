@@ -5,6 +5,7 @@ import ProfilePhoto from '../components/ProfilePhoto'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
 import SectionPhoto from '../components/SectionPhoto'
+import SlideIn from '../components/SlideIn'
 import { about, getLeadership } from '../content/about'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, industryMoreNote, projectsMoreNote } from '../content/projects'
@@ -186,11 +187,11 @@ function Skills() {
           </p>
         ))}
         <dl className="rows">
-          {profile.skills.map((group) => (
-            <div key={group.group} className="rows__row">
+          {profile.skills.map((group, i) => (
+            <SlideIn key={group.group} className="rows__row" order={i}>
               <dt className="label">{group.group}</dt>
               <dd>{group.items.join('  ·  ')}</dd>
-            </div>
+            </SlideIn>
           ))}
         </dl>
       </div>
@@ -231,8 +232,8 @@ function Contact() {
           I'm happy to discuss engineering projects, internships, or anything on this site. Email is the best way to reach me.
         </p>
         <dl className="rows">
-          {rows.map((row) => (
-            <div key={row.label} className="rows__row">
+          {rows.map((row, i) => (
+            <SlideIn key={row.label} className="rows__row" order={i}>
               <dt className="label">{row.label}</dt>
               <dd>
                 {row.href ? (
@@ -249,7 +250,7 @@ function Contact() {
                   row.value
                 )}
               </dd>
-            </div>
+            </SlideIn>
           ))}
         </dl>
       </div>

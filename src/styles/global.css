@@ -585,6 +585,30 @@ section[id] {
   color: var(--text);
 }
 
+/* Tabs without a dropdown (Home, Skills, Contact) get the same fading accent line
+   that runs along the top of the Experience and Projects menus, under the tab on hover. */
+.nav__links > .nav__link {
+  position: relative;
+}
+
+.nav__links > .nav__link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 80%);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.nav__links > .nav__link:hover::after,
+.nav__links > .nav__link:focus-visible::after {
+  opacity: 1;
+}
+
 /* Experience dropdown: opens on hover or keyboard focus (desktop). */
 .nav__drop {
   position: relative;

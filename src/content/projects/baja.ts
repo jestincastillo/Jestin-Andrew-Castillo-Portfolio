@@ -18,9 +18,9 @@ const baja = {
   title: 'Ergonomic Brake Pedal Assembly for a Baja SAE Off-Road Vehicle',
   navLabel: 'Baja SAE Brake Pedal Assembly',
   summary:
-    "I am designing an easily adjustable brake pedal assembly, capable of fitting all four of our drivers during the Baja SAE 4-hour endurance race.",
+    "I designed an easily adjustable brake pedal assembly, capable of fitting all four of our drivers during the Baja SAE 4-hour endurance race.",
   brief:
-    'An adjustable brake pedal that gives each of our four drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads at 3.42 lbs.',
+    'An adjustable brake pedal that gives each of our four drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads.',
   role: 'Co-Founder | Ergonomics Lead Engineer',
   timeline: 'March 2025 – Present',
   team: 'Ergonomics',
@@ -29,7 +29,6 @@ const baja = {
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
     { label: 'Design load', value: '2000 N' },
-    { label: 'Assembly mass', value: '3.42 lb' },
     { label: 'Drivers fitted', value: '4' },
   ],
   materials: ['Manual / CNC mill and lathe (in-house)'],
@@ -48,41 +47,15 @@ const baja = {
 
   sections: [
     {
-      title: 'Overview',
-      paragraphs: [
-        "Longhorn Baja Racing is UT Austin's Baja SAE team. Each year, we design, build, and race a single-seat off-road vehicle against other collegiate teams from around the world in the renowned 4-hour endurance race. Our vehicle is judged in static events (design, cost, and business presentations) and dynamic events (acceleration, hill climb, maneuverability, and suspension and traction). Every team runs the same engine, so the advantage is up to the team's design decisions: a lighter car, a stronger and more reliable chassis, a powerful drivetrain and suspension setup, and more.",
-      ],
-    },
-    {
       title: 'Problem & Requirements',
-      paragraphs: [
-        'Ensuring each of our four drivers could reliably actuate the brake pedal would be difficult if our brake pedal was set to one determined angle and stiffness. I set out to design an adjustable brake pedal assembly that is easy to adjust under race pressure and gives each driver their own personalized setting for braking stiffness and angular range of motion.',
-      ],
       bullets: [
         'Withstand 450 lbf / 2000 N loads from any given driver',
-        'Weigh within 0.5 lbs of 3 lbs (most commercial racing brake pedal assemblies weigh 3 lbs)',
         'Be manufacturable in-house with manual/CNC mill and lathe',
         'Fit within the existing chassis, steering, suspension packaging and comply with the Baja SAE 2026 rulebook',
       ],
     },
-    /* {
-      title: 'Preliminary Design',
-      paragraphs: [
-        'I started by consulting other competing teams to gain advice for how they tackled the same issue before beginning initial skeches.',
-        'Hand calculations for mechanical advantages and pedal ratios gave me initial dimensions to match during the initial CAD designs.',
-      ],
-      images: [
-        { src: 'baja/preliminary-sketch.png', caption: "Initial Sketch based on Proven Teams' Expertise"},
-        // { src: 'baja/hand-calcs.jpg', caption: 'First-pass hand calculations' },
-      ],
-    }, */
     {
-      
       title: 'Design Sketches',
-      paragraphs: [
-        'I started by consulting other competing teams to gain advice for how they tackled the same issue before beginning initial sketches.',
-        'Hand calculations for mechanical advantages and pedal ratios gave me initial dimensions to match during the initial CAD designs.'
-      ],
       images: [
         { src: 'baja/sketch-1.jpg', caption: 'Side View, Adjustable Pin Setup for Different Settings' },
         { src: 'baja/sketch-2.jpg', caption: 'Front View, Depicts Width and Fitment Within Chassis' },
@@ -94,12 +67,12 @@ const baja = {
     {
       title: 'CAD',
       paragraphs: [
-        "I modeled the assembly in SolidWorks and iterated between FEA and CAD changes until I landed on a durable, rule-compliant, personalized design. The assembly was checked against the full vehicle model for clearance through the full range of motion, and weighed in at 3.42 lbs, fulfilling each of my goals.",
+        'Using SolidWorks, I iterated my design with FEA changes until I had a rule-compliant, durable, adjustable design. I checked the assembly against the full vehicle and driver models for clearance through the full range of motion.',
       ],
       bullets: [
-        "The pedal arm and mounting bracket contain many pin holes for adjustability, allowing drivers to quickly select their preferred setting upon switching with the previous driver at a pit stop.",
-        "The curved design of the arm allows for more efficient stress distribution, ensuring the arm is the least likely part to fail.",
-        "I decided to use directly mounted brake fluid reservoirs for ease of manufacturability and to keep our drivers' legs or feet from getting caught when attempting to egress the vehicle.",
+        'The pedal arm and mounting brackets contain pin holes for adjustability during driver switches at a pit stop.',
+        'The curved pedal arm distributes stress more efficiently than a straight arm.',
+        'Uses directly mounted brake fluid reservoirs for ease of manufacturability and serviceability.',
       ],
       images: [
         { src: 'baja/cad-iso.jpg', caption: 'Final CAD model, Isometric View' },

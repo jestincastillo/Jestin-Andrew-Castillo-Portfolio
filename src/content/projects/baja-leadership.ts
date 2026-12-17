@@ -45,6 +45,14 @@ const bajaLeadership = {
   hoverImage: { src: 'baja/lbr-american-flag.jpg', caption: 'Car 185 in front of the American flag' },
 
   sections: [
+    // Team introduction, ahead of the seasons (moved here from the brake pedal page).
+    {
+      title: 'About Longhorn Baja Racing',
+      paragraphs: [
+        "Longhorn Baja Racing is UT Austin's Baja SAE team. Each year, we design, build, and race a single-seat off-road vehicle against other collegiate teams from around the world in the renowned 4-hour endurance race. Our vehicle is judged in static events (design, cost, and business presentations) and dynamic events (acceleration, hill climb, maneuverability, and suspension and traction). Every team runs the same engine, so the advantage is up to the team's design decisions: a lighter car, a stronger and more reliable chassis, a powerful drivetrain and suspension setup, and more.",
+      ],
+    },
+
     // ── 2025–2026 SEASON: Car 185, raced at Baja SAE Ohio 2026 ──────────────
     {
       group: SEASON_2026,
@@ -87,7 +95,7 @@ const bajaLeadership = {
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
         'Validated in ANSYS for 450 lbf / 2000 N driver loads, iterating between FEA and CAD',
-        '3.42 lbs, within the 3 ± 0.5 lb target set by commercial racing assemblies, and machinable in-house',
+        'Machinable in-house on our manual and CNC mill and lathe',
       ],
       // Brake on the left, throttle on the right, each with its design constraint.
       sideBySide: true,

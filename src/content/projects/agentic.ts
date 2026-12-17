@@ -24,11 +24,11 @@ const agentic = {
     { label: 'Teams interviewed', value: '5' },
   ],
   coverWide: true, // home page picture gets the wider column
-  cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
-  hoverImage: {
+  cover: {
     src: 'agentic/process-2.jpg',
     caption: 'ASE, Outputs for a Tilton 76 Series 5/8" Bore Size Master Cylinder, Part # 76-625, $123.50, Lead Time of 7 Days',
   },
+  hoverImage: { src: 'agentic/process-1.jpg', caption: 'Alternate Sourcing Engine (ASE), Inputs' },
 
   // highlights: ['[Key outcome #1]', '[Key outcome #2]'],
 

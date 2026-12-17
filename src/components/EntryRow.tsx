@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from 'react'
+import { useRef, type MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { ProjectImage, ProjectMetric } from '../types'
 import ImageFrame from './ImageFrame'
@@ -34,55 +34,54 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
   const shownMetrics = metrics?.slice(0, 2) ?? []
   const shownTools = tools?.slice(0, 3) ?? []
   const mediaRef = useRef<HTMLAnchorElement>(null)
-  // The picture area's latest height, kept up to date so that on mouse-out we still
-  // know how tall it was while hovered (by then the browser has already reset it).
-  const lastHeight = useRef(0)
+  const pending = useRef<((t: TransitionEvent) => void) | null>(null)
 
-  useEffect(() => {
+  // Full-height (fill) rows: on hover the picture area eases to the hover picture's own
+  // shape, and on mouse-out it eases back to the height of the text. Both run on the
+  // same 500ms timing as the picture crossfade, so the fade and the resize stay in step.
+  const resizeTo = (row: HTMLElement, hovering: boolean) => {
     const media = mediaRef.current
-    if (!fill || !media) return
-    const observer = new ResizeObserver(([entry]) => {
-      lastHeight.current = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height
-    })
-    observer.observe(media)
-    return () => observer.disconnect()
-  }, [fill])
+    const frame = media?.querySelector<HTMLElement>('.frame')
+    const meta = row.querySelector('.entry__meta')
+    const main = row.querySelector('.entry__main')
+    if (!media || !frame || !meta || !main) return
+    if (pending.current) media.removeEventListener('transitionend', pending.current)
+    pending.current = null
+    if (!window.matchMedia('(hover: hover) and (min-width: 901px)').matches) return
 
-  // For full-height (fill) rows, the hover picture's own height pushes the row taller,
-  // which CSS animates. On mouse-out the row would snap back, so hold it at its hovered
-  // height and ease it down to normal: the reverse of the grow animation.
-  const retract = (e: MouseEvent<HTMLElement>) => {
-    const media = mediaRef.current
-    const meta = e.currentTarget.querySelector('.entry__meta')
-    const main = e.currentTarget.querySelector('.entry__main')
-    if (!media || !meta || !main) return
     // Resting height: the picture area spans from the date line to the bottom of the text.
     const rest = main.getBoundingClientRect().bottom - meta.getBoundingClientRect().top
-    if (lastHeight.current <= rest + 1) return // the hover picture didn't make the row taller
+    const altRatio = parseFloat(getComputedStyle(frame).getPropertyValue('--ar-alt'))
+    const hovered = altRatio > 0 ? media.getBoundingClientRect().width / altRatio : rest
+    const target = hovering ? Math.max(rest, hovered) : rest
+
     media.style.transition = 'none'
-    media.style.minHeight = `${lastHeight.current}px`
-    void media.offsetHeight // apply the held height before animating away from it
-    media.style.transition = 'min-height 500ms var(--ease)' // same timing as the crossfade
-    media.style.minHeight = `${rest}px`
-    const done = (t: TransitionEvent) => {
-      if (t.target !== media || t.propertyName !== 'min-height') return
-      media.removeEventListener('transitionend', done)
-      clearRetract()
+    media.style.minHeight = `${media.getBoundingClientRect().height}px` // start where it is now
+    void media.offsetHeight
+    media.style.transition = 'min-height 500ms var(--ease)'
+    media.style.minHeight = `${target}px`
+
+    if (!hovering) {
+      // Once back at rest, hand the height back to the stylesheet.
+      const done = (t: TransitionEvent) => {
+        if (t.target !== media || t.propertyName !== 'min-height') return
+        media.removeEventListener('transitionend', done)
+        pending.current = null
+        media.style.transition = ''
+        media.style.minHeight = ''
+      }
+      pending.current = done
+      media.addEventListener('transitionend', done)
     }
-    media.addEventListener('transitionend', done)
   }
-  const clearRetract = () => {
-    const media = mediaRef.current
-    if (!media) return
-    media.style.transition = ''
-    media.style.minHeight = ''
-  }
+  const grow = (e: MouseEvent<HTMLElement>) => resizeTo(e.currentTarget, true)
+  const shrink = (e: MouseEvent<HTMLElement>) => resizeTo(e.currentTarget, false)
 
   return (
     <article
       className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''}`}
-      onMouseLeave={image && fill ? retract : undefined}
-      onMouseEnter={image && fill ? clearRetract : undefined}
+      onMouseLeave={image && fill && altImage ? shrink : undefined}
+      onMouseEnter={image && fill && altImage ? grow : undefined}
     >
       <div className="entry__meta label">
         {index && <span className="entry__index">{index}</span>}

@@ -407,11 +407,14 @@ section[id] {
 
   /* The pictures sit on top of the frame (absolute), so they never push the row
      taller; the frame just fills the stretched picture area. */
-  .entry--fill .entry__media .frame {
+  /* The second selector keeps the other rows' hover reshaping off this frame; here
+     EntryRow resizes the picture area instead, and the frame just fills it. */
+  .entry--fill .entry__media .frame,
+  .entry--fill:hover .entry__media .frame--swap {
     height: 100%;
     aspect-ratio: auto;
     max-height: none;
-    interpolate-size: allow-keywords; /* lets the hover height below animate */
+    transition: none;
   }
 
   .entry--fill .entry__media .frame img {
@@ -422,23 +425,11 @@ section[id] {
     object-fit: cover;
   }
 
-  /* On hover the frame keeps its width and grows (or shrinks) to the hover
-     picture's own shape, showing all of it, like the other rows do. */
-  @media (hover: hover) {
-    /* The frame animates its own height only on the way in. On the way out it follows
-       the row, which EntryRow eases back down at the same speed, so the crossfade back
-       to the first picture plays smoothly while the row shrinks (like the other rows). */
-    .entry--fill:hover .entry__media .frame--swap {
-      height: auto;
-      aspect-ratio: var(--ar-alt, auto);
-      transition: height 500ms var(--ease); /* same timing as the picture crossfade */
-    }
-
-    /* Fills the frame's width throughout the grow and shrink; at full hover size the
-       frame matches this picture's shape, so none of it is trimmed. */
-    .entry--fill .entry__media .frame--swap .frame__img--alt {
-      object-fit: cover;
-    }
+  /* On hover, EntryRow eases the picture area (and so the row) to the hover picture's
+     own shape, in step with the crossfade. The hover picture fills the frame's width
+     throughout; at full size the frame matches its shape, so none of it is trimmed. */
+  .entry--fill .entry__media .frame--swap .frame__img--alt {
+    object-fit: cover;
   }
 }
 

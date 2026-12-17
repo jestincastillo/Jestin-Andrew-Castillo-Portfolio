@@ -36,8 +36,8 @@ export function getLeadership() {
 export const about = {
   /** Full-width picture behind the Industry Experience section of the home page (no caption, so no credit line). */
   experienceBackground: {
-    src: 'agentic/process-3.jpg',
-    focus: '50% 40%',
+    src: 'agentic/cover.jpg',
+    focus: '50% 30%',
   } satisfies ProjectImage as ProjectImage,
 
   /** Full-width picture behind the Projects section of the home page. */

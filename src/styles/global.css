@@ -107,11 +107,16 @@ code {
   color: var(--accent);
 }
 
-/* Status indicator, e.g. "In Progress": a small accent dot and text. */
+/* Status indicator, e.g. "In Progress": a small accent dot and text inside a thin
+   rounded outline, so it reads as a tag rather than part of the title. */
 .status {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 4px 11px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  line-height: 1;
   font-family: var(--font-label);
   font-size: 1.12rem;
   font-weight: 700;

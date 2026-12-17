@@ -116,9 +116,16 @@ const neurotech = {
           paragraphs: [
             'Using a simple two-gear setup, a motor placed on the top of the base rotates a gear from inside the casing which rotates another gear to rotate the entire arm about the z-axis.',
           ],
-          images: [
-            { src: 'neurotech/cad-base1.jpg', caption: 'Prosthetic Base Assembly, Isometric View' },
-            { src: 'neurotech/cad-base2.png', caption: 'Prosthetic Base Gear System' },
+          imageRows: [
+            // V2 box shows a placeholder until public/images/neurotech/cad-base-v2.png exists.
+            { images: [{ src: 'neurotech/cad-base-v2.png', caption: 'Prosthetic Base, V2' }], columns: 1 },
+            {
+              images: [
+                { src: 'neurotech/cad-base1.jpg', caption: 'Prosthetic Base Assembly, Isometric View, V1' },
+                { src: 'neurotech/cad-base2.png', caption: 'Prosthetic Base Gear System, V1' },
+              ],
+              columns: 2,
+            },
           ],
           centered: true,
         },

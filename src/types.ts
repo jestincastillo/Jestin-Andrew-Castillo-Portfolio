@@ -133,8 +133,6 @@ export interface Project {
   cover?: ProjectImage
   /** Optional second picture that crossfades in when hovering the cover on the home page. Defaults to the first section image. */
   hoverImage?: ProjectImage
-  /** true = the project page opens with the hover picture instead of the cover (the cover stays on cards and the home page). */
-  pageShowsHoverImage?: boolean
   /** Optional "Key outcomes" callout shown above the sections. */
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */

@@ -102,15 +102,17 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
       el.addEventListener('transitionend', done)
     }
   }
-  const grow = (e: MouseEvent<HTMLElement>) => resizeTo(e.currentTarget, true)
-  const shrink = (e: MouseEvent<HTMLElement>) => resizeTo(e.currentTarget, false)
+  // Only hovering the picture itself triggers this (not the text beside it).
+  const hoverPicture = (e: MouseEvent<HTMLElement>, hovering: boolean) => {
+    const row = e.currentTarget.closest<HTMLElement>('.entry')
+    if (row) resizeTo(row, hovering)
+  }
+  const grow = (e: MouseEvent<HTMLElement>) => hoverPicture(e, true)
+  const shrink = (e: MouseEvent<HTMLElement>) => hoverPicture(e, false)
 
   return (
     <article
-      className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''} ${image && wide ? 'entry--wide' : ''}`}
-      onMouseLeave={image && altImage ? shrink : undefined}
-      onMouseEnter={image && altImage ? grow : undefined}
-    >
+      className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''} ${image && wide ? 'entry--wide' : ''}`}>
       <div className="entry__meta label">
         {index && <span className="entry__index">{index}</span>}
         <span>{dates}</span>
@@ -147,7 +149,15 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
       </div>
 
       {image && (
-        <Link ref={mediaRef} to={to} className="entry__media" tabIndex={-1} aria-hidden="true">
+        <Link
+          ref={mediaRef}
+          to={to}
+          className="entry__media"
+          tabIndex={-1}
+          aria-hidden="true"
+          onMouseEnter={altImage ? grow : undefined}
+          onMouseLeave={altImage ? shrink : undefined}
+        >
           <ImageFrame image={image} altImage={altImage} fit="contain" />
         </Link>
       )}

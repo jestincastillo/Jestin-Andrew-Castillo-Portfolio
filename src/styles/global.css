@@ -410,7 +410,7 @@ section[id] {
 }
 
 @media (hover: hover) {
-  .entry:hover .entry__media .frame--swap {
+  .entry .entry__media:hover .frame--swap {
     aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
   }
 }
@@ -428,7 +428,7 @@ section[id] {
   /* The second selector keeps the other rows' hover reshaping off this frame; here
      EntryRow resizes the picture area instead, and the frame just fills it. */
   .entry--fill .entry__media .frame,
-  .entry--fill:hover .entry__media .frame--swap {
+  .entry--fill .entry__media:hover .frame--swap {
     height: 100%;
     aspect-ratio: auto;
     max-height: none;
@@ -977,7 +977,7 @@ section[id] {
 
 .frame__button:hover .frame__img,
 .frame__button:focus-visible .frame__img,
-.entry:hover .frame__img {
+.entry__media:hover .frame__img {
   transform: scale(1.04);
 }
 
@@ -997,12 +997,12 @@ section[id] {
 }
 
 @media (hover: hover) {
-  .entry:hover .frame--swap .frame__img--alt,
+  .entry__media:hover .frame--swap .frame__img--alt,
   .frame--swap:hover .frame__img--alt {
     opacity: 1;
   }
 
-  .entry:hover .frame--swap .frame__img:not(.frame__img--alt),
+  .entry__media:hover .frame--swap .frame__img:not(.frame__img--alt),
   .frame--swap:hover .frame__img:not(.frame__img--alt) {
     opacity: 0;
   }

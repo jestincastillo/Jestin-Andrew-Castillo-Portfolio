@@ -93,10 +93,6 @@ const steeringWheel = {
           ],
           columns: 1, // one per row, full width, so each version is large and clear
         },
-        {
-          images: [{ src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' }],
-          columns: 1,
-        },
       ],
       centered: true,
     },

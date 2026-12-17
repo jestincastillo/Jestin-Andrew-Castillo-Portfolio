@@ -626,8 +626,8 @@ section[id] {
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 300px;
-  padding: 18px 10px 14px;
+  min-width: 270px;
+  padding: 16px 9px 12px;
   border-radius: 6px;
   background: var(--surface);
   opacity: 0;
@@ -669,18 +669,18 @@ section[id] {
 /* Keeps each project name on one line in the desktop dropdowns, at a larger,
    easier-to-read size than the phone menu. */
 .nav__menu .nav__item {
-  padding: 11px 14px;
-  font-size: 1.2rem;
+  padding: 9px 12px;
+  font-size: 1.11rem;
   white-space: nowrap;
 }
 
 .nav__menu .nav__group-head {
-  padding: 0 14px 4px;
-  font-size: 1.2rem;
+  padding: 0 12px 3px;
+  font-size: 1.16rem;
 }
 
 .nav__menu .nav__group + .nav__group {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .nav__item:hover {

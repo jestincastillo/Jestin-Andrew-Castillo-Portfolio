@@ -154,8 +154,11 @@ function Leadership() {
 }
 
 function Projects() {
+  const background = about.projectsBackground
+
   return (
-    <section id="projects" className="band section">
+    <section id="projects" className={`band section ${background ? 'section--photo' : ''}`}>
+      {background && <SectionPhoto image={background} />}
       <div className="shell">
         <SectionHead index={3} title="Projects" meta={`${designProjects.length} projects`} />
         <Cards columns={4}>

@@ -40,6 +40,12 @@ export const about = {
     focus: '50% 40%',
   } satisfies ProjectImage as ProjectImage,
 
+  /** Full-width picture behind the Projects section of the home page. */
+  projectsBackground: {
+    src: 'neurotech/cad-arm-forearm-hand-v2.png',
+    focus: '50% 50%',
+  } satisfies ProjectImage as ProjectImage,
+
   /** Full-width photo behind the Leadership section of the home page. */
   leadershipBackground: {
     src: 'baja/dsc05781.jpg',

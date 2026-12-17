@@ -233,7 +233,7 @@ section[id] {
 }
 
 .sechead__title {
-  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-size: clamp(2.4rem, 5vw, 3.6rem); /* large, so each section stands out */
   color: var(--heading);
 }
 

@@ -18,8 +18,8 @@ const LINKS = [
 // The Experience menu lists every role page, grouped, so a visitor can jump
 // straight to one (e.g. Leadership → Longhorn Baja Racing) from anywhere.
 const EXPERIENCE_MENU = [
-  { heading: 'Leadership', items: leadershipPages },
   { heading: 'Industry', items: industryExperience },
+  { heading: 'Leadership', items: leadershipPages },
 ].filter((group) => group.items.length > 0)
 
 // The Projects menu lists every project page in the same order as the home page.

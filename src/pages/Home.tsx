@@ -111,7 +111,7 @@ function Experience() {
   return (
     <section id="experience" className="band section">
       <div className="shell">
-        <SectionHead title="Experience" />
+        <SectionHead title="Industry Experience" />
         <div className="entries">
           {industryExperience.map((project) => (
             <ProjectRow key={project.id} project={project} />

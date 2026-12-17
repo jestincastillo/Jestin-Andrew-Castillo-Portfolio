@@ -108,7 +108,9 @@ const baja = {
     {
       title: 'Results & Next Steps',
       bullets: [
-        'While my design was structurally sound, rule-compliant, and capable of passing the technical inspection, many experienced teams and machinists advised me and my team to purchase an off-the-shelf brake pedal for our first competition instead.',
+        'My design was structurally sound and capable of passing the technical inspection, but is not manufacturable with our limited toolset and machinery',
+        'The pedal arm was the weakest link, and needs a major redesign to achieve a factor of safety of at least 1.5 (team standard) and become more manufacturable.',
+        'Many experienced teams and machinists advised me to purchase an off-the-shelf brake pedal for our first competition instead, as it was our first competition.',
         'It is difficult for a first-year team to understand all of the impacts placed onto the brake pedal by both the driver and the vehicle due to the rugged terrain. Thus, more experienced teams suggested we analyze the effects of the 4-hour endurance race on a proven assembly before we use my designs.',
         'At the Ohio 2026 competition, I noticed that the vehicle experienced more side-to-side impacts than I expected, and I aim to solve this issue by increasing the thickness of the pedal and height of the mounting bracket.',
         'After conducting more testing and analyses with our off-the-shelf brake pedal assembly, I aim to use this knowledge to improve upon my designs so we can bring them to the next competition.',

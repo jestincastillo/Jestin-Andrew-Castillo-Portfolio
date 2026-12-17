@@ -1480,17 +1480,19 @@ section[id] {
   color: var(--text-2);
 }
 
+/* Sized so titles stay on one line on a desktop screen; where they can't, they
+   wrap into evenly balanced lines. */
 .dossier__title {
-  max-width: 24ch;
   margin-bottom: 24px;
-  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.9rem, 3.3vw, 2.9rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
+/* Runs the full width of the page, under the title. */
 .dossier__summary {
-  max-width: 64ch;
   margin: 0;
   font-size: 1.12rem;
 }

@@ -15,7 +15,7 @@ import type { Project } from '../../types'
 const baja = {
   id: 'longhorn-baja-racing',
   org: 'Longhorn Baja Racing',
-  title: 'Ergonomic Brake Pedal Assembly for a Baja SAE Off-Road Vehicle',
+  title: 'Brake Pedal Assembly, Baja SAE Off-Road Racecar',
   navLabel: 'Baja SAE Brake Pedal Assembly',
   summary:
     "I designed an easily adjustable brake pedal assembly, capable of fitting both of our drivers during the Baja SAE 4-hour endurance race.",

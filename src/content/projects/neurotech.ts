@@ -41,7 +41,7 @@ const neurotech = {
     {
       title: 'Overview',
       paragraphs: [
-        'Longhorn Neurotech is a student organization at UT Austin focused on brain-computer interfaces (BCIs) and assistive devices. Technical teams combine hardware, signal processing, and software to build systems that read brain or muscle activity and use it to control devices. Final products are showcased to judges at a competition at the end of every semester.',
+        'Longhorn Neurotech is a student organization at UT Austin focused on brain-computer interfaces (BCIs) and assistive devices. Technical teams combine hardware, signal processing, and software to build systems that read brain or muscle activity and use it to control devices. Final products are showcased to judges at a competition at the end of every semester. Our prosthetic arm is due by April 1st, 2027, when it will be presented against other neurotech projects at a conference in California.',
         'I lead the mechanical subteam of the prosthetic arm project, focusing my team on mechanical design, failure modes and effects analysis, and heat transfer systems to ensure our 3D-printed product can withstand all potential stresses while remaining humanoid in style. I personally worked on the integration and assembly of each of my member\'s parts, ensuring proper tolerances and editing each component to avoid any interferences while verifying proper actuation of each linkage.',
       ],
     },
@@ -81,8 +81,8 @@ const neurotech = {
       title: 'CAD',
       // status: 'In Progress', // delete this line when the section is finished
       images: [
-        { src: 'neurotech/cad-arm8.png', caption: 'Basic Forearm to Fingers Model' },
-        { src: 'neurotech/cad-arm9.png', caption: 'Full Arm Assembly on Its Rotating Base, Desk-Mounted Configuration' },
+        { src: 'neurotech/cad-arm-forearm-hand-v2.png', caption: 'Forearm and Hand Assembly' },
+        { src: 'neurotech/cad-arm-full-v2.png', caption: 'Full Prosthetic Arm Assembly on Its Base' },
       ],
       centered: true,
       subsections: [
@@ -96,16 +96,16 @@ const neurotech = {
               src: 'neurotech/cad-finger-splay-joint.png',
               caption: "Splaying Joint\nLets Fingers Splay Side-to-Side",
             },
-            { src: 'neurotech/cad-finger6.png', caption: 'Complete Finger Flexion, Side View' },
-            { src: 'neurotech/cad-finger5-front.png', caption: 'Four-Finger Assembly Mounted to Palm Frame, Front View' },
-            { src: 'neurotech/cad-finger5-back.png', caption: 'Four-Finger Assembly Mounted to Palm Frame, Back View' },
+            { src: 'neurotech/cad-finger-flexion-v2.png', caption: 'Complete Finger Flexion, Side View' },
+            { src: 'neurotech/cad-fingers-palm-front-v2.png', caption: 'Four-Finger Assembly Mounted to Palm Frame, Front View' },
+            { src: 'neurotech/cad-fingers-palm-back-v2.png', caption: 'Four-Finger Assembly Mounted to Palm Frame, Back View' },
           ],
           centered: true,
         },
         {
           title: 'Palm/Wrist',
           images: [
-            { src: 'neurotech/cad-palmwrist7.png', caption: 'Forearm-Wrist-Palm Assembly (In Progress)' },
+            { src: 'neurotech/cad-palmwrist-v2.png', caption: 'Forearm-Wrist-Palm Assembly' },
             { src: 'neurotech/cad-palm-back.png', caption: 'Back of the Palm' },
           ],
           columns: 2,
@@ -142,6 +142,7 @@ const neurotech = {
           title: 'Joint Connector Pin',
           paragraphs: [
             'Every joint connection in the prosthetic uses this same pin. One standard part keeps manufacturing simple and avoids overcomplicating the design.',
+            'The gap between its two prongs lets the pin flex as it passes through the joint, and the lip at its end stops it from sliding back out the way it went in.',
           ],
           images: [{ src: 'neurotech/cad-joint-pin.png', caption: 'Joint Connector Pin' }],
           columns: 2, // half width, centred, like the base pictures
@@ -198,8 +199,8 @@ const neurotech = {
     {
       title: 'Next Steps',
       bullets: [
-        'By the end of the Fall 2026 semester, we aim to develop a working prototype capable of actuating each finger individually for hand gesture replication.',
-        "Next semester, we aim to include both armbands into our design, such that we have a complete 6-axis robotic limb, capable of replicating hand gestures, gripping objects up to 5 lbs, operating at a wide range of motion when desktop-mounted, and attachable to a below-the-elbow amputee's arm as a fully functional prosthetic limb.",
+        'By the end of the Spring 2027 semester, we aim to develop a functional final product capable of actuating each finger individually for hand gesture replication.',
+        "By the end of the Spring 2027 semester, we aim to include both armbands into our design, such that we have a complete 6-axis robotic limb, capable of replicating hand gestures, gripping objects up to 5 lbs, operating at a wide range of motion when desktop-mounted, and attachable to a below-the-elbow amputee's arm as a fully functional prosthetic limb.",
       ],
     },
   ],

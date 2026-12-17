@@ -80,9 +80,6 @@ const neurotech = {
     {
       title: 'CAD',
       // status: 'In Progress', // delete this line when the section is finished
-      paragraphs: [
-        'Designed, conducted FEA analyses (WIP), and produced GD&T engineering drawings (TBD) in SolidWorks.',
-      ],
       images: [
         { src: 'neurotech/cad-arm8.png', caption: 'Basic Forearm to Fingers Model' },
         { src: 'neurotech/cad-arm9.png', caption: 'Full Arm Assembly on Its Rotating Base, Desk-Mounted Configuration' },

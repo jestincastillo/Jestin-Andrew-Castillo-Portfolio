@@ -108,7 +108,7 @@ const baja = {
     {
       title: 'Results',
       bullets: [
-        'My design was structurally sound and capable of passing the technical inspection, but is not manufacturable with our limited toolset and machinery',
+        'My design was structurally sound and capable of passing the technical inspection, but is not manufacturable with our limited toolset and machinery.',
         'At the Ohio 2026 competition, I noticed that the vehicle experienced more side-to-side impacts than I expected, and I aim to solve this issue by increasing the thickness of the pedal and height of the mounting bracket.',
       ],
     },

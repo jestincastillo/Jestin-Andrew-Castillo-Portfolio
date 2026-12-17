@@ -140,7 +140,8 @@ function Leadership() {
                 dates={projectYear(project.timeline)}
                 org={project.org}
                 title={project.title}
-                role={project.role.trim()}
+                // No separate role line when the title already is the role.
+                role={project.role.trim() === project.title ? undefined : project.role.trim()}
                 summary={briefSummary(project)}
                 metrics={project.metrics}
                 image={project.cover}

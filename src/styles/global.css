@@ -601,8 +601,10 @@ section[id] {
   left: 0;
   min-width: 270px;
   padding: 16px 9px 12px;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--surface);
+  box-shadow: 0 18px 40px -16px var(--bg);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
@@ -610,6 +612,18 @@ section[id] {
     opacity var(--dur) var(--ease),
     transform var(--dur) var(--ease),
     visibility var(--dur);
+}
+
+/* A faint accent line across the top edge, fading out to the right. */
+.nav__menu::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 80%);
 }
 
 .nav__drop:hover .nav__menu,

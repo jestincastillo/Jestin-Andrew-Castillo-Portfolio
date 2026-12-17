@@ -5,15 +5,12 @@
 
 export const profile = {
   name: 'Jestin Andrew Castillo',
-  /** One-liner shown directly under your name on the home page. */
-  headline:
-    'Bridging human biomechanics and mechanical design through functional prototyping, FEA, and precision mechanisms',
-  /** Shown under the headline on the home page. */
+  /** Shown under your name on the home page. */
   title: 'B.S. Mechanical Engineering | The University of Texas at Austin, Dec 2027',
   /** One line used in the browser tab and footer. */
   tagline: 'Design, analysis, and hands-on builds.',
 
-  /** Small status line at the very top of the home page. */
+  /** Small line above your name on the home page. */
   statusLine: 'Mechanical Engineering - Hardware & Prototyping',
 
   /** The strip of key facts along the bottom of the home page hero. */

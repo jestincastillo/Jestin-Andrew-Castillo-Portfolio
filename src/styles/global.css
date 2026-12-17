@@ -233,24 +233,34 @@ section[id] {
   scroll-margin-top: var(--nav-h);
 }
 
-/* Section header: a large title with a quiet note beside it. */
+/* Section header: index number, large title, a hairline to the edge, a quiet note. */
 .sechead {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin-bottom: 28px;
+  gap: 12px 20px;
+  margin-bottom: 40px;
 }
 
-/* Rows carry their own top padding, so pull the first one up to keep the gap under
-   the heading the same half-size as in the other sections. */
-.sechead + .entries {
-  margin-top: -28px;
+.sechead__index {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sechead__rule {
+  flex: 1 1 80px;
+  align-self: center;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--line) 30%, transparent);
+}
+
+.sechead__meta {
+  color: var(--text-2);
 }
 
 /* The Contact section's note ("Open to internships…") stands out: white and larger. */
-#contact .sechead .label {
+#contact .sechead__meta {
+  flex-basis: 100%;
   font-size: 1.4rem;
   color: var(--text);
 }
@@ -269,250 +279,203 @@ section[id] {
   margin-top: 0;
 }
 
-/* ── Entries on the home page: open rows, one subtle divider between ───── */
+/* ── Cards on the home page: one row per section, picture above the text ── */
 
-.entry {
-  position: relative;
+.cards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px 64px;
-  padding: 56px 0 56px 28px;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 24px;
 }
 
-/* A thin accent bar down the left of each row, from the date to the last line. */
-.entry::before {
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+  /* Entrance: each card rises into place, one after another along the row. */
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 700ms var(--ease) calc(var(--order, 0) * 90ms),
+    transform 900ms var(--ease) calc(var(--order, 0) * 90ms),
+    border-color var(--dur) var(--ease),
+    box-shadow 400ms var(--ease);
+}
+
+.card.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* An accent line that draws across the top of the card on hover. */
+.card::before {
   content: '';
   position: absolute;
-  top: 56px;
-  bottom: 56px;
+  top: 0;
   left: 0;
-  width: 4px;
-  border-radius: 2px;
+  right: 0;
+  z-index: 2;
+  height: 3px;
   background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease);
 }
 
-.entry + .entry {
-  border-top: 1px solid var(--line);
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 18px 48px -24px var(--accent);
 }
 
-.entry--media {
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 400px);
-  /* The text sits between two flexible rows, so when the picture is taller than
-     the text the extra height splits evenly above and below it (text stays centered). */
-  grid-template-rows: 1fr auto auto 1fr;
-  row-gap: 0;
-  /* Stops the browser from scrolling the page to "hold" the text in place while a row
-     grows on hover, which slid the picture out from under the mouse and made it flicker. */
-  overflow-anchor: none;
+.card:hover::before {
+  transform: scaleX(1);
 }
 
-.entry--media .entry__meta {
-  grid-row: 2;
+.card__media .frame {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
 }
 
-.entry--media .entry__main {
-  grid-row: 3;
-  margin-top: 20px;
+/* The card itself does the entrance, so the picture doesn't drift in a second time. */
+.card__media .reveal {
+  opacity: 1;
+  transform: none;
 }
 
-/* coverFill and coverWide rows get a wider picture column (narrower text), so the
-   picture shows larger. */
-.entry--fill,
-.entry--wide {
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 540px);
-}
-
-.entry__meta {
-  grid-column: 1;
-  margin-bottom: -4px;
-}
-
-.entry__main {
-  grid-column: 1;
-  min-width: 0;
-  max-width: 66ch;
-}
-
-.entry__org {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 16px;
-  margin-bottom: 14px;
-  color: var(--text-2);
-}
-
-.entry__title {
-  margin-bottom: 16px;
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-  color: var(--subheading);
-}
-
-.entry__title a {
-  transition: color var(--dur) var(--ease);
-}
-
-.entry__title a:hover {
-  color: var(--accent);
-}
-
-.entry__role {
-  margin-bottom: 20px;
-  color: var(--text);
-}
-
-/* Description and metric labels a step brighter than body text. */
-.entry__summary {
-  margin-bottom: 28px;
-  color: var(--text-row);
-}
-
-.entry__metrics dt {
-  color: var(--text-row-label);
-}
-
-/* Up to two numbers, as plain text. */
-.entry__metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 56px;
-  margin: 0 0 32px;
-}
-
-.entry__metrics dd {
-  margin: 6px 0 0;
-  color: var(--text);
-  font-weight: 600;
-  font-size: 1.3rem;
-  letter-spacing: -0.01em;
-}
-
-.entry__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 32px;
-}
-
-.entry__cta {
-  color: var(--text);
-}
-
-.entry__media {
-  position: relative;
-  grid-column: 2;
-  grid-row: 1 / -1;
-  align-self: start;
-  overflow: hidden;
-  border-radius: 6px;
-}
-
-/* Each row's frame takes the shape of its own picture (4:3 until it loads), and
-   reshapes smoothly when the hover picture fades in, so neither is shrunk to fit. */
-.entry__media .frame {
-  aspect-ratio: var(--ar, 4 / 3);
-  max-height: 80vh;
-  transition: aspect-ratio 500ms var(--ease); /* same timing as the picture crossfade */
+.card:hover .frame__img {
+  transform: scale(1.05);
 }
 
 @media (hover: hover) {
-  .entry .entry__media:hover .frame--swap {
-    aspect-ratio: var(--ar-alt, var(--ar, 4 / 3));
+  .card:hover .frame--swap .frame__img--alt {
+    opacity: 1;
+  }
+
+  .card:hover .frame--swap .frame__img:not(.frame__img--alt) {
+    opacity: 0;
   }
 }
 
-/* coverFill rows (wide screens): the picture runs the full height of the row, level
-   with the blue bar top to bottom, filling it edge to edge (trimming edges if needed). */
-@media (min-width: 901px) {
-  .entry--fill .entry__media {
-    align-self: stretch;
-    min-height: 240px;
-  }
-
-  /* The pictures sit on top of the frame (absolute), so they never push the row
-     taller; the frame just fills the stretched picture area. */
-  /* The second selector keeps the other rows' hover reshaping off this frame; here
-     EntryRow resizes the picture area instead, and the frame just fills it. */
-  .entry--fill .entry__media .frame,
-  .entry--fill .entry__media:hover .frame--swap {
-    height: 100%;
-    aspect-ratio: auto;
-    max-height: none;
-    transition: none;
-  }
-
-  .entry--fill .entry__media .frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* On hover, EntryRow eases the picture area (and so the row) to the hover picture's
-     own shape, in step with the crossfade. The hover picture fills the frame's width
-     throughout; at full size the frame matches its shape, so none of it is trimmed. */
-  .entry--fill .entry__media .frame--swap .frame__img--alt {
-    object-fit: cover;
-  }
-
-  /* The other rows with a hover picture animate the same way as the fill row: the
-     picture sits centered on the text, so it grows and shrinks evenly above and below
-     while the text stays centered, and both pictures fill the frame throughout the
-     resize (no bars). At rest and at full hover the frame has that picture's own
-     shape, so neither picture is trimmed. */
-  @media (hover: hover) {
-    .entry--media:not(.entry--fill) .entry__media:has(.frame--swap) {
-      align-self: center;
-    }
-
-    .entry--media:not(.entry--fill) .entry__media .frame--swap {
-      max-height: none;
-    }
-
-    .entry--media:not(.entry--fill) .entry__media .frame--swap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 22px 24px;
 }
 
+.card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--text-3);
+}
+
+.card__top .status {
+  font-size: 0.95rem;
+  padding: 3px 9px;
+}
+
+.card__org {
+  margin: 0 0 8px;
+  color: var(--text-2);
+}
+
+.card__title {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--subheading);
+}
+
+/* The title link stretches over the whole card, so anywhere on it opens the case study. */
+.card__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.card__title a {
+  transition: color var(--dur) var(--ease);
+}
+
+.card:hover .card__title a {
+  color: var(--accent-hover);
+}
+
+.card__role {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.card__summary {
+  margin: 0 0 20px;
+  color: var(--text-row);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.card__cta {
+  margin-top: auto;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.card__arrow {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+.card:hover .card__arrow {
+  transform: translateX(6px);
+}
+
+/* Empty slot in a row: a dashed outline with a note. */
+.card--more {
+  grid-column: span var(--span, 1);
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-3);
+}
+
+.card--more:hover {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.card--more:hover::before {
+  transform: scaleX(0);
+}
 
 .morenote {
   margin: 0;
-  padding-top: 8px;
+  padding-top: 24px;
 }
 
-@media (max-width: 900px) {
-  .entry {
-    padding-left: 18px;
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .entry::before {
-    width: 3px;
-  }
-
-  .entry--media {
+@media (max-width: 640px) {
+  .cards {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    row-gap: 20px;
   }
 
-  .entry--media .entry__meta,
-  .entry--media .entry__main {
-    grid-row: auto;
-    margin-top: 0;
-  }
-
-  .entry__media {
-    grid-column: 1;
-    grid-row: auto;
-    order: -1;
-    max-width: 560px;
+  .card--more {
+    display: none;
   }
 }
 
@@ -786,7 +749,75 @@ section[id] {
   }
 }
 
-/* ── Hero: your name first ──────────────────────────────────────────────── */
+/* ── Hero: your name first, over a faint blueprint grid ─────────────────── */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Blueprint grid that fades out toward the edges. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 40%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+/* "Scroll" cue under the hero, with a line that keeps drawing downward. */
+.hero__scroll {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  color: var(--text-3);
+  transition: color var(--dur) var(--ease);
+}
+
+.hero__scroll:hover {
+  color: var(--text);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.hero__scroll-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 1px;
+  height: 100%;
+  background: var(--accent);
+  animation: scroll-cue 2.2s var(--ease) infinite;
+}
+
+@keyframes scroll-cue {
+  to {
+    top: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-line::after {
+    animation: none;
+    top: 0;
+  }
+}
 
 .hero__grid {
   display: grid;
@@ -804,17 +835,22 @@ section[id] {
   line-height: 0.98;
 }
 
-.hero__headline {
-  max-width: 40ch;
-  margin-bottom: 24px;
-  color: var(--text);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  color: var(--accent-hover);
 }
 
-/* Degree line: brighter than other labels, since it sits right under the headline. */
+.hero__kicker::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Degree line: brighter than other labels, since it sits right under your name. */
 .hero__meta {
   margin-bottom: 40px;
   color: var(--text);
@@ -995,8 +1031,7 @@ section[id] {
 }
 
 .frame__button:hover .frame__img,
-.frame__button:focus-visible .frame__img,
-.entry__media:hover .frame__img {
+.frame__button:focus-visible .frame__img {
   transform: scale(1.04);
 }
 
@@ -1016,12 +1051,10 @@ section[id] {
 }
 
 @media (hover: hover) {
-  .entry__media:hover .frame--swap .frame__img--alt,
   .frame--swap:hover .frame__img--alt {
     opacity: 1;
   }
 
-  .entry__media:hover .frame--swap .frame__img:not(.frame__img--alt),
   .frame--swap:hover .frame__img:not(.frame__img--alt) {
     opacity: 0;
   }

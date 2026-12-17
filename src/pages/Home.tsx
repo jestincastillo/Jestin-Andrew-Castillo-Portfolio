@@ -1,6 +1,6 @@
-import { Fragment, useEffect } from 'react'
+import { Fragment, useEffect, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import EntryRow from '../components/EntryRow'
+import Card, { MoreCard } from '../components/Card'
 import ProfilePhoto from '../components/ProfilePhoto'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
@@ -50,8 +50,8 @@ function Hero() {
       <div className="shell">
         <div className="hero__grid">
           <div className="hero__main">
+            <p className="hero__kicker label">{profile.statusLine}</p>
             <h1 className="hero__name">{profile.name}</h1>
-            <p className="hero__headline">{profile.headline}</p>
             <p className="hero__meta label">{profile.title}</p>
             <div className="hero__actions">
               <Link to="/projects" className="btn btn--primary">
@@ -65,45 +65,38 @@ function Hero() {
           </div>
           <ProfilePhoto />
         </div>
+        <a href="#experience" className="hero__scroll label">
+          Scroll <span className="hero__scroll-line" aria-hidden="true" />
+        </a>
       </div>
     </section>
   )
 }
 
-/** A project as a home page row. */
-function ProjectRow({ project }: { project: Project }) {
+/** A project as a home page card. */
+function ProjectCard({ project, order }: { project: Project; order: number }) {
   return (
-    <EntryRow
+    <Card
       dates={projectYear(project.timeline)}
       org={project.org}
       title={project.title}
-      role={project.role.trim()}
+      role={project.role.trim() === project.title ? undefined : project.role.trim()}
       status={project.status}
       summary={briefSummary(project)}
-      metrics={project.metrics}
-      tools={project.tools && project.tools.length > 0 ? project.tools : project.tags}
       image={project.cover}
       altImage={secondaryImage(project)}
-      fill={project.coverFill}
-      wide={project.coverWide}
       to={projectPath(project)}
+      order={order}
     />
   )
 }
 
-function Projects() {
+/** One row of cards; `columns` keeps cards the same width across sections. */
+function Cards({ columns, children }: { columns: number; children: ReactNode }) {
   return (
-    <section id="projects" className="band section">
-      <div className="shell">
-        <SectionHead title="Projects" meta={`${designProjects.length} projects`} />
-        <div className="entries">
-          {designProjects.map((project) => (
-            <ProjectRow key={project.id} project={project} />
-          ))}
-        </div>
-        {projectsMoreNote && <p className="morenote label">{projectsMoreNote}</p>}
-      </div>
-    </section>
+    <div className="cards" style={{ '--cols': columns } as CSSProperties}>
+      {children}
+    </div>
   )
 }
 
@@ -111,13 +104,13 @@ function Experience() {
   return (
     <section id="experience" className="band section">
       <div className="shell">
-        <SectionHead title="Industry Experience" />
-        <div className="entries">
-          {industryExperience.map((project) => (
-            <ProjectRow key={project.id} project={project} />
+        <SectionHead index={1} title="Industry Experience" />
+        <Cards columns={3}>
+          {industryExperience.map((project, i) => (
+            <ProjectCard key={project.id} project={project} order={i} />
           ))}
-        </div>
-        {industryMoreNote && <p className="morenote label">{industryMoreNote}</p>}
+          {industryMoreNote && <MoreCard note={industryMoreNote} span={Math.max(1, 3 - industryExperience.length)} />}
+        </Cards>
       </div>
     </section>
   )
@@ -129,39 +122,44 @@ function Leadership() {
   return (
     <section id="leadership" className="band section">
       <div className="shell">
-        <SectionHead title="Leadership" />
-        <div className="entries">
-          {/* Dedicated leadership pages (e.g. Longhorn Baja Racing) come first, as full rows with an image. */}
-          {leadership
-            .filter(({ project }) => project.category === 'leadership')
-            .map(({ project }) => (
-              <EntryRow
+        <SectionHead index={2} title="Leadership" />
+        <Cards columns={3}>
+          {leadership.map(({ project, points }, i) =>
+            project.category === 'leadership' ? (
+              <ProjectCard key={project.id} project={project} order={i} />
+            ) : (
+              // A role without its own page (e-NABLE): its project's hover picture leads,
+              // so the card doesn't repeat the one in Projects.
+              <Card
                 key={project.id}
                 dates={projectYear(project.timeline)}
                 org={project.org}
-                title={project.title}
-                // No separate role line when the title already is the role.
-                role={project.role.trim() === project.title ? undefined : project.role.trim()}
-                summary={briefSummary(project)}
-                metrics={project.metrics}
-                image={project.cover}
-                altImage={secondaryImage(project)}
-                fill={project.coverFill}
-                wide={project.coverWide}
+                title={project.role.trim()}
+                summary={firstSentences(points[0] ?? project.summary)}
+                image={secondaryImage(project) ?? project.cover}
+                altImage={project.cover}
                 to={projectPath(project)}
+                order={i}
               />
-            ))}
-          {leadership.filter(({ project }) => project.category !== 'leadership').map(({ project, points }) => (
-            <EntryRow
-              key={project.id}
-              dates={projectYear(project.timeline)}
-              org={project.org}
-              title={project.role.trim()}
-              summary={firstSentences(points[0] ?? project.summary)}
-              to={projectPath(project)}
-            />
+            ),
+          )}
+        </Cards>
+      </div>
+    </section>
+  )
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="band section">
+      <div className="shell">
+        <SectionHead index={3} title="Projects" meta={`${designProjects.length} projects`} />
+        <Cards columns={4}>
+          {designProjects.map((project, i) => (
+            <ProjectCard key={project.id} project={project} order={i} />
           ))}
-        </div>
+        </Cards>
+        {projectsMoreNote && <p className="morenote label">{projectsMoreNote}</p>}
       </div>
     </section>
   )
@@ -171,7 +169,7 @@ function Skills() {
   return (
     <section id="skills" className="band section">
       <div className="shell">
-        <SectionHead title="Skills" />
+        <SectionHead index={4} title="Skills" />
         {profile.bio.map((paragraph, i) => (
           <p key={i} className="lede">
             {paragraph}
@@ -218,7 +216,7 @@ function Contact() {
   return (
     <section id="contact" className="band section">
       <div className="shell">
-        <SectionHead title="Contact" meta="Open to internships, co-ops & research opportunities" />
+        <SectionHead index={5} title="Contact" meta="Open to internships, co-ops & research opportunities" />
         <p className="lede">
           I'm happy to discuss engineering projects, internships, or anything on this site. Email is the best way to reach me.
         </p>

@@ -1,0 +1,70 @@
+import type { CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import { useInView } from '../lib/useInView'
+import type { ProjectImage } from '../types'
+import ImageFrame from './ImageFrame'
+
+interface CardProps {
+  dates: string
+  org: string
+  title: string
+  role?: string
+  status?: string
+  /** 1-2 sentences. */
+  summary: string
+  /** Shown above the text. */
+  image?: ProjectImage
+  /** A second view that crossfades in while the card is hovered. */
+  altImage?: ProjectImage
+  /** The case study page this card opens. */
+  to: string
+  /** Position in its row, used to stagger the entrance. */
+  order?: number
+}
+
+
+/**
+ * One home page card: picture on top, then the essentials. The whole card opens
+ * the case study (the title link stretches over it).
+ */
+export default function Card({ dates, org, title, role, status, summary, image, altImage, to, order = 0 }: CardProps) {
+  const [ref, inView] = useInView<HTMLElement>()
+
+  return (
+    <article
+      ref={ref}
+      className={`card ${inView ? 'is-in' : ''}`}
+      style={{ '--order': order } as CSSProperties}
+    >
+      <div className="card__media">
+        {/* Every picture fills the frame edge to edge; a picture's `focus` sets which part stays in view. */}
+        <ImageFrame image={image} altImage={altImage} fit="cover" />
+      </div>
+
+      <div className="card__body">
+        <div className="card__top label">
+          <span>{dates}</span>
+          {status && <span className="status">{status}</span>}
+        </div>
+        <p className="card__org label">{org}</p>
+        <h3 className="card__title">
+          <Link to={to}>{title}</Link>
+        </h3>
+        {role && <p className="card__role">{role}</p>}
+        <p className="card__summary">{summary}</p>
+        <span className="card__cta label" aria-hidden="true">
+          View case study <span className="card__arrow">-&gt;</span>
+        </span>
+      </div>
+    </article>
+  )
+}
+
+/** A dashed placeholder card that fills an empty slot in a row ("More to come…"). */
+export function MoreCard({ note, span = 1 }: { note: string; span?: number }) {
+  return (
+    <div className="card card--more is-in" aria-hidden="true" style={{ '--span': span } as CSSProperties}>
+      <span className="label">{note}</span>
+    </div>
+  )
+}

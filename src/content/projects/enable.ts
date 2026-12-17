@@ -8,7 +8,7 @@ const enable = {
   org: 'e-NABLE at UT Austin',
   title: 'Custom 3D-Printed Prosthetic Hand',
   summary:
-    'Designing and 3D printing a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
+    'I designed and 3D printed a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
   brief:
     'A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas: scaled 10% smaller so they can grow into it, and tuned to grip objects over 5 lbs.',
   role: 'Test Hands Team Lead',

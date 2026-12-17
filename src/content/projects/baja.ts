@@ -120,6 +120,11 @@ const baja = {
         'It is difficult for a first-year team to understand all of the impacts placed onto the brake pedal by both the driver and the vehicle due to the rugged terrain. Thus, more experienced teams suggested we analyze the effects of the 4-hour endurance race on a proven assembly before we use my designs.',
         'After conducting more testing and analyses with our off-the-shelf brake pedal assembly, I aim to transfer this knowledge to the next brake pedal designer to improve upon my designs',
       ],
+      images: [
+        { src: 'baja/2026-off-the-shelf-brake-pedal.jpg', caption: 'The off-the-shelf brake pedal we used at the Baja SAE Ohio 2026 competition' },
+      ],
+      columns: 1,
+      centered: true,
     },
   ],
 } satisfies Project

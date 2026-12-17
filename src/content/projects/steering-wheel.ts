@@ -27,9 +27,12 @@ const steeringWheel = {
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
   tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS'],
-  // Key numbers for the card and dossier. Add them once you have real values, e.g.
-  // { label: 'Design load', value: '[X] N' },
-  metrics: [],
+  // Same three labels as the brake pedal page.
+  metrics: [
+    { label: 'Design load', value: '500 N' },
+    { label: 'Drivers fitted', value: '3' },
+    { label: 'Minimum factor of safety', value: '15' }, // from the ANSYS safety factor plot
+  ],
   materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed', 'AISI 4130 steel insert'],
   cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
   hoverImage: { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },

@@ -109,6 +109,9 @@ const enable = {
     {
       // Shown under Quantified Outcomes, like the other project pages (no Next Steps here).
       title: 'Results',
+      paragraphs: [
+        'After receiving the hand, the recipient reached out to tell us that he liked it, that it fit well, and that it worked well.',
+      ],
       bullets: [
         'The hand held a 5 lb dumbbell vertically in a hammer position during grip testing, and gripped a water bottle',
         'Adjusting the rubber band stiffness and velcro strap tightness during the fitting session made the hand close reliably and feel comfortable',

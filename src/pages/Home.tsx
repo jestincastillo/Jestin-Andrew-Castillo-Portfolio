@@ -217,7 +217,7 @@ function Contact() {
   return (
     <section id="contact" className="band section">
       <div className="shell">
-        <SectionHead title="Contact" meta="Open to internship, co-op & research" />
+        <SectionHead title="Contact" meta="Open to internships, co-ops & research opportunities" />
         <p className="lede">
           I'm happy to discuss engineering projects, internships, or anything on this site. Email is the best way to reach me.
         </p>

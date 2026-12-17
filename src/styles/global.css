@@ -431,6 +431,29 @@ section[id] {
   .entry--fill .entry__media .frame--swap .frame__img--alt {
     object-fit: cover;
   }
+
+  /* The other rows with a hover picture animate the same way as the fill row: the
+     picture sits centered on the text, so it grows and shrinks evenly above and below
+     while the text stays centered, and both pictures fill the frame throughout the
+     resize (no bars). At rest and at full hover the frame has that picture's own
+     shape, so neither picture is trimmed. */
+  @media (hover: hover) {
+    .entry--media:not(.entry--fill) .entry__media:has(.frame--swap) {
+      align-self: center;
+    }
+
+    .entry--media:not(.entry--fill) .entry__media .frame--swap {
+      max-height: none;
+    }
+
+    .entry--media:not(.entry--fill) .entry__media .frame--swap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 }
 
 

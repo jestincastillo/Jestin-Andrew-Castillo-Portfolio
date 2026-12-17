@@ -30,7 +30,7 @@ const isRender = (image?: ProjectImage) => !!image && /\.png$/i.test(image.src)
  * the case study (the title link stretches over it).
  */
 export default function Card({ dates, org, title, role, status, summary, image, altImage, to, order = 0 }: CardProps) {
-  const [ref, inView] = useInView<HTMLElement>()
+  const [ref, inView] = useInView<HTMLElement>({ repeat: true })
 
   return (
     <article
@@ -65,7 +65,7 @@ export default function Card({ dates, org, title, role, status, summary, image, 
 
 /** A dashed placeholder card that fills an empty slot in a row ("More to come…"). */
 export function MoreCard({ note, span = 1, order = 0 }: { note: string; span?: number; order?: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>()
+  const [ref, inView] = useInView<HTMLDivElement>({ repeat: true })
   return (
     <div
       ref={ref}

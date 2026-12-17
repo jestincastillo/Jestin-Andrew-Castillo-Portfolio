@@ -1,6 +1,6 @@
-import { Fragment, useEffect, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import Card, { MoreCard } from '../components/Card'
+import Card, { Cards, MoreCard } from '../components/Card'
 import ProfilePhoto from '../components/ProfilePhoto'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
@@ -87,15 +87,6 @@ function ProjectCard({ project, order }: { project: Project; order: number }) {
       to={projectPath(project)}
       order={order}
     />
-  )
-}
-
-/** One row of cards; `columns` keeps cards the same width across sections. */
-function Cards({ columns, children }: { columns: number; children: ReactNode }) {
-  return (
-    <div className={`cards cards--${columns}`} style={{ '--cols': columns } as CSSProperties}>
-      {children}
-    </div>
   )
 }
 

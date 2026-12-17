@@ -356,9 +356,10 @@ section[id] {
     box-shadow 400ms var(--ease);
 }
 
-/* Entrance: each card slides in from past the right edge of the screen, one after
-   another along the row, and fades in over the last part of the slide. */
-.card.is-in {
+/* Entrance: when the group comes into view (Cards), each card slides in from past
+   the right edge of the screen, one after another, and fades in over the last part
+   of the slide. */
+.cards.is-in > .card {
   opacity: 1;
   animation: card-in 1300ms var(--ease) both;
   animation-delay: calc(var(--order, 0) * 140ms);
@@ -394,7 +395,7 @@ section[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card.is-in,
+  .cards.is-in > .card,
   .slide-list.is-in > .slide-in {
     animation: none;
   }

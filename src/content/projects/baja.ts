@@ -18,9 +18,9 @@ const baja = {
   title: 'Ergonomic Brake Pedal Assembly for a Baja SAE Off-Road Vehicle',
   navLabel: 'Baja SAE Brake Pedal Assembly',
   summary:
-    "I designed an easily adjustable brake pedal assembly, capable of fitting all four of our drivers during the Baja SAE 4-hour endurance race.",
+    "I designed an easily adjustable brake pedal assembly, capable of fitting both of our drivers during the Baja SAE 4-hour endurance race.",
   brief:
-    'An adjustable brake pedal that gives each of our four drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads.',
+    'An adjustable brake pedal that gives each of our two drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads.',
   role: 'Co-Founder | Ergonomics Lead Engineer',
   timeline: 'March 2025 – Present',
   team: 'Ergonomics',

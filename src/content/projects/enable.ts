@@ -11,7 +11,7 @@ const enable = {
     'Designing and 3D printing a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
   brief:
     'A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas: scaled 10% smaller so they can grow into it, and tuned to grip objects over 5 lbs.',
-  role: 'Test Hands Team Lead | International Hands Member',
+  role: 'Test Hands Team Lead',
   timeline: 'October 2025 - October 2026',
   team: 'Test Hands',
   tags: ['Assistive Tech', '3D Printing', 'User-Centered Design'],

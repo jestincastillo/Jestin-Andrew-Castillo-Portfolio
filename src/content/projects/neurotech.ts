@@ -24,8 +24,8 @@ const neurotech = {
     { label: 'Joint tolerance', value: '0.004 in' },
   ],
   materials: ['3D-printed (FDM) components', 'Tendon-string finger actuation'],
-  cover: { src: 'neurotech/cad-arm8.png', caption: 'Basic Forearm to Fingers Model' },
-  hoverImage: { src: 'neurotech/test-finger-2-curled.jpg', caption: 'Version 2 Finger Curled by Pulling the Tendon String' },
+  cover: { src: 'neurotech/cad-arm-full-v2.png', caption: 'Full Prosthetic Arm Assembly on Its Base' },
+  hoverImage: { src: 'neurotech/cad-arm8.png', caption: 'Basic Forearm to Fingers Model' },
 
   /*
   highlights: [

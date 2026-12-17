@@ -98,7 +98,9 @@ const steeringWheel = {
     },
     {
       title: 'FEA',
-      paragraphs: ['[Analysis type, load cases, boundary conditions, and results.]'],
+      paragraphs: [
+        'The load case matches the design requirement: 500 N applied on both sides of the wheel at once, pushing down on one side and up on the opposite side. The boundary conditions are fixed supports on the three cylindrical surfaces where the bolts for the quick-release hub go.',
+      ],
       images: [
         { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
         { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },

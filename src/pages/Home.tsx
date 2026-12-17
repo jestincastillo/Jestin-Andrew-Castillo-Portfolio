@@ -99,8 +99,11 @@ function Cards({ columns, children }: { columns: number; children: ReactNode }) 
 }
 
 function Experience() {
+  const background = about.experienceBackground
+
   return (
-    <section id="experience" className="band section">
+    <section id="experience" className={`band section ${background ? 'section--photo' : ''}`}>
+      {background && <SectionPhoto image={background} />}
       <div className="shell">
         <SectionHead index={1} title="Industry Experience" />
         <Cards columns={3}>

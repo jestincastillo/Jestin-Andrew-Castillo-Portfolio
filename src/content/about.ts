@@ -34,6 +34,12 @@ export function getLeadership() {
 }
 
 export const about = {
+  /** Full-width picture behind the Industry Experience section of the home page (no caption, so no credit line). */
+  experienceBackground: {
+    src: 'agentic/process-3.jpg',
+    focus: '50% 40%',
+  } satisfies ProjectImage as ProjectImage,
+
   /** Full-width photo behind the Leadership section of the home page. */
   leadershipBackground: {
     src: 'baja/dsc05781.jpg',

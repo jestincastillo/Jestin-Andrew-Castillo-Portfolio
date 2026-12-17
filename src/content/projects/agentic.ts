@@ -25,6 +25,10 @@ const agentic = {
   ],
   coverWide: true, // home page picture gets the wider column
   cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
+  hoverImage: {
+    src: 'agentic/process-2.jpg',
+    caption: 'ASE, Outputs for a Tilton 76 Series 5/8" Bore Size Master Cylinder, Part # 76-625, $123.50, Lead Time of 7 Days',
+  },
 
   // highlights: ['[Key outcome #1]', '[Key outcome #2]'],
 

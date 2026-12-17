@@ -24,6 +24,7 @@ const agentic = {
     { label: 'Lead time cut', value: '10 days' },
     { label: 'Teams interviewed', value: '5' },
   ],
+  coverWide: true, // home page picture gets the wider column
   cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
 
   // highlights: ['[Key outcome #1]', '[Key outcome #2]'],

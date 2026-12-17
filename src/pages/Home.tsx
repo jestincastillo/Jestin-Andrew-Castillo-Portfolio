@@ -85,6 +85,7 @@ function ProjectRow({ project }: { project: Project }) {
       image={project.cover}
       altImage={secondaryImage(project)}
       fill={project.coverFill}
+      wide={project.coverWide}
       to={projectPath(project)}
     />
   )
@@ -145,6 +146,7 @@ function Leadership() {
                 image={project.cover}
                 altImage={secondaryImage(project)}
                 fill={project.coverFill}
+                wide={project.coverWide}
                 to={projectPath(project)}
               />
             ))}

@@ -292,8 +292,10 @@ section[id] {
   margin-top: 20px;
 }
 
-/* coverFill rows get a wider picture column, so less of the picture is trimmed. */
-.entry--fill {
+/* coverFill and coverWide rows get a wider picture column (narrower text), so the
+   picture shows larger. */
+.entry--fill,
+.entry--wide {
   grid-template-columns: minmax(0, 1fr) minmax(240px, 540px);
 }
 

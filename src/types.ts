@@ -125,6 +125,8 @@ export interface Project {
    * edges to fill it). Left out, the picture keeps its own shape.
    */
   coverFill?: boolean
+  /** Home page only: give the picture the wider column (like the coverFill row), keeping its own shape. */
+  coverWide?: boolean
   /** Card thumbnail and the large image at the top of the project page. */
   cover?: ProjectImage
   /** Optional second picture that crossfades in when hovering the cover on the home page. Defaults to the first section image. */

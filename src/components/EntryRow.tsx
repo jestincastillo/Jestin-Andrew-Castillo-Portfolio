@@ -22,6 +22,8 @@ interface EntryRowProps {
   altImage?: ProjectImage
   /** Stretch the picture to the full height of the row instead of keeping its own shape. */
   fill?: boolean
+  /** Give the picture the wider column (like a fill row), keeping its own shape. */
+  wide?: boolean
   /** The case study page this row links to. */
   to: string
 }
@@ -30,48 +32,74 @@ interface EntryRowProps {
  * One open, unboxed row on the home page: just the essentials and a link to the
  * full case study. All deeper detail lives on the case study page.
  */
-export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, fill, to }: EntryRowProps) {
+export default function EntryRow({ index, dates, org, title, role, status, summary, metrics, tools, image, altImage, fill, wide, to }: EntryRowProps) {
   const shownMetrics = metrics?.slice(0, 2) ?? []
   const shownTools = tools?.slice(0, 3) ?? []
   const mediaRef = useRef<HTMLAnchorElement>(null)
-  const pending = useRef<((t: TransitionEvent) => void) | null>(null)
+  const pending = useRef<{ el: HTMLElement; done: (t: TransitionEvent) => void } | null>(null)
 
-  // Full-height (fill) rows: on hover the picture area eases to the hover picture's own
-  // shape, and on mouse-out it eases back to the height of the text. Both run on the
-  // same 500ms timing as the picture crossfade, so the fade and the resize stay in step.
+  // Rows with a hover picture: when the picture's new shape makes the row taller (or
+  // shorter), ease the row's height over the same 500ms as the picture crossfade, starting
+  // at once, so the fade and the resize begin and end together.
+  // Fill rows: the picture area itself is resized (the frame fills it).
+  // Other rows: the frame reshapes itself in CSS, and the row's height is eased here.
   const resizeTo = (row: HTMLElement, hovering: boolean) => {
     const media = mediaRef.current
     const frame = media?.querySelector<HTMLElement>('.frame')
     const meta = row.querySelector('.entry__meta')
     const main = row.querySelector('.entry__main')
     if (!media || !frame || !meta || !main) return
-    if (pending.current) media.removeEventListener('transitionend', pending.current)
+    if (pending.current) pending.current.el.removeEventListener('transitionend', pending.current.done)
     pending.current = null
     if (!window.matchMedia('(hover: hover) and (min-width: 901px)').matches) return
 
-    // Resting height: the picture area spans from the date line to the bottom of the text.
-    const rest = main.getBoundingClientRect().bottom - meta.getBoundingClientRect().top
-    const altRatio = parseFloat(getComputedStyle(frame).getPropertyValue('--ar-alt'))
-    const hovered = altRatio > 0 ? media.getBoundingClientRect().width / altRatio : rest
-    const target = hovering ? Math.max(rest, hovered) : rest
+    // Height of the text: from the date line to the bottom of the text.
+    const text = main.getBoundingClientRect().bottom - meta.getBoundingClientRect().top
+    const ratio = (name: string) => parseFloat(getComputedStyle(frame).getPropertyValue(name))
+    const width = frame.getBoundingClientRect().width
+    const shape = ratio(hovering ? '--ar-alt' : '--ar')
+    const picture = shape > 0 ? width / shape : text
 
-    media.style.transition = 'none'
-    media.style.minHeight = `${media.getBoundingClientRect().height}px` // start where it is now
-    void media.offsetHeight
-    media.style.transition = 'min-height 500ms var(--ease)'
-    media.style.minHeight = `${target}px`
+    let el: HTMLElement
+    let start: number
+    let target: number
+    if (fill) {
+      el = media
+      start = media.getBoundingClientRect().height
+      target = hovering ? Math.max(text, picture) : text
+    } else {
+      // The row's min-height covers its padding when it sizes as border-box.
+      const cs = getComputedStyle(row)
+      const box = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
+        .reduce((sum, k) => sum + parseFloat(cs[k as keyof CSSStyleDeclaration] as string), 0)
+      const borderBox = cs.boxSizing === 'border-box'
+      el = row
+      start = row.getBoundingClientRect().height - (borderBox ? 0 : box)
+      target = Math.max(text, picture) + (borderBox ? box : 0)
+    }
+
+    const clear = () => {
+      el.style.transition = ''
+      el.style.minHeight = ''
+    }
+    if (!hovering && Math.abs(target - start) < 1) return clear()
+
+    el.style.transition = 'none'
+    el.style.minHeight = `${start}px` // start where it is now
+    void el.offsetHeight
+    el.style.transition = 'min-height 500ms var(--ease)'
+    el.style.minHeight = `${target}px`
 
     if (!hovering) {
       // Once back at rest, hand the height back to the stylesheet.
       const done = (t: TransitionEvent) => {
-        if (t.target !== media || t.propertyName !== 'min-height') return
-        media.removeEventListener('transitionend', done)
+        if (t.target !== el || t.propertyName !== 'min-height') return
+        el.removeEventListener('transitionend', done)
         pending.current = null
-        media.style.transition = ''
-        media.style.minHeight = ''
+        clear()
       }
-      pending.current = done
-      media.addEventListener('transitionend', done)
+      pending.current = { el, done }
+      el.addEventListener('transitionend', done)
     }
   }
   const grow = (e: MouseEvent<HTMLElement>) => resizeTo(e.currentTarget, true)
@@ -79,9 +107,9 @@ export default function EntryRow({ index, dates, org, title, role, status, summa
 
   return (
     <article
-      className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''}`}
-      onMouseLeave={image && fill && altImage ? shrink : undefined}
-      onMouseEnter={image && fill && altImage ? grow : undefined}
+      className={`entry ${image ? 'entry--media' : ''} ${image && fill ? 'entry--fill' : ''} ${image && wide ? 'entry--wide' : ''}`}
+      onMouseLeave={image && altImage ? shrink : undefined}
+      onMouseEnter={image && altImage ? grow : undefined}
     >
       <div className="entry__meta label">
         {index && <span className="entry__index">{index}</span>}

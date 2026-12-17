@@ -116,11 +116,11 @@ const steeringWheel = {
     },
     {
       title: 'Results',
-      bullets: ['[What happened on the car or at competition]'],
+      paragraphs: ['In progress.'],
     },
     {
       title: 'Next Steps',
-      bullets: ['[What you learned]', '[What you will change next]'],
+      paragraphs: ['In progress.'],
     },
   ],
 } satisfies Project

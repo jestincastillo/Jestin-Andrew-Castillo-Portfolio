@@ -5,7 +5,7 @@ import ProfilePhoto from '../components/ProfilePhoto'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
 import SectionPhoto from '../components/SectionPhoto'
-import SlideIn from '../components/SlideIn'
+import SlideList, { slideOrder } from '../components/SlideList'
 import { about, getLeadership } from '../content/about'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, industryMoreNote, projectsMoreNote } from '../content/projects'
@@ -186,14 +186,14 @@ function Skills() {
             {paragraph}
           </p>
         ))}
-        <dl className="rows">
+        <SlideList className="rows">
           {profile.skills.map((group, i) => (
-            <SlideIn key={group.group} className="rows__row" order={i}>
+            <div key={group.group} className="rows__row slide-in" {...slideOrder(i)}>
               <dt className="label">{group.group}</dt>
               <dd>{group.items.join('  ·  ')}</dd>
-            </SlideIn>
+            </div>
           ))}
-        </dl>
+        </SlideList>
       </div>
     </section>
   )
@@ -231,9 +231,9 @@ function Contact() {
         <p className="lede">
           I'm happy to discuss engineering projects, internships, or anything on this site. Email is the best way to reach me.
         </p>
-        <dl className="rows">
+        <SlideList className="rows">
           {rows.map((row, i) => (
-            <SlideIn key={row.label} className="rows__row" order={i}>
+            <div key={row.label} className="rows__row slide-in" {...slideOrder(i)}>
               <dt className="label">{row.label}</dt>
               <dd>
                 {row.href ? (
@@ -250,9 +250,9 @@ function Contact() {
                   row.value
                 )}
               </dd>
-            </SlideIn>
+            </div>
           ))}
-        </dl>
+        </SlideList>
       </div>
     </section>
   )

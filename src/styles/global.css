@@ -381,12 +381,13 @@ section[id] {
   }
 }
 
-/* Skills and Contact rows (SlideIn): the same entrance, cascading down the list. */
+/* Skills and Contact rows (SlideList): the same entrance. The whole list starts
+   together when its top comes into view, cascading down the rows. */
 .slide-in {
   opacity: 0;
 }
 
-.slide-in.is-in {
+.slide-list.is-in > .slide-in {
   opacity: 1;
   animation: card-in 1300ms var(--ease) both;
   animation-delay: calc(var(--order, 0) * 100ms);
@@ -394,7 +395,7 @@ section[id] {
 
 @media (prefers-reduced-motion: reduce) {
   .card.is-in,
-  .slide-in.is-in {
+  .slide-list.is-in > .slide-in {
     animation: none;
   }
 }

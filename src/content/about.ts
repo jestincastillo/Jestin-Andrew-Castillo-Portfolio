@@ -59,6 +59,13 @@ export const about = {
     focus: '50% 40%',
   } satisfies ProjectImage,
 
+  /** Full-width photo behind the Contact section of the home page. */
+  contactBackground: {
+    src: 'baja/dsc05988.jpg',
+    caption: 'Longhorn Baja Racing at Baja SAE Ohio 2026 (Photo: @glawrence_photography)',
+    focus: '50% 45%',
+  } satisfies ProjectImage as ProjectImage,
+
   leadership: [
     {
       // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.

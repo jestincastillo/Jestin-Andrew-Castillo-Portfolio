@@ -205,6 +205,7 @@ function withBreakPoints(value: string) {
 
 function Contact() {
   const resume = useResume()
+  const background = about.contactBackground
 
   const rows: { label: string; value: string; href?: string; external?: boolean; download?: string }[] = [
     { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
@@ -216,7 +217,8 @@ function Contact() {
   ]
 
   return (
-    <section id="contact" className="band section">
+    <section id="contact" className={`band section ${background ? 'section--photo' : ''}`}>
+      {background && <SectionPhoto image={background} />}
       <div className="shell">
         <SectionHead index={5} title="Contact" meta="Open to internships, co-ops & research opportunities" />
         <p className="lede">

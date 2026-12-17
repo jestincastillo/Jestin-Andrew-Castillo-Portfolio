@@ -10,7 +10,7 @@ const enable = {
   summary:
     'I designed and 3D printed a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
   brief:
-    'A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas: scaled 10% smaller so they can grow into it, and tuned to grip objects over 5 lbs.',
+    'A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas: scaled down 10% so they can grow into it, and tuned to grip objects up to 5 lbs.',
   role: 'Test Hands Team Lead',
   timeline: 'October 2025 - October 2026',
   team: 'Test Hands',
@@ -20,7 +20,7 @@ const enable = {
   metrics: [
     { label: 'Grip test', value: '5 lb' },
     { label: 'Constant wear target', value: '6 hr' },
-    { label: 'Model scale', value: '−10%' },
+    { label: 'Model scale', value: '-10%' },
   ],
   materials: ['PETG (FDM)', 'Velcro grip pads and strap', 'Rubber bands and zip ties'],
   cover: { src: 'enable/cover.jpg', caption: 'Assembled prosthetic hand' },
@@ -42,8 +42,8 @@ const enable = {
     {
       title: 'Overview',
       paragraphs: [
-        'e-NABLE is a global volunteer network that designs and 3D prints upper-limb assistive devices for people with limb differences. The UT Austin chapter works directly with the national e-NABLE chapter to build devices that fit clients and properly support their daily lives.',
-        'Our team designed a body-powered, wrist-actuated hand for a young child with a partial hand difference. Bending the wrist pulls string cords which close the fingers, so the device is fully functional without motors or batteries.',
+        'e-NABLE is a global volunteer network that designs and 3D prints upper-limb assistive devices for people with limb differences. The UT Austin chapter works directly with the National e-NABLE chapter to build devices that fit clients and properly support their daily lives.',
+        'Our team built a body-powered, elbow-actuated Kwawu arm for a young child with a below-the-elbow amputation. Bending the elbow pulls string cords that close the fingers, so the device is fully functional without motors or batteries.',
       ],
     },
     {
@@ -59,8 +59,8 @@ const enable = {
     {
       title: 'Preliminary Considerations',
       paragraphs: [
-        "We compared open-source e-NABLE designs such as the Phoenix Hand and Kwawu models on grip strength, ease of assembly, and fit for the recipient's residual limb. We chose the Kwawu arm since our client had a below the elbow amputation and would not have access to wrist-actuated models.",
-        "Scaling was based on measurements of the recipient's residual limb, with a scale factor of 10% to match their proportions, as a model the client could grow into is more beneficial than a model which is already too small for the client.",
+        "We compared open-source e-NABLE designs such as the Phoenix Hand and Kwawu models on grip strength, ease of assembly, and fit for the recipient's residual limb. We chose the elbow-actuated Kwawu arm since our client has a below-the-elbow amputation, with no wrist to actuate a hand.",
+        "Scaling was based on measurements of the recipient's residual limb, scaled down 10% to match their proportions, as a model the client could grow into is more beneficial than a model which is already too small for the client.",
       ],
       images: [
         { src: 'enable/phoenix.jpg', caption: 'e-NABLE Phoenix Hand Model' },
@@ -78,7 +78,7 @@ const enable = {
     {*/
       title: '3D Print Slicing',
       paragraphs: [
-        'In Bambu Studio, I scaled the adult model down by 10% to improve fit and proportions for our client. I kept critical features, such as pin holes and tendon channels, at fixed sizes so the hardware still fit after scaling.',
+        'In Bambu Studio, I scaled the adult model down 10% to improve fit and proportions for our client. I kept critical features, such as pin holes and tendon channels, at fixed sizes so the hardware still fit after scaling.',
       ],
       images: [
         { src: 'enable/slice1.jpg', caption: 'Hand Component in Bambu Studio' },
@@ -115,7 +115,7 @@ const enable = {
       bullets: [
         'The hand held a 5 lb dumbbell vertically in a hammer position during grip testing, and gripped a water bottle',
         'Adjusting the rubber band stiffness and velcro strap tightness during the fitting session made the hand close reliably and feel comfortable',
-        'Scaled 10% smaller than the adult model, giving the recipient a hand they can grow into',
+        'Scaled down 10% from the adult model, giving the recipient a hand they can grow into',
       ],
     },
   ],

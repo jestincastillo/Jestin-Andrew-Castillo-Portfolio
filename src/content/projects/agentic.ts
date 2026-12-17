@@ -15,7 +15,7 @@ const agentic = {
   brief:
     "An AI-powered platform that tracks an engineering team's purchased parts, dependencies, and their impact on the assembly. Used on Longhorn Baja Racing, it cut the budget by 10.2% and critical-path delivery by 10 days.",
   role: 'Applied AI Engineering Intern',
-  timeline: 'May – August 2026',
+  timeline: 'May - August 2026',
   tags: ['Generative AI', 'Supply Chain', 'Customer Discovery'],
   // tools: ['[Tool 1]', '[Tool 2]'],
   // Key numbers for the card and dossier (all from the sections below).
@@ -46,8 +46,7 @@ const agentic = {
       bullets: ["Web Scraper - An AI-powered tool which scrapes the web through the use of a Google Gemini API key to search for and generate relevant answers to user queries, while citing the sources it used to synthesize its answer. Also capable of searching for queried forms, such as online job applications, and displaying all items required from the user. The foundation for my team's Supply Chain Tracker project.", 'Alternate Sourcing Engine (ASE) - A specialized version of my previously developed Web Scraper which focuses on searching the web for suppliers and alternate components. Allows users to rank their priorities between pricing, lead time, and reliability. Ranks suppliers on a scale from 0-100 based on these set priorities, and highlights unique features such as free shipping over a certain price.', 'Workflow Mapper - Generates a workflow pattern for a given process and highlights the critical path and slack timeframes. Allows users to edit the workflow by adding new tasks and an entirely new workflow if an assembly depends on more than one process. This tool also depicts a realistic timeframe for the generated/edited workflow as well as recommended next courses of action for the user. '],
     },
     {
-      title: 'Images',
-      paragraphs: [''],
+      title: 'Tool Screenshots',
       images: [
         { src: 'agentic/web-scraper1.jpg', caption: 'Web Scraper, the Foundational Tool for my Alternate Sourcing Engine' },
         { src: 'agentic/web-scraper2.jpg', caption: 'Web Scraper, Displaying Related Forms and Required Items on a Form from the User' },

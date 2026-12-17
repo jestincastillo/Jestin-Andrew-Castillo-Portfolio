@@ -17,26 +17,26 @@ import type { Project } from '../../types'
 // The full brake pedal write-up stays in baja.ts (the Projects page).
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SEASON_2026 = '2025–2026 Season'
-const SEASON_2027 = '2026–2027 Season'
+const SEASON_2026 = '2025-2026 Season'
+const SEASON_2027 = '2026-2027 Season'
 
 const bajaLeadership = {
   id: 'baja-leadership',
   category: 'leadership',
   layout: 'sections',
   org: 'Longhorn Baja Racing',
-  title: 'Ergonomics Lead | Co-Founder',
-  role: 'Ergonomics Lead | Co-Founder',
+  title: 'Co-Founder | Ergonomics Lead Engineer',
+  role: 'Co-Founder | Ergonomics Lead Engineer',
   summary:
-    "As Ergonomics Lead and Co-Founder of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting four drivers into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and coordinating 7 subteams ahead of the 4-hour endurance race.",
+    "As Co-Founder and Ergonomics Lead Engineer of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting every driver into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and collaborating with each subteam on driver packaging and control system integration ahead of the 4-hour endurance race.",
   brief:
-    'I fit four drivers into one cockpit and lead the seat, steering wheel, and pedal box designs, staying in close contact with every driver so each one trusts their controls and equipment before taking the wheel.',
-  timeline: 'March 2025 – Present',
+    'I fit all 3 of our drivers into one cockpit and lead the seat, steering wheel, and pedal box designs, staying in close contact with every driver so each one trusts their controls and equipment before taking the wheel.',
+  timeline: 'March 2025 - Present',
   team: 'Ergonomics',
   tags: ['Vehicle Ergonomics', 'Leadership', 'CAD', 'FEA'],
   tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS', 'Manual Milling'],
   metrics: [
-    { label: 'Drivers fitted', value: '4' },
+    { label: 'Drivers fitted', value: '3' },
     { label: 'Endurance race', value: '4 hr' },
     { label: 'Brake pedal design load', value: '2000 N' },
   ],
@@ -59,7 +59,7 @@ const bajaLeadership = {
       groupLabel: 'Car 185 · Baja SAE Ohio 2026',
       title: 'On Track at Ohio 2026',
       paragraphs: [
-        'Our car raced the 4-hour endurance event at Baja SAE Ohio 2026. On track, the vehicle took more side-to-side impacts than I expected, which is why my next brake pedal revision increases the pedal thickness and the height of the mounting bracket.',
+        'Our car raced the 4-hour endurance event at Baja SAE Ohio 2026 with our 2 drivers, running an off-the-shelf brake pedal assembly and steering wheel. On track, the off-the-shelf brake pedal took more side-to-side impacts than I expected, which is why my next brake pedal revision increases the pedal thickness and the height of the mounting bracket.',
       ],
       video: {
         src: 'videos/baja/ohio-endurance-40s.mp4',
@@ -90,12 +90,11 @@ const bajaLeadership = {
       group: SEASON_2026,
       title: 'Pedal Box Assembly (Brake & Throttle)',
       paragraphs: [
-        'I lead the full pedal box: the brake and throttle pedals, their mounting, and how they package in the front of the chassis alongside the steering and suspension. One fixed pedal could not serve all four drivers, so I designed an adjustable brake pedal each driver can set to their own feel.',
+        'I designed the full pedal box: the brake and throttle pedals, their mounting, and how they package in the front of the chassis alongside the steering and suspension. One fixed pedal could not serve both of our drivers, so I designed an adjustable brake pedal each driver could set to their own feel. My design did not race: on the advice of experienced teams, we ran an off-the-shelf pedal assembly at Ohio 2026 instead.',
       ],
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
-        'Validated in ANSYS for 450 lbf / 2000 N driver loads, iterating between FEA and CAD',
-        'Machinable in-house on our manual and CNC mill and lathe',
+        'Analyzed in ANSYS for 450 lbf / 2000 N driver loads, iterating between FEA and CAD, with a minimum factor of safety of 0.79',
       ],
       // Brake on the left, throttle on the right, each with its design constraint.
       sideBySide: true,
@@ -124,68 +123,16 @@ const bajaLeadership = {
 
     {
       group: SEASON_2026,
-      title: 'Steering Wheel & Steering Ergonomics',
-      paragraphs: [
-        'I lead the design and fabrication of our custom steering wheel. The goal: every driver can turn to full steering lock without the wheel, their hands, or their arms hitting the roll cage, and stays comfortable and in control over 4 hours of rugged off-road terrain.',
-      ],
-      // Drop steering wheel photos/renders into public/images/baja/ with these names.
-      images: [
-        { src: 'baja/steering-wheel-cad.jpg', caption: 'Steering Wheel CAD' },
-        { src: 'baja/steering-wheel-installed.jpg', caption: 'Steering Wheel Installed in the Cockpit' },
-      ],
-      columns: 2,
-      centered: true,
-      subsections: [
-        {
-          title: 'Grip Ergonomics & Geometry',
-          paragraphs: [
-            '[Wheel diameter, grip shape and thickness, and why you chose them: how the geometry balances steering effort against how far drivers have to move their hands.]',
-          ],
-        },
-        {
-          title: 'Fatigue Over a 4-Hour Endurance Race',
-          paragraphs: [
-            '[How the grip, hand position, and wheel angle reduce hand and wrist fatigue across a long, rough race, and any driver feedback you collected.]',
-          ],
-        },
-        {
-          title: 'Sightlines & Roll Cage Clearance',
-          bullets: [
-            'Clearance: [how you checked the wheel, hands, and arms clear the roll cage at full steering lock]',
-            'Sightlines: [how the wheel height keeps the driver’s view of the course clear]',
-            'Reach: [steering wheel height and distance from the seat, and how it fits each driver]',
-          ],
-        },
-        {
-          title: 'Quick Release & Integration',
-          paragraphs: [
-            '[Quick-release hub or mounting, how drivers remove it for egress, and how it connects to the steering column.]',
-          ],
-        },
-        {
-          title: 'Design Constraints',
-          bullets: [
-            'Reach: every driver, 5th percentile female to 95th percentile male, comfortably reaches all controls',
-            'Clearance: 3 in from the roll cage for hands and arms, 6 in for the helmet',
-            'Egress: out of the car on either side within 5 seconds, starting with hands on the wheel',
-          ],
-        },
-      ],
-      link: { label: 'Full steering wheel case study', projectId: 'lbr-steering-wheel' },
-    },
-
-    {
-      group: SEASON_2026,
       title: 'Seat Design, Fitment & Cockpit Packaging',
       paragraphs: [
-        'I lead the design and fabrication of our custom seat and the fitment of every driver in the cockpit, making sure each of our four drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage.',
+        'I lead the design and fabrication of our custom seat and the fitment of every driver in the cockpit, making sure each of our drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage.',
       ],
       bullets: [
         'Seat geometry: [seat-back angle, mounting points, and lumbar or lateral support]',
         'Driver range: [the range of driver heights accommodated and how you measured or tested fit]',
         'Cockpit packaging: [how the seat, pedal box, and steering wheel positions were set together]',
       ],
-      images: [{ src: 'baja/2026-driver-fitment-packaging.png', caption: 'Driver Fitment & Packaging: driver model in the 2025–2026 cockpit' }],
+      images: [{ src: 'baja/2026-driver-fitment-packaging.png', caption: 'Driver Fitment & Packaging: driver model in the 2025-2026 cockpit' }],
       columns: 1,
       centered: true,
       subsections: [
@@ -193,7 +140,7 @@ const bajaLeadership = {
           title: 'Design Constraints',
           bullets: [
             'Driver range: 5th percentile female to 95th percentile male, in full safety gear',
-            'Seat: rigid metal or composite shell (no thermoplastic or suspension seats) at a 65°–90° seat-back angle, with up to 2 in of foam padding',
+            'Seat: rigid metal or composite shell (no thermoplastic or suspension seats) at a 65°-90° seat-back angle, with up to 2 in of foam padding',
             'Mounting: six or more frame mounts, each at least 6 in apart',
           ],
         },
@@ -204,7 +151,7 @@ const bajaLeadership = {
       group: SEASON_2026,
       title: 'Driver Equipment & Safety Systems',
       paragraphs: [
-        'Ergonomics on our team covers driver comfort and safety as well as the vehicle’s controls. Safety drove packaging decisions: for example, I mounted the brake fluid reservoirs directly on the pedal assembly so drivers’ legs and feet cannot catch on them during egress.',
+        'Ergonomics on our team covers driver comfort and safety as well as the vehicle’s controls. Safety drove packaging decisions: for example, my brake pedal design mounted the brake fluid reservoirs directly on the pedal assembly so drivers’ legs and feet could not catch on them during egress.',
       ],
       bullets: [
         'Harness: [where you placed the shoulder, lap, and anti-submarine belt mounts and how each lands inside the ranges below]',
@@ -218,7 +165,7 @@ const bajaLeadership = {
             'Every harness strap has to land inside a set window for every driver, and the seat padding, seat-back angle, and roll cage tubes all shift where it lands.',
           ],
           bullets: [
-            'Shoulder belts: mounted level with to 4 in below each driver’s shoulders, 6–9 in apart',
+            'Shoulder belts: mounted level with to 4 in below each driver’s shoulders, 6-9 in apart',
             'Lap belt: 45° to 80°, across the pelvis below the hip bones',
             'Anti-submarine belt: mounted behind the chest line and ahead of the lap belt mounts, redirected no more than 30°',
             'Seat back: 65° to 90°, with every belt meeting at one quick-release buckle',
@@ -245,17 +192,17 @@ const bajaLeadership = {
         'The 2027 rules rework driver restraint and seating, so every cockpit system I own is being revisited for the new car. The key changes:',
       ],
       bullets: [
-        'Shoulder belts: from 0–4 in below the shoulders to 0°–20° below horizontal (10° nominal), now 4–7 in apart and never tapering outward',
+        'Shoulder belts: from 0-4 in below the shoulders to 0°-20° below horizontal (10° nominal), now 4-7 in apart and never tapering outward',
         'Harness webbing: 2 in belts now allowed, with 3 in belts phased out after 2027',
-        'Anti-submarine belt: a set 0°–20° angle, and no redirection allowed (previously up to 30°)',
+        'Anti-submarine belt: a set 0°-20° angle, and no redirection allowed (previously up to 30°)',
         'Seat: shell at least 2 mm thick, built as one stand-alone structure, with side bolsters encouraged',
         'Seat foam: at least ¾ in of SFI-rated foam under every driver, with extra comfort foam capped at ¼ in (previously up to 2 in of padding)',
         'Driver gear: a frontal head restraint is now required for every driver, and the shoulder belts must fit it',
         'Brake pedal: the bias bar bearing housing must match factory dimensions, and the brakes must still stop the car after one circuit fails',
       ],
       images: [
-        { src: 'baja/2027-full-car-assembly.png', caption: '2026–2027 Full Car Assembly' },
-        { src: 'baja/2027-ergonomics-assembly.png', caption: '2026–2027 Ergonomics Assembly' },
+        { src: 'baja/2027-full-car-assembly.png', caption: '2026-2027 Full Car Assembly' },
+        { src: 'baja/2027-ergonomics-assembly.png', caption: '2026-2027 Ergonomics Assembly' },
       ],
       columns: 2,
       centered: true,
@@ -266,7 +213,7 @@ const bajaLeadership = {
       group: SEASON_2027,
       title: 'Pedal Box Revision',
       paragraphs: [
-        'Ohio 2026 showed the car takes more side-to-side impacts than I designed for, so the next brake pedal increases the pedal thickness and the height of the mounting bracket.',
+        'At Ohio 2026, our off-the-shelf brake pedal took more side-to-side impacts than I expected, so my next brake pedal increases the pedal thickness and the height of the mounting bracket.',
         '[What else changes on the pedal box, and how the design is progressing.]',
       ],
       // Brake on the left, throttle on the right. The grid fills two at a time,
@@ -318,7 +265,17 @@ const bajaLeadership = {
     {
       group: SEASON_2027,
       title: 'Steering Wheel',
-      paragraphs: ['[What you are changing on the steering wheel for the new car, and why.]'],
+      // Kept consistent with the steering wheel project page (steering-wheel.ts).
+      paragraphs: [
+        'I am designing a custom steering wheel to replace the off-the-shelf wheel we raced in 2025-2026. 2 of our 3 drivers preferred a yoke over a round wheel, so the design is a 3D-printed yoke on a quick-release hub. I model each version in SolidWorks and 3D print a quick prototype of it, so every driver can give feedback that shapes the next version.',
+      ],
+      bullets: [
+        'Withstands 500 N down on one side of the wheel and 500 N up on the other, with a minimum factor of safety above 15 in ANSYS',
+        'A 9.5 in diameter, larger than our 2025-2026 wheel, to reduce the force drivers need to turn',
+        "Stays clear of every driver's knees and turns through its full travel within each driver's natural reach",
+        'No finger slots, and houses a dashboard and its PCB',
+        'Printed in PA6-GF (glass-fiber-reinforced nylon), with an AISI 4130 steel plate inside for the quick-release hub bolts',
+      ],
       // CAD full width on top, the two FEA results side by side below it.
       imageRows: [
         { images: [{ src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' }], columns: 1 },
@@ -331,6 +288,43 @@ const bajaLeadership = {
         },
       ],
       centered: true,
+      subsections: [
+        {
+          title: 'Grip Ergonomics & Geometry',
+          paragraphs: [
+            'A 9.5 in yoke-style wheel: the yoke was the choice of 2 of our 3 drivers, and the larger diameter reduces the force drivers need to turn. The grips have no finger slots, since a finger caught in one while turning is likely to break.',
+          ],
+        },
+        {
+          title: 'Fatigue Over a 4-Hour Endurance Race',
+          paragraphs: [
+            '[How the grip, hand position, and wheel angle reduce hand and wrist fatigue across a long, rough race, and any driver feedback you collected.]',
+          ],
+        },
+        {
+          title: 'Sightlines & Roll Cage Clearance',
+          bullets: [
+            'Clearance: [how you checked the wheel, hands, and arms clear the roll cage at full steering lock]',
+            'Sightlines: [how the wheel height keeps the driver’s view of the course clear]',
+            "Reach: the wheel turns through its full travel within each driver's natural reach of their arms and elbows, and stays clear of their knees at every steering angle",
+          ],
+        },
+        {
+          title: 'Quick Release & Integration',
+          paragraphs: [
+            'The wheel mounts to a quick-release hub with three bolts through an AISI 4130 steel plate inside the wheel, which gives the bolts a better bite than the printed nylon alone. The quick-release hub makes passing the egress test easier.',
+          ],
+        },
+        {
+          title: 'Design Constraints',
+          bullets: [
+            'Reach: every driver, 5th percentile female to 95th percentile male, comfortably reaches all controls',
+            'Clearance: 3 in from the roll cage for hands and arms, 6 in for the helmet',
+            'Egress: out of the car on either side within 5 seconds, starting with hands on the wheel',
+          ],
+        },
+      ],
+      link: { label: 'Full steering wheel case study', projectId: 'lbr-steering-wheel' },
     },
   ],
 } satisfies Project

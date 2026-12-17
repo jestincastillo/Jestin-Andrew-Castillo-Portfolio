@@ -20,19 +20,18 @@ const baja = {
   summary:
     "I designed an easily adjustable brake pedal assembly, capable of fitting both of our drivers during the Baja SAE 4-hour endurance race.",
   brief:
-    'An adjustable brake pedal that gives each of our two drivers their own braking stiffness and pedal travel, designed for 2000 N driver loads.',
+    'I designed an adjustable brake pedal to give each of our two drivers their own braking stiffness and pedal travel, analyzed for 2000 N driver loads.',
   role: 'Co-Founder | Ergonomics Lead Engineer',
-  timeline: '2025 – 2026',
+  timeline: '2025 - 2026',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
-  tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS', 'Manual Milling'],
+  tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS'],
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
     { label: 'Design load', value: '2000 N' },
     { label: 'Drivers fitted', value: '2' },
     { label: 'Minimum factor of safety', value: '0.79' },
   ],
-  materials: ['Manual / CNC mill and lathe (in-house)'],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
   hoverImage: { src: 'baja/cad-assembly2.jpg', caption: 'Brake Pedal in Full Vehicle Assembly' },
 
@@ -71,9 +70,9 @@ const baja = {
         'Using SolidWorks, I iterated my design with FEA changes until I had a rule-compliant, durable, adjustable design. I checked the assembly against the full vehicle and driver models for clearance through the full range of motion.',
       ],
       bullets: [
-        'The pedal arm and mounting brackets contain pin holes for adjustability during driver switches at a pit stop.',
-        'The curved pedal arm distributes stress more efficiently than a straight arm.',
-        'Uses directly mounted brake fluid reservoirs for ease of manufacturability and serviceability.',
+        'The pedal arm and mounting brackets had pin holes for adjustability during driver switches at a pit stop.',
+        'The curved pedal arm distributed stress more efficiently than a straight arm would.',
+        'Directly mounted brake fluid reservoirs made the assembly easier to manufacture and service.',
       ],
       images: [
         { src: 'baja/cad-iso.jpg', caption: 'Final CAD model, Isometric View' },
@@ -86,7 +85,7 @@ const baja = {
     {
       title: 'FEA',
       paragraphs: [
-        'I ran static structural analyses in ANSYS for driver-applied load cases. Boundary conditions modeled include pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm.',
+        'I ran static structural analyses in ANSYS for driver-applied load cases. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm.',
         // 'A mesh convergence study confirmed the results were stable to within [X]%. The final design has a minimum factor of safety of [X] in the worst-case load case, with peak stress concentrated at [location], which I addressed by [adding a fillet / changing wall thickness / adding a gusset].',
       ],
       images: [
@@ -108,17 +107,17 @@ const baja = {
     {
       title: 'Results',
       bullets: [
-        'My design was structurally sound and capable of passing the technical inspection, but is not manufacturable with our limited toolset and machinery.',
-        'At the Ohio 2026 competition, I noticed that the vehicle experienced more side-to-side impacts than I expected, and I aim to solve this issue by increasing the thickness of the pedal and height of the mounting bracket.',
+        'My design was structurally sound and capable of passing the technical inspection, but was not manufacturable with our limited toolset and machinery, so it did not race. We ran an off-the-shelf brake pedal assembly at the Ohio 2026 competition instead.',
+        'At the Ohio 2026 competition, our off-the-shelf brake pedal assembly experienced more side-to-side impacts than I expected, which showed that future designs need a thicker pedal and a taller mounting bracket.',
       ],
     },
     {
-      title: 'Next Steps',
+      title: 'Lessons Learned',
       bullets: [
-        'The pedal arm was the weakest link, and needs a major redesign to achieve a factor of safety of at least 1.5 (team standard) and become more manufacturable.',
-        'Many experienced teams and machinists advised me to purchase an off-the-shelf brake pedal for our first competition instead, as it was our first competition.',
+        'The pedal arm was the weakest link, and needed a major redesign to reach a factor of safety of at least 1.5 (team standard) and become more manufacturable.',
+        'Many experienced teams and machinists advised me to purchase an off-the-shelf brake pedal for our first competition instead.',
         'It is difficult for a first-year team to understand all of the impacts placed onto the brake pedal by both the driver and the vehicle due to the rugged terrain. Thus, more experienced teams suggested we analyze the effects of the 4-hour endurance race on a proven assembly before we use my designs.',
-        'After conducting more testing and analyses with our off-the-shelf brake pedal assembly, I aim to transfer this knowledge to the next brake pedal designer to improve upon my designs',
+        'After more testing and analysis with our off-the-shelf brake pedal assembly, I aim to pass this knowledge on to the next brake pedal designer so they can improve upon my designs.',
       ],
       images: [
         { src: 'baja/2026-off-the-shelf-brake-pedal.jpg', caption: 'The off-the-shelf brake pedal we used at the Baja SAE Ohio 2026 competition' },

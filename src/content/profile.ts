@@ -14,20 +14,20 @@ export const profile = {
   tagline: 'Design, analysis, and hands-on builds.',
 
   /** Small status line at the very top of the home page. */
-  statusLine: 'Mechanical Engineering — Hardware & Prototyping',
+  statusLine: 'Mechanical Engineering - Hardware & Prototyping',
 
   /** The strip of key facts along the bottom of the home page hero. */
   quickSpecs: [
     { label: 'Discipline', value: 'Mechanical Engineering & Business Foundations' },
     { label: 'CAD', value: 'SolidWorks · Fusion 360' },
     { label: 'Analysis', value: 'FEA · ANSYS' },
-    { label: 'Fabrication', value: 'FDM · Machining' },
+    { label: 'Fabrication', value: 'FDM · Manual Milling' },
     { label: 'Graduation', value: 'Dec 2027' },
   ],
 
   /** Opening paragraph of the About Me page (not shown on the home page). */
   intro:
-    "I'm a mechanical engineering student at UT Austin who takes ideas from rough sketch to tested hardware: leading driver ergonomics on a Baja SAE race car, the mechanical design of a 6-axis prosthetic arm, and custom 3D-printed prosthetics.",
+    "I'm a mechanical engineering student at UT Austin who takes ideas from rough sketch to tested hardware: leading driver ergonomics on a Baja SAE race car, the mechanical design of a prosthetic arm built toward 6 axes of motion, and custom 3D-printed prosthetics.",
 
   /** Each string is one paragraph, shown in the home page's About section and on the About Me page. */
   bio: [
@@ -62,7 +62,7 @@ export const profile = {
   skills: [
     { group: 'CAD & Design', items: ['SolidWorks', 'Fusion 360', 'Onshape', 'GD&T', 'Engineering Drawings'] },
     { group: 'Analysis', items: ['FEA (SolidWorks Simulation)', 'Hand Calculations', 'Python', 'MATLAB'] },
-    { group: 'Fabrication', items: ['3D printing (FDM)', 'Machining', 'Prototyping'] },
+    { group: 'Fabrication', items: ['3D printing (FDM)', 'Manual Milling', 'Prototyping'] },
     { group: 'Certifications', items: ['Python Programming', 'EKG Technician', 'Clinical Medical Assistant']},
     { group: 'Other', items: ['Technical writing', 'Design Reviews', 'Team Leadership', 'Team Collaboration'] },
   ],

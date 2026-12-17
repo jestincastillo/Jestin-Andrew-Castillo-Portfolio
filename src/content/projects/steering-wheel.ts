@@ -17,13 +17,13 @@ import type { Project } from '../../types'
 const steeringWheel = {
   id: 'lbr-steering-wheel',
   org: 'Longhorn Baja Racing',
-  title: 'Steering Wheel for a Baja SAE Off-Road Vehicle',
+  title: 'Steering Wheel, Baja SAE Off-Road Racecar',
   navLabel: 'Baja SAE Steering Wheel',
-  summary: 'I designed a 3D-printed steering wheel for our 3 drivers for the Baja SAE 4-hour endurance race.',
-  brief: 'I designed a 3D-printed steering wheel for our 3 drivers for the Baja SAE 4-hour endurance race.',
+  summary: 'I am designing a 3D-printed steering wheel for our 3 drivers to use in the Baja SAE 4-hour endurance race.',
+  brief: 'A 3D-printed, yoke-style steering wheel on a quick-release hub, shaped by feedback from all 3 of our drivers for the 2026-2027 season.',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Co-Founder | Ergonomics Lead Engineer',
-  timeline: '2026 – Present',
+  timeline: '2026 - Present',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
   tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS'],
@@ -31,7 +31,7 @@ const steeringWheel = {
   metrics: [
     { label: 'Design load', value: '500 N' },
     { label: 'Drivers fitted', value: '3' },
-    { label: 'Minimum factor of safety', value: '15' }, // from the ANSYS safety factor plot
+    { label: 'Minimum factor of safety', value: '> 15' }, // ANSYS caps its safety factor plot at 15
   ],
   materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed', 'AISI 4130 steel insert'],
   cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
@@ -47,12 +47,12 @@ const steeringWheel = {
     {
       title: 'Problem & Requirements',
       paragraphs: [
-        "Last year we ran a solid-mounted wheel. This year we're using a quick-release hub, which makes manufacturing easier, allows for a wider wheel diameter, and makes passing the egress test easier, so this wheel is larger than last year's.",
+        "In the 2025-2026 season we ran a solid-mounted wheel. For 2026-2027 we're using a quick-release hub, which makes manufacturing easier, allows for a wider wheel diameter, and makes passing the egress test easier.",
       ],
       bullets: [
         'Withstand a 500 N load on each side of the wheel at once: 500 N down on one side and 500 N up on the opposite side',
-        "A wheel diameter of 9.5 in, larger than our previous year's steering wheel",
-        'Mount on a quick-release hub',
+        'A wheel diameter of 9.5 in, larger than our 2025-2026 steering wheel',
+        'Accommodate a quick-release hub',
         "Stay clear of every driver's knees at every steering angle",
         "Turn through its full travel comfortably for every driver, within the natural reach of their arms and elbows",
         'Fit within the existing chassis and steering packaging and comply with the Baja SAE rulebook',
@@ -78,11 +78,12 @@ const steeringWheel = {
     },
     {
       title: 'CAD',
-      paragraphs: ['[How you modeled it in SolidWorks and what you checked in the full vehicle model.]'],
+      paragraphs: [
+        'I model each version in SolidWorks and 3D print a quick prototype of it, so every driver can give feedback that shapes the next version.',
+      ],
       bullets: [
         'Compact enough that nothing in the cockpit can obstruct it',
         'A large enough diameter to reduce the force drivers need to apply to generate the torque for a turn',
-        'Accommodates a quick-release hub',
         'No finger slots: a finger caught in one while turning is likely to break',
         'Houses a dashboard and its PCB',
         'Final design agreed upon by all 3 drivers',
@@ -115,7 +116,7 @@ const steeringWheel = {
       title: 'Manufacturing',
       phase: 'validation', // after the FEA, before Results
       paragraphs: [
-        'As a team, we discussed the trade-offs between PA6-CF, PA6-GF, and PA12. At the Ohio 2026 competition, a proven team recommended PA, since that was what they ran during that competition. We opted for PA6-GF: PA12 is too costly for our budget, and glass fiber is more impact resistant than the more brittle carbon fiber.',
+        'As a team, we discussed the trade-offs between PA6-CF, PA6-GF, and PA12. At the Ohio 2026 competition, a proven team recommended 3D printing the wheel in nylon, since that was what they ran during that competition. We opted for PA6-GF: PA12 is too costly for our budget, and glass fiber is more impact resistant than the more brittle carbon fiber.',
         'Inside the wheel sits an AISI 4130 steel plate, which gives the three bolts to the quick-release hub behind the wheel a better bite and a firmer hold than the printed nylon alone.',
       ],
     },

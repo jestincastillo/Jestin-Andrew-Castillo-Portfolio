@@ -2,8 +2,8 @@ import type { DossierPhase, Project, ProjectImage, ProjectSection } from '../typ
 
 /**
  * Short year range from a timeline string:
- * "March 2025 – Present" → "2025–PRES", "October 2025 - October 2026" → "2025–26",
- * "May – August 2026" → "2026".
+ * "March 2025 - Present" → "2025-PRES", "October 2025 - October 2026" → "2025-26",
+ * "May - August 2026" → "2026".
  */
 export function projectYear(timeline: string) {
   const years = timeline.match(/\b(19|20)\d{2}\b/g) ?? []
@@ -11,8 +11,8 @@ export function projectYear(timeline: string) {
   if (years.length === 0) return present ? 'PRESENT' : ''
   const first = years[0]
   const last = years[years.length - 1]
-  if (present) return `${first}–PRES`
-  if (last !== first) return `${first}–${last.slice(2)}`
+  if (present) return `${first}-PRES`
+  if (last !== first) return `${first}-${last.slice(2)}`
   return first
 }
 

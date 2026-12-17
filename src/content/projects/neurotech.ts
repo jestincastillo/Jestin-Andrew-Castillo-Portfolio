@@ -8,19 +8,19 @@ const neurotech = {
   org: 'Longhorn Neurotech',
   title: '6-Axis Robotic Prosthetic Arm',
   summary:
-    'Designing the mechanical linkages, electronic housing components, and thermal dissipation systems for a wearable 6-axis bionic limb. The prosthetic arm is actuated via an EMG-reading Mudra Link armband, capable of individual finger movement for hand gestures. Modularly designed to be removed from its base and worn as a functional prosthetic, if the user desires.',
+    'I am designing the mechanical linkages, electronic housing components, and thermal dissipation systems for a wearable bionic limb, with the goal of 6 axes of motion. The prosthetic arm reads muscle signals through EMG-reading Mudra Link armbands, capable of individual finger movement for hand gestures. It is modularly designed to be removed from its base and worn as a functional prosthetic, if the user desires.',
   brief:
-    'Leading the mechanical design of a 3D-printable, 6-axis prosthetic arm controlled by an EMG armband, with individually actuated fingers and a target payload over 5 lbs.',
+    'I lead the mechanical design of a 3D-printable prosthetic arm controlled by EMG armbands, with individually actuated fingers, a target payload of up to 5 lbs, and the goal of 6 axes of motion.',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Prosthetic Mechanical Lead Engineer',
-  timeline: 'September 2026 – Present',
+  timeline: 'September 2026 - Present',
   team: 'Prosthetic, Mechanical',
   tags: ['Assistive Tech', 'CAD', 'Prototyping', '3D Printing', 'User-Centered Design'],
-  tools: ['SolidWorks', 'SolidWorks Simulation', '3D printing'],
+  tools: ['SolidWorks', '3D printing'],
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
-    { label: 'Axes', value: '6' },
-    { label: 'Target payload', value: '> 5 lb' },
+    { label: 'Target axes', value: '6' },
+    { label: 'Target payload', value: 'Up to 5 lb' },
     { label: 'Joint tolerance', value: '0.004 in' },
   ],
   materials: ['3D-printed (FDM) components', 'Tendon-string finger actuation'],
@@ -42,7 +42,7 @@ const neurotech = {
       title: 'Overview',
       paragraphs: [
         'Longhorn Neurotech is a student organization at UT Austin focused on brain-computer interfaces (BCIs) and assistive devices. Technical teams combine hardware, signal processing, and software to build systems that read brain or muscle activity and use it to control devices. Final products are showcased to judges at a competition at the end of every semester. Our prosthetic arm is due by April 1st, 2027, when it will be presented against other neurotech projects at a conference in California.',
-        'I lead the mechanical subteam of the prosthetic arm project, focusing my team on mechanical design, failure modes and effects analysis, and heat transfer systems to ensure our 3D-printed product can withstand all potential stresses while remaining humanoid in style. I personally worked on the integration and assembly of each of my member\'s parts, ensuring proper tolerances and editing each component to avoid any interferences while verifying proper actuation of each linkage.',
+        'I lead the mechanical subteam of the prosthetic arm project, focusing my team on mechanical design, failure modes and effects analysis, and heat transfer systems to ensure our 3D-printed product can withstand all potential stresses while remaining humanoid in style. I personally handle the integration and assembly of each of my members\' parts, ensuring proper tolerances and editing each component to avoid interference while verifying that each linkage actuates properly.',
       ],
     },
     {
@@ -50,7 +50,7 @@ const neurotech = {
       bullets: [
         'Design the prosthetic to be humanoid',
         'Create mechanisms that allow large ranges of motion',
-        'Carry objects that weigh over 5 lbs',
+        'Carry objects that weigh up to 5 lbs',
         'Support a variety of grip styles, from the typical cylindrical grasp to the tripod and key grips',
         'Allow individual finger actuation for hand gestures',
         "Be 3D printable and repairable with the club's limited equipment",
@@ -74,7 +74,7 @@ const neurotech = {
         { src: 'neurotech/sketch-4.jpg', caption: 'Opposable Thumb Mechanism Concept' },
         { src: 'neurotech/sketch-5.jpg', caption: 'Modular Palm Grip Pads, Split Into 3 Segments For Natural Gripping, "Clip-On" for Ease of Hand Access and Manufacturability' },
       ],
-      columns: 1,
+      columns: 2, // two per row to shorten the scroll
       centered: true
     },
     {
@@ -122,8 +122,8 @@ const neurotech = {
         {
           title: 'Base',
           bullets: [
-            'Early in the semester, we planned to use a simple two-gear setup inside of the base. A motor placed on the top of the base rotates a gear from inside the casing which rotates another gear to rotate the entire arm about the z-axis.',
-            'Our goal later changed to allow below-the-elbow amputees to detach the prosthetic from its base and wear it like a commercial prosthetic arm.',
+            'Base V1: early in the semester, we planned to house the electronics inside the base, with a simple two-gear setup. A motor placed on the top of the base rotates a gear inside the casing, which rotates a second gear to turn the entire arm about the z-axis.',
+            'Base V2: our goal later changed so that below-the-elbow amputees can detach the prosthetic from its base and wear it like a commercial prosthetic arm. We moved the electronics into the palm and the top of the forearm, and I designed Base V2 after that change.',
           ],
           imageRows: [
             // V2 box shows a placeholder until public/images/neurotech/cad-base-v2.png exists.
@@ -165,7 +165,7 @@ const neurotech = {
         {
           title: 'Base',
           paragraphs: [
-            'For our first prototype, I focused more on depicting the size of the base to visualize how the rest of the prosthetic should be sized. In future designs and prototypes, I will implement housing for electrical components within the base to increase the weight and stability of the foundation.',
+            'For our first prototype, I focused on showing the size of the base to visualize how the rest of the prosthetic should be sized. At that point, we planned to house the electrical components inside the base to add weight and stability. After the design change, the electronics moved into the palm and the top of the forearm (see Base V2 under CAD).',
           ],
           images: [
             { src: 'neurotech/baseprototype1.jpg', caption: 'Base Prototype, Arm Rotation About z-axis' },
@@ -193,7 +193,7 @@ const neurotech = {
       title: 'Results',
       bullets: [
         'Due to our time constraints and component limitations, we could not implement a mock shoulder and two additional arms behind the forearm for added range of motion.',
-        'We found that the armband we currently use is incapable of reading muscle movement behind the wrist, so we aim to implement an additional armband to read these signals and properly replicate them onto our prosthetic.',
+        'Our initial plan used one armband. The armband we currently use only reads EMG signals at the wrist, which covers finger movement but cannot read the upper-arm muscle signals that move the rest of the arm. We decided to add a second armband on the upper arm to read those signals, which the arm needs to reach its 6-axis goal. It is not 6-axis yet.',
       ],
     },
     {

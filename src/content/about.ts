@@ -32,20 +32,20 @@ export const about = {
     {
       projectId: 'longhorn-neurotech',
       points: [
-        'Leading the mechanical subteam designing a 3D-printable, 6-axis robotic prosthetic arm',
+        'Leading the mechanical subteam designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
         "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",
-        'Designing a humanoid, 3D-printable robotic arm that can carry objects over 5 lbs, support multiple grip styles, and actuate individual fingers to replicate hand gestures',
+        'Designing a humanoid, 3D-printable robotic arm that can carry objects up to 5 lbs, support multiple grip styles, and actuate individual fingers to replicate hand gestures',
       ],
     },
     {
       // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.
       projectId: 'baja-leadership',
       points: [
-        'Coordinating integration across 7 subteams, streamlining cross-team workflows and clearing long-standing bottlenecks',
+        'Collaborating with each subteam to ensure proper driver packaging and control system integration (brakes and steering wheel)',
         "Owning the car's ergonomics: driver comfort, safety, and control systems for a 4-hour endurance race on rugged terrain",
-        'Leading the design and fabrication of the custom seat, steering wheel, body panels, and brake and throttle pedals',
+        'Leading the design of the custom seat, steering wheel, body panels, and brake and throttle pedals',
         'Fitting every driver so each can reach full pedal travel and full steering lock without touching the roll cage',
-        'Designing an adjustable brake pedal that gives each of four drivers their own braking stiffness and pedal travel',
+        'Designed an adjustable brake pedal that gives each of our two 2025-2026 drivers their own braking stiffness and pedal travel',
         "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
       ],
     },
@@ -54,9 +54,9 @@ export const about = {
       points: [
         'Led the 15-member Test Hands team in designing and 3D printing 15 custom-fit prosthetics for clients across the world',
         "Collaborated with 6 colleagues to design and fabricate a prosthetic for a young client across the globe with a below-the-elbow amputation",
-        "Communicated with the North American chapter of e-NABLE to speak with our recipient and their family to set design criteria, from gripping everyday objects to comfortable all-day wear",
+        "Communicated with the National e-NABLE chapter to speak with our recipient and their family to set design criteria, from gripping everyday objects to comfortable all-day wear",
         'Chose the Kwawu arm design and scaled the adult model down by 10% so the client could grow into it',
-        'Tuned rubber band stiffness and strap tightness until the hand could consistently support objects over 5 lbs, closed reliably, and felt comfortable',
+        'Tuned rubber band stiffness and strap tightness until the hand could consistently support objects up to 5 lbs, closed reliably, and felt comfortable',
       ],
     },
   ] satisfies LeadershipEntry[],

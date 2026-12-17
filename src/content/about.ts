@@ -46,6 +46,12 @@ export const about = {
     focus: '50% 50%',
   } satisfies ProjectImage as ProjectImage,
 
+  /** Full-width picture behind the Skills section of the home page. */
+  skillsBackground: {
+    src: 'baja/cad-assembly2.jpg',
+    focus: '50% 50%',
+  } satisfies ProjectImage as ProjectImage,
+
   /** Full-width photo behind the Leadership section of the home page. */
   leadershipBackground: {
     src: 'baja/dsc05781.jpg',

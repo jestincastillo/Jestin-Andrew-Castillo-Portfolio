@@ -314,6 +314,13 @@ section[id] {
     var(--photo-tint);
 }
 
+/* Skills has no cards behind its text, so its picture gets a darker tint to keep the text readable. */
+#skills .section__photo::after {
+  background:
+    linear-gradient(var(--bg), transparent 28%, transparent 72%, var(--bg)),
+    var(--photo-tint-strong);
+}
+
 .section__photo-credit {
   position: absolute;
   right: var(--pad);

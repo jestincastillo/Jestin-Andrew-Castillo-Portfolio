@@ -173,8 +173,11 @@ function Projects() {
 }
 
 function Skills() {
+  const background = about.skillsBackground
+
   return (
-    <section id="skills" className="band section">
+    <section id="skills" className={`band section ${background ? 'section--photo' : ''}`}>
+      {background && <SectionPhoto image={background} />}
       <div className="shell">
         <SectionHead index={4} title="Skills" />
         {profile.bio.map((paragraph, i) => (

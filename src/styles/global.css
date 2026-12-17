@@ -408,8 +408,7 @@ section[id] {
     height: 100%;
     aspect-ratio: auto;
     max-height: none;
-    interpolate-size: allow-keywords; /* lets the height below animate to its hover size */
-    transition: height 0.45s var(--ease);
+    interpolate-size: allow-keywords; /* lets the hover height below animate */
   }
 
   .entry--fill .entry__media .frame img {
@@ -423,13 +422,19 @@ section[id] {
   /* On hover the frame keeps its width and grows (or shrinks) to the hover
      picture's own shape, showing all of it, like the other rows do. */
   @media (hover: hover) {
+    /* The frame animates its own height only on the way in. On the way out it follows
+       the row, which EntryRow eases back down at the same speed, so the crossfade back
+       to the first picture plays smoothly while the row shrinks (like the other rows). */
     .entry--fill:hover .entry__media .frame--swap {
       height: auto;
       aspect-ratio: var(--ar-alt, auto);
+      transition: height 0.45s var(--ease);
     }
 
+    /* Fills the frame's width throughout the grow and shrink; at full hover size the
+       frame matches this picture's shape, so none of it is trimmed. */
     .entry--fill .entry__media .frame--swap .frame__img--alt {
-      object-fit: contain;
+      object-fit: cover;
     }
   }
 }

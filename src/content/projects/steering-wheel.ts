@@ -19,20 +19,22 @@ const steeringWheel = {
   org: 'Longhorn Baja Racing',
   title: 'Steering Wheel for a Baja SAE Off-Road Vehicle',
   navLabel: 'Baja SAE Steering Wheel',
-  summary: '[One or two sentences: what the steering wheel is and the main goal of the design.]',
-  brief: '[One sentence for the home page row: what it does, who it fits, and one key number.]',
+  summary: 'I designed a 3D-printed steering wheel for our 3 drivers for the Baja SAE 4-hour endurance race.',
+  brief: 'I designed a 3D-printed steering wheel for our 3 drivers for the Baja SAE 4-hour endurance race.',
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Co-Founder | Ergonomics Lead Engineer',
-  timeline: '[Month Year] – Present',
+  timeline: '2026 – Present',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
   tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS'],
   // Key numbers for the card and dossier. Add them once you have real values, e.g.
   // { label: 'Design load', value: '[X] N' },
   metrics: [],
-  materials: ['[Material / process]'],
+  materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed'],
   cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
   hoverImage: { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
+  // This page's design part covers the concept research as well as the CAD.
+  partTitles: { design: 'Concepts and CAD' },
 
   highlights: [],
 
@@ -40,40 +42,57 @@ const steeringWheel = {
 
   sections: [
     {
-      title: 'Overview',
-      paragraphs: [
-        "Longhorn Baja Racing is UT Austin's Baja SAE team. Each year, we design, build, and race a single-seat off-road vehicle against other collegiate teams from around the world in the renowned 4-hour endurance race. Our vehicle is judged in static events (design, cost, and business presentations) and dynamic events (acceleration, hill climb, maneuverability, and suspension and traction). Every team runs the same engine, so the advantage is up to the team's design decisions: a lighter car, a stronger and more reliable chassis, a powerful drivetrain and suspension setup, and more.",
-      ],
-    },
-    {
       title: 'Problem & Requirements',
-      paragraphs: ['[What problem the steering wheel solves for the drivers, and what you set out to design.]'],
+      paragraphs: [
+        "Last year we ran a solid-mounted wheel. This year we're using a quick-release hub, which makes manufacturing easier, allows for a wider wheel diameter, and makes passing the egress test easier, so this wheel is larger than last year's.",
+      ],
       bullets: [
-        '[Requirement: e.g. load it must withstand]',
+        'Withstand a 500 N load on each side of the wheel at once: 500 N down on one side and 500 N up on the opposite side',
+        "A wheel diameter of 9.5 in, larger than our previous year's steering wheel",
+        'Mount on a quick-release hub',
         '[Requirement: e.g. weight target]',
-        '[Requirement: e.g. quick-release and egress under 5 seconds]',
         'Fit within the existing chassis and steering packaging and comply with the Baja SAE rulebook',
       ],
     },
     {
-      title: 'Design Sketches',
-      paragraphs: ['[How you started: research, other teams, hand calculations, first sketches.]'],
+      title: 'Concept Research',
+      paragraphs: [
+        'I researched the steering wheel types used on Baja SAE cars. The two most common were a round wheel and a yoke (like those used in Formula SAE). I showed both to our 3 drivers and asked which they preferred. 2 out of 3 preferred the yoke, which led to my initial sketch of a yoke-style steering wheel.',
+      ],
       images: [
-        { src: 'steering-wheel/sketch-1.jpg', caption: '[Sketch caption]' },
-        { src: 'steering-wheel/sketch-2.jpg', caption: '[Sketch caption]' },
+        { src: 'steering-wheel/research-round-wheel.jpg', caption: 'Round Baja SAE Steering Wheel' },
+        { src: 'steering-wheel/research-yoke.jpg', caption: 'Yoke-Style Steering Wheel' },
       ],
       columns: 2,
+      centered: true,
+    },
+    {
+      title: 'Design Sketches',
+      images: [{ src: 'steering-wheel/sketch-1.jpg', caption: 'Initial Sketch, Yoke-Style Steering Wheel' }],
+      columns: 1,
       centered: true,
     },
     {
       title: 'CAD',
       paragraphs: ['[How you modeled it in SolidWorks, what you checked in the full vehicle model, and the final weight.]'],
       bullets: ['[Key design decision and why]', '[Key design decision and why]', '[Key design decision and why]'],
-      images: [
-        { src: 'steering-wheel/cad-iso.jpg', caption: '[Final CAD model, Isometric View]' },
-        { src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' },
+      // One box per design version; add or remove rows as the design changes.
+      imageRows: [
+        {
+          images: [
+            { src: 'steering-wheel/cad-v1.png', caption: 'Steering Wheel CAD, V1' },
+            { src: 'steering-wheel/cad-v2.png', caption: 'Steering Wheel CAD, V2' },
+          ],
+          columns: 2,
+        },
+        {
+          images: [
+            { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD, Latest Version' },
+            { src: 'steering-wheel/cad-assembly.jpg', caption: '[Steering wheel in full vehicle assembly]' },
+          ],
+          columns: 1,
+        },
       ],
-      columns: 1,
       centered: true,
     },
     {
@@ -87,8 +106,19 @@ const steeringWheel = {
       centered: true,
     },
     {
-      title: 'Results & Next Steps',
-      bullets: ['[What happened on the car or at competition]', '[What you learned]', '[What you will change next]'],
+      title: 'Manufacturing',
+      phase: 'validation', // after the FEA, before Results
+      paragraphs: [
+        'As a team, we discussed the trade-offs between PA6-CF, PA6-GF, and PA12. At the Ohio 2026 competition, a proven team recommended PA, since that was what they ran during that competition. We opted for PA6-GF: PA12 is too costly for our budget, and glass fiber is more impact resistant than the more brittle carbon fiber.',
+      ],
+    },
+    {
+      title: 'Results',
+      bullets: ['[What happened on the car or at competition]'],
+    },
+    {
+      title: 'Next Steps',
+      bullets: ['[What you learned]', '[What you will change next]'],
     },
   ],
 } satisfies Project

@@ -56,7 +56,9 @@ function Dossier({ project }: { project: Project }) {
           PHASES.map((phase) => ({
             ...phase,
             // Software/industry work isn't mechanical, so its design part gets a neutral name.
-            title: isIndustry && phase.id === 'design' ? 'System Architecture & Design' : phase.title,
+            title:
+              project.partTitles?.[phase.id] ??
+              (isIndustry && phase.id === 'design' ? 'System Architecture & Design' : phase.title),
             sections: project.sections.filter((s) => sectionPhase(s) === phase.id),
           })).filter((phase) => phase.sections.length > 0 || (phase.id === 'outcomes' && highlights.length > 0)),
     [project, highlights.length, isIndustry, bySection],

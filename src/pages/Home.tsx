@@ -4,11 +4,12 @@ import Card, { MoreCard } from '../components/Card'
 import ProfilePhoto from '../components/ProfilePhoto'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
+import SectionPhoto from '../components/SectionPhoto'
 import { about, getLeadership } from '../content/about'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, industryMoreNote, projectsMoreNote } from '../content/projects'
 import { briefSummary, firstSentences, projectYear, secondaryImage } from '../lib/format'
-import { imageUrl, projectPath } from '../lib/paths'
+import { projectPath } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
 import type { Project } from '../types'
 
@@ -119,12 +120,7 @@ function Leadership() {
 
   return (
     <section id="leadership" className={`band section ${background ? 'section--photo' : ''}`}>
-      {background && (
-        <div className="section__photo" aria-hidden="true">
-          <img src={imageUrl(background.src)} alt="" loading="lazy" decoding="async" style={{ objectPosition: background.focus }} />
-          {background.caption && <span className="section__photo-credit label">{background.caption}</span>}
-        </div>
-      )}
+      {background && <SectionPhoto image={background} />}
       <div className="shell">
         <SectionHead index={2} title="Leadership" />
         <Cards columns={3}>

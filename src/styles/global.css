@@ -292,6 +292,9 @@ section[id] {
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  /* SectionPhoto sets the opacity as the page scrolls. */
+  opacity: 0;
+  will-change: opacity;
 }
 
 .section__photo img {

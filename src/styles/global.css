@@ -320,7 +320,7 @@ section[id] {
 /* Industry Experience: the dashboard screenshot is dark already, so it gets a lighter
    tint and is brightened. */
 #experience .section__photo img {
-  filter: brightness(1.6) saturate(1.1);
+  filter: brightness(1.3) saturate(1.05);
 }
 #experience .section__photo::after {
   background:

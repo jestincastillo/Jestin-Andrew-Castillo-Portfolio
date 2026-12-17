@@ -29,7 +29,8 @@ const baja = {
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
     { label: 'Design load', value: '2000 N' },
-    { label: 'Drivers fitted', value: '4' },
+    { label: 'Drivers fitted', value: '2' },
+    { label: 'Minimum factor of safety', value: '0.79' },
   ],
   materials: ['Manual / CNC mill and lathe (in-house)'],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
@@ -91,6 +92,7 @@ const baja = {
       images: [
         { src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 2000 N Load Case, Applied Near The Top' },
         { src: 'baja/fea-total-deformation.jpg', caption: 'Total Deformation Simulation, 2000 N Load Case, Applied Near The Top' },
+        { src: 'baja/2026-brake-pedal-arm-fos-fea.png', caption: 'Brake Pedal Arm Factor of Safety, 2000 N Load Case (Minimum 0.79)' },
       ],
       columns: 1,
       centered: true

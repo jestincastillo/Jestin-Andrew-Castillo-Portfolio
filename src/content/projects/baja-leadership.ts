@@ -46,8 +46,10 @@ const bajaLeadership = {
 
   sections: [
     // Team introduction, ahead of the seasons (moved here from the brake pedal page).
+    // pinned: shown above the Leadership Overview.
     {
       title: 'About Longhorn Baja Racing',
+      pinned: true,
       paragraphs: [
         "Longhorn Baja Racing is UT Austin's Baja SAE team. Each year, we design, build, and race a single-seat off-road vehicle against other collegiate teams from around the world in the renowned 4-hour endurance race. Our vehicle is judged in static events (design, cost, and business presentations) and dynamic events (acceleration, hill climb, maneuverability, and suspension and traction). Every team runs the same engine, so the advantage is up to the team's design decisions: a lighter car, a stronger and more reliable chassis, a powerful drivetrain and suspension setup, and more.",
       ],

@@ -30,14 +30,6 @@ export function getLeadership() {
 export const about = {
   leadership: [
     {
-      projectId: 'longhorn-neurotech',
-      points: [
-        'Leading the mechanical subteam designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
-        "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",
-        'Designing a humanoid, 3D-printable robotic arm that can carry objects up to 5 lbs, support multiple grip styles, and actuate individual fingers to replicate hand gestures',
-      ],
-    },
-    {
       // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.
       projectId: 'baja-leadership',
       points: [
@@ -47,6 +39,15 @@ export const about = {
         'Fitting every driver so each can reach full pedal travel and full steering lock without touching the roll cage',
         'Designed an adjustable brake pedal that gives each of our two 2025-2026 drivers their own braking stiffness and pedal travel',
         "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
+      ],
+    },
+    {
+      // Links to the dedicated Neurotech leadership page (neurotech-leadership.ts), where these bullets appear as the Leadership Overview.
+      projectId: 'neurotech-leadership',
+      points: [
+        'Leading the mechanical subteam designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
+        "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",
+        'Designing a humanoid, 3D-printable robotic arm that can carry objects up to 5 lbs, support multiple grip styles, and actuate individual fingers to replicate hand gestures',
       ],
     },
     {

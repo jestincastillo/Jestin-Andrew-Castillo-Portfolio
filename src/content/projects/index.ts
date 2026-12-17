@@ -4,6 +4,7 @@ import baja from './baja'
 import bajaLeadership from './baja-leadership'
 import enable from './enable'
 import neurotech from './neurotech'
+import neurotechLeadership from './neurotech-leadership'
 import steeringWheel from './steering-wheel'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -22,7 +23,7 @@ import steeringWheel from './steering-wheel'
 // the "Industry Experience" menu; everything else shows under "Projects".
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const projects: Project[] = [steeringWheel, neurotech, baja, enable, agentic, bajaLeadership]
+export const projects: Project[] = [steeringWheel, neurotech, baja, enable, agentic, bajaLeadership, neurotechLeadership]
 
 /** Shown under the Industry Experience list. Set to '' to hide it. */
 export const industryMoreNote = 'More to come…'

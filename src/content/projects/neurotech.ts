@@ -130,6 +130,15 @@ const neurotech = {
           ],
           centered: true,
         },
+        {
+          title: 'Joint Connector Pin',
+          paragraphs: [
+            'Every joint connection in the prosthetic uses this same pin. One standard part keeps manufacturing simple and avoids overcomplicating the design.',
+          ],
+          images: [{ src: 'neurotech/cad-joint-pin.png', caption: 'Joint Connector Pin' }],
+          columns: 2, // half width, centred, like the base pictures
+          centered: true,
+        },
       ],
     },
     /* {

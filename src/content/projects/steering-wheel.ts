@@ -50,14 +50,15 @@ const steeringWheel = {
         'Withstand a 500 N load on each side of the wheel at once: 500 N down on one side and 500 N up on the opposite side',
         "A wheel diameter of 9.5 in, larger than our previous year's steering wheel",
         'Mount on a quick-release hub',
-        '[Requirement: e.g. weight target]',
+        "Stay clear of every driver's knees at every steering angle",
+        "Turn through its full travel comfortably for every driver, within the natural reach of their arms and elbows",
         'Fit within the existing chassis and steering packaging and comply with the Baja SAE rulebook',
       ],
     },
     {
       title: 'Concept Research',
       paragraphs: [
-        'I researched the steering wheel types used on Baja SAE cars. The two most common were a round wheel and a yoke (like those used in Formula SAE). I showed both to our 3 drivers and asked which they preferred. 2 out of 3 preferred the yoke, which led to my initial sketch of a yoke-style steering wheel.',
+        'I researched the steering wheel types used on Baja SAE cars, wheels and yokes. I showed both to our 3 drivers and asked which they preferred. 2 out of 3 of them preferred the yoke, leading to my initial CAD design of a yoke-style steering wheel.',
       ],
       images: [
         // Both photos are from Wikimedia Commons under CC BY 2.0, which requires the credit in the caption.
@@ -68,14 +69,8 @@ const steeringWheel = {
       centered: true,
     },
     {
-      title: 'Design Sketches',
-      images: [{ src: 'steering-wheel/sketch-1.jpg', caption: 'Initial Sketch, Yoke-Style Steering Wheel' }],
-      columns: 1,
-      centered: true,
-    },
-    {
       title: 'CAD',
-      paragraphs: ['[How you modeled it in SolidWorks, what you checked in the full vehicle model, and the final weight.]'],
+      paragraphs: ['[How you modeled it in SolidWorks and what you checked in the full vehicle model.]'],
       bullets: ['[Key design decision and why]', '[Key design decision and why]', '[Key design decision and why]'],
       // One box per design version; add or remove rows as the design changes.
       imageRows: [

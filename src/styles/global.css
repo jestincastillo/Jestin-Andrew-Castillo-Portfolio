@@ -647,9 +647,11 @@ section[id] {
   white-space: nowrap;
 }
 
+/* Group labels (Industry, Leadership) in the lightest site blue, apart from the page links. */
 .nav__menu .nav__group-head {
   padding: 0 12px 3px;
   font-size: 1.16rem;
+  color: var(--heading);
 }
 
 .nav__menu .nav__group + .nav__group {

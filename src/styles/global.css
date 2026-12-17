@@ -317,6 +317,16 @@ section[id] {
 }
 
 /* Skills has no cards behind its text, so its picture gets a darker tint to keep the text readable. */
+/* Industry Experience: the dashboard screenshot is dark already, so it gets a lighter
+   tint and is brightened. */
+#experience .section__photo img {
+  filter: brightness(1.6) saturate(1.1);
+}
+#experience .section__photo::after {
+  background:
+    linear-gradient(var(--bg), transparent 28%, transparent 72%, var(--bg)),
+    var(--photo-tint-light);
+}
 #skills .section__photo::after,
 #contact .section__photo::after {
   background:

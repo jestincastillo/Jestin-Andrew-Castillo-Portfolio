@@ -16,6 +16,7 @@
   --grid: rgba(171, 194, 255, 0.07); /* faint blueprint grid behind the hero */
   --photo-tint: rgba(6, 11, 25, 0.55); /* darkens the photo behind the Leadership section */
   --photo-tint-strong: rgba(6, 11, 25, 0.82); /* darker tint where text sits directly on the picture (Skills) */
+  --photo-tint-light: rgba(6, 11, 25, 0.2); /* lighter tint for a picture that is already dark (Industry Experience) */
 
   /* Text: soft whites and cool greys that read well on near-black */
   --text: #f3f3f8; /* primary */

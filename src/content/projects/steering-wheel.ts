@@ -80,9 +80,9 @@ const steeringWheel = {
         'Compact enough that nothing in the cockpit can obstruct it',
         'A large enough diameter to reduce the force drivers need to apply to generate the torque for a turn',
         'Accommodates a quick-release hub',
-        'Final design agreed upon by all 3 drivers',
         'No finger slots: a finger caught in one while turning is likely to break',
         'Houses a dashboard and its PCB',
+        'Final design agreed upon by all 3 drivers',
       ],
       // One box per design version; add or remove rows as the design changes.
       imageRows: [

@@ -3,9 +3,8 @@ import { imageUrl } from '../lib/paths'
 import type { ProjectImage } from '../types'
 
 /**
- * A full-width photo behind a home page section. It fades in as the section
- * scrolls into view, stays at full strength while the section fills the screen,
- * and fades out again as the section scrolls away.
+ * A full-width photo behind a home page section. It fades in gradually while the
+ * section scrolls up into view and fades out gradually while it scrolls away.
  */
 export default function SectionPhoto({ image }: { image: ProjectImage }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -25,11 +24,15 @@ export default function SectionPhoto({ image }: { image: ProjectImage }) {
       frame = 0
       const rect = section.getBoundingClientRect()
       const vh = window.innerHeight
-      // -1 when the section is just below the screen, 0 when its middle is at the
-      // middle of the screen, 1 when it has just left the top.
-      const t = (vh / 2 - (rect.top + rect.height / 2)) / (rect.height / 2 + vh / 2)
-      const opacity = Math.min(1, Math.max(0, (1 - Math.abs(t)) * 1.6))
-      el.style.opacity = opacity.toFixed(3)
+      const clamp = (v: number) => Math.min(1, Math.max(0, v))
+      // Fades in the whole time the section's top edge travels up the screen
+      // (bottom of the screen -> top), and fades out the whole time its bottom
+      // edge does the same, so the viewer sees both happen as they scroll.
+      const fadeIn = clamp((vh - rect.top) / vh)
+      const fadeOut = clamp(rect.bottom / vh)
+      const t = Math.min(fadeIn, fadeOut)
+      const eased = t * t * (3 - 2 * t) // smoothstep: eases in and out of each fade
+      el.style.opacity = eased.toFixed(3)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)

@@ -344,13 +344,8 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(3px) brightness(1.3) saturate(1.05);
+  filter: blur(var(--photo-blur, 3px)) brightness(1.3) saturate(1.05);
   transform: scale(1.02); /* hides the soft edge the blur leaves */
-}
-/* Sharp: no blur (and so no zoom to hide a blurred edge). */
-.page-photo--sharp img {
-  filter: brightness(1.3) saturate(1.05);
-  transform: none;
 }
 /* Full-height fit: the picture always spans the screen top to bottom and is
    centered, so only its sides are trimmed (no zoom, so nothing is cut off). */

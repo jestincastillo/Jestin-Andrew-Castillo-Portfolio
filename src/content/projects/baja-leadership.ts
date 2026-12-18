@@ -92,7 +92,7 @@ const bajaLeadership = {
       group: SEASON_2026,
       title: 'Pedal Box Assembly (Brake & Throttle)',
       paragraphs: [
-        'I designed the full pedal box: the brake and throttle pedals, their mounting, and how they package in the front of the chassis alongside the steering and suspension. One fixed pedal could not serve both of our drivers, so I designed an adjustable brake pedal each driver could set to their own feel. My design did not race: on the advice of experienced teams, we ran an off-the-shelf pedal assembly at Ohio 2026 instead.',
+        'I designed the brake pedal assembly and managed the development of the throttle pedal assembly, as well as how the two came together and packaged in the front of the chassis alongside the steering and suspension. One fixed pedal could not serve both of our drivers, so I designed an adjustable brake pedal each driver could set to their own feel. My design did not race: on the advice of experienced teams, we ran an off-the-shelf pedal assembly at Ohio 2026 instead.',
       ],
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
@@ -127,7 +127,7 @@ const bajaLeadership = {
       group: SEASON_2026,
       title: 'Seat Design, Fitment & Cockpit Packaging',
       paragraphs: [
-        'I lead the seat design and the fitment of every driver in the cockpit, making sure each of our drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage. For our first car, we ran an off-the-shelf Kirkey seat, which we altered to fit our chassis and drivers.',
+        'I lead the seat design and the fitment of every driver in the cockpit, making sure each of our drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage. For our first car, we ran an off-the-shelf seat, which we altered to fit our chassis and drivers.',
       ],
       bullets: [
         'Seat geometry: a 72° seat back, with the seat altered during manufacturing to match the upper side tube angle, which the chassis team raised to fit the bucket seat',
@@ -158,7 +158,7 @@ const bajaLeadership = {
       bullets: [
         'Harness: [where you placed the shoulder, lap, and anti-submarine belt mounts and how each lands inside the ranges below]',
         'Egress: Peter was out of the car in 3.56 seconds, under the 5-second limit',
-        'Technical inspection: Car 185 passed Baja SAE technical inspection at Ohio 2026 in our first year as a team, and finishing the endurance race confirmed the cockpit setup was rule-compliant. The roll cage gussets clear the driver’s helmet by a large margin, and the fire extinguisher is mounted where the driver and the on-track team can reach it quickly',
+        'Technical inspection: Car 185 passed Baja SAE technical inspection at Ohio 2026 in our first year as a team and completed the 4-hour endurance race. The roll cage gussets clear the driver’s helmet by a large margin, and the fire extinguisher is mounted where the driver and the on-track team can reach it quickly',
       ],
       subsections: [
         {
@@ -219,6 +219,71 @@ const bajaLeadership = {
       ],
       columns: 1,
       centered: true,
+    },
+
+    {
+      group: SEASON_2027,
+      title: 'Steering Wheel',
+      // Kept consistent with the steering wheel project page (steering-wheel.ts).
+      paragraphs: [
+        'I am designing a custom steering wheel to replace the off-the-shelf wheel we raced in 2025-2026. 2 of our 3 drivers preferred a yoke over a round wheel, so the design is a 3D-printed yoke on a quick-release hub. I model each version in SolidWorks and 3D print a quick prototype of it, so every driver can give feedback that shapes the next version.',
+      ],
+      bullets: [
+        'Withstands 500 N down on one side of the wheel and 500 N up on the other with the front tires locked, with a minimum factor of safety above 15 in ANSYS',
+        'A 9.5 in diameter, larger than our 2025-2026 wheel, to reduce the force drivers need to turn',
+        "Stays clear of every driver's knees and turns through its full travel within each driver's natural reach",
+        'No finger slots, and houses the driver dashboard: a 2.8 in display, two thumb buttons, and status LEDs in the right-hand grip, linked wirelessly so no cables run through the steering column',
+        'Printed in PA6-GF (glass-fiber-reinforced nylon), with an AISI 4130 steel plate inside for the quick-release hub bolts',
+      ],
+      // CAD full width on top, the two FEA results side by side below it.
+      imageRows: [
+        { images: [{ src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' }], columns: 1 },
+        {
+          images: [
+            { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
+            { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
+          ],
+          columns: 2,
+        },
+      ],
+      centered: true,
+      subsections: [
+        {
+          title: 'Grip Ergonomics & Geometry',
+          paragraphs: [
+            'A 9.5 in yoke-style wheel: the yoke was the choice of 2 of our 3 drivers, and the larger diameter reduces the force drivers need to turn. The grips have no finger slots, since a finger caught in one while turning is likely to break.',
+          ],
+        },
+        {
+          title: 'Fatigue Over a 4-Hour Endurance Race',
+          paragraphs: [
+            'Our drivers chose the wheel’s angle and travel: the steering team added a U-joint to the column so the wheel tilts 30° inward, and set the steering lock to 120° each way (0.67 turns lock to lock), both at the drivers’ request. 3D printing lets us shape the grip to fit each driver’s hands, and the larger diameter lowers the force needed to turn over a long, rough race.',
+          ],
+        },
+        {
+          title: 'Sightlines & Roll Cage Clearance',
+          bullets: [
+            'Clearance: checked in SolidWorks with CAD models of each driver, in full driver equipment, placed in the chassis',
+            'Sightlines: [how the wheel height keeps the driver’s view of the course clear]',
+            "Reach: the wheel turns through its full travel within each driver's natural reach of their arms and elbows, and stays clear of their knees at every steering angle",
+          ],
+        },
+        {
+          title: 'Quick Release & Integration',
+          paragraphs: [
+            'The wheel mounts to a quick-release hub with three bolts through an AISI 4130 steel plate inside the wheel, which gives the bolts a better bite than the printed nylon alone. The quick-release hub makes passing the egress test easier.',
+          ],
+        },
+        {
+          title: 'Design Constraints',
+          bullets: [
+            'Reach: every driver, 5th percentile female to 95th percentile male, comfortably reaches all controls',
+            'Clearance: 3 in from the roll cage for hands and arms, 6 in for the helmet',
+            'Egress: out of the car on either side within 5 seconds, starting with hands on the wheel',
+          ],
+        },
+      ],
+      link: { label: 'Full steering wheel case study', projectId: 'lbr-steering-wheel' },
     },
 
     // Drop the new car's CAD/FEA images into public/images/baja/ with these names.
@@ -286,71 +351,6 @@ const bajaLeadership = {
           centered: true,
         },
       ],
-    },
-
-    {
-      group: SEASON_2027,
-      title: 'Steering Wheel',
-      // Kept consistent with the steering wheel project page (steering-wheel.ts).
-      paragraphs: [
-        'I am designing a custom steering wheel to replace the off-the-shelf wheel we raced in 2025-2026. 2 of our 3 drivers preferred a yoke over a round wheel, so the design is a 3D-printed yoke on a quick-release hub. I model each version in SolidWorks and 3D print a quick prototype of it, so every driver can give feedback that shapes the next version.',
-      ],
-      bullets: [
-        'Withstands 500 N down on one side of the wheel and 500 N up on the other with the front tires locked, with a minimum factor of safety above 15 in ANSYS',
-        'A 9.5 in diameter, larger than our 2025-2026 wheel, to reduce the force drivers need to turn',
-        "Stays clear of every driver's knees and turns through its full travel within each driver's natural reach",
-        'No finger slots, and houses the driver dashboard: a 2.8 in display, two thumb buttons, and status LEDs in the right-hand grip, linked wirelessly so no cables run through the steering column',
-        'Printed in PA6-GF (glass-fiber-reinforced nylon), with an AISI 4130 steel plate inside for the quick-release hub bolts',
-      ],
-      // CAD full width on top, the two FEA results side by side below it.
-      imageRows: [
-        { images: [{ src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' }], columns: 1 },
-        {
-          images: [
-            { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
-            { src: 'baja/2027-steering-wheel-fos-fea.png', caption: 'Steering Wheel Factor of Safety FEA' },
-          ],
-          columns: 2,
-        },
-      ],
-      centered: true,
-      subsections: [
-        {
-          title: 'Grip Ergonomics & Geometry',
-          paragraphs: [
-            'A 9.5 in yoke-style wheel: the yoke was the choice of 2 of our 3 drivers, and the larger diameter reduces the force drivers need to turn. The grips have no finger slots, since a finger caught in one while turning is likely to break.',
-          ],
-        },
-        {
-          title: 'Fatigue Over a 4-Hour Endurance Race',
-          paragraphs: [
-            'Our drivers chose the wheel’s angle and travel: the steering team added a U-joint to the column so the wheel tilts 30° inward, and set the steering lock to 120° each way (0.67 turns lock to lock), both at the drivers’ request. 3D printing lets us shape the grip to fit each driver’s hands, and the larger diameter lowers the force needed to turn over a long, rough race.',
-          ],
-        },
-        {
-          title: 'Sightlines & Roll Cage Clearance',
-          bullets: [
-            'Clearance: checked in SolidWorks with CAD models of each driver, in full driver equipment, placed in the chassis',
-            'Sightlines: [how the wheel height keeps the driver’s view of the course clear]',
-            "Reach: the wheel turns through its full travel within each driver's natural reach of their arms and elbows, and stays clear of their knees at every steering angle",
-          ],
-        },
-        {
-          title: 'Quick Release & Integration',
-          paragraphs: [
-            'The wheel mounts to a quick-release hub with three bolts through an AISI 4130 steel plate inside the wheel, which gives the bolts a better bite than the printed nylon alone. The quick-release hub makes passing the egress test easier.',
-          ],
-        },
-        {
-          title: 'Design Constraints',
-          bullets: [
-            'Reach: every driver, 5th percentile female to 95th percentile male, comfortably reaches all controls',
-            'Clearance: 3 in from the roll cage for hands and arms, 6 in for the helmet',
-            'Egress: out of the car on either side within 5 seconds, starting with hands on the wheel',
-          ],
-        },
-      ],
-      link: { label: 'Full steering wheel case study', projectId: 'lbr-steering-wheel' },
     },
   ],
 } satisfies Project

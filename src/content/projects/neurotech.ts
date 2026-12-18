@@ -26,7 +26,7 @@ const neurotech = {
   cover: { src: 'neurotech/cad-arm-forearm-hand-v2.png', caption: 'Forearm and Hand Assembly' },
   hoverImage: { src: 'neurotech/cad-arm-full-v2.png', caption: 'Full Prosthetic Arm Assembly on Its Base' },
   // Dimmed behind the whole page: CAD of the open hand on the forearm.
-  pageBackground: { src: 'neurotech/cad-hand-open.png', focus: '50% 30%' },
+  pageBackground: { src: 'neurotech/cad-hand-open-wide.png', focus: '60% 50%' },
 
   /*
   highlights: [

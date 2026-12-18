@@ -328,6 +328,42 @@ section[id] {
   }
 }
 
+/* Subpage title: types out after a blinking cursor (TypedTitle). The invisible
+   ghost copy holds the full title's space; the typed text sits on top of it. */
+.typed {
+  position: relative;
+}
+
+.typed__ghost {
+  visibility: hidden;
+}
+
+.typed__text {
+  position: absolute;
+  inset: 0;
+}
+
+.typed__cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: cursor-blink 900ms steps(1) infinite;
+  transition: opacity 600ms var(--ease) 900ms;
+}
+
+.typed.is-done .typed__cursor {
+  opacity: 0;
+}
+
+@keyframes cursor-blink {
+  50% {
+    background: transparent;
+  }
+}
+
 /* Stats count up digit by digit without the row jumping in width. */
 .countup {
   font-variant-numeric: tabular-nums;

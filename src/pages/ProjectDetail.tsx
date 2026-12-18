@@ -5,6 +5,7 @@ import ImageFrame from '../components/ImageFrame'
 import Lightbox from '../components/Lightbox'
 import MetricsStrip from '../components/MetricsStrip'
 import DrawnHead from '../components/DrawnHead'
+import TypedTitle from '../components/TypedTitle'
 import PageBackground from '../components/PageBackground'
 import VideoClip from '../components/VideoClip'
 import { about } from '../content/about'
@@ -160,7 +161,7 @@ function Dossier({ project }: { project: Project }) {
 
         <header className="dossier__head">
           <p className="label">{project.org}</p>
-          <h1 className="dossier__title">{project.title}</h1>
+          <TypedTitle className="dossier__title" title={project.title} />
           <p className="dossier__summary">{project.summary}</p>
         </header>
 

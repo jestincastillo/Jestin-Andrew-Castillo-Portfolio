@@ -55,6 +55,7 @@ const steeringWheel = {
         'Withstand a 500 N load on each side of the wheel at once: 500 N down on one side and 500 N up on the opposite side',
         'A wheel diameter of 9.5 in, larger than our 2025-2026 steering wheel',
         'Accommodate a quick-release hub',
+        'Suit the steering setup our drivers chose: the wheel tilted 30° inward (the steering team added a U-joint to the column for it) and 120° of steering lock each way, 0.67 turns lock to lock',
         "Stay clear of every driver's knees at every steering angle",
         "Turn through its full travel comfortably for every driver, within the natural reach of their arms and elbows",
         'Fit within the existing chassis and steering packaging and comply with the Baja SAE rulebook',
@@ -88,7 +89,8 @@ const steeringWheel = {
         'Compact enough that nothing in the cockpit can obstruct it',
         'A large enough diameter to reduce the force drivers need to apply to generate the torque for a turn',
         'No finger slots: a finger caught in one while turning is likely to break',
-        'Houses a dashboard and its PCB',
+        'Houses the driver dashboard: a 2.8 in display, two thumb buttons, and status LEDs in the right-hand grip, linked wirelessly so no cables run through the steering column',
+        'Grip shaped by 3D printing to fit each driver’s hands',
         'Final design agreed upon by all 3 drivers',
       ],
       // One box per design version; add or remove rows as the design changes.
@@ -106,7 +108,7 @@ const steeringWheel = {
     {
       title: 'FEA',
       paragraphs: [
-        'The load case matches the design requirement: 500 N applied on both sides of the wheel at once, pushing down on one side and up on the opposite side. The boundary conditions are fixed supports on the three cylindrical surfaces where the bolts for the quick-release hub go.',
+        'The load case matches the design requirement: 500 N applied on both sides of the wheel at once, pushing down on one side and up on the opposite side, as a driver would with the front tires locked. The boundary conditions are fixed supports on the three cylindrical surfaces where the bolts for the quick-release hub go.',
       ],
       images: [
         { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },

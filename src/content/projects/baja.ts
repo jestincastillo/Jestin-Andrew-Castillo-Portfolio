@@ -71,7 +71,8 @@ const baja = {
         'Using SolidWorks, I iterated my design with FEA changes until I had a rule-compliant, durable, adjustable design. I checked the assembly against the full vehicle and driver models for clearance through the full range of motion.',
       ],
       bullets: [
-        'The pedal arm and mounting brackets had pin holes for adjustability during driver switches at a pit stop.',
+        'The pedal arm and mounting brackets had pin holes for adjustability during driver switches at a pit stop, so each driver could set the pedal by feel and body proportions.',
+        'Aluminum 6061 for its light weight, durability, and low cost, with a 6:1 pedal ratio.',
         'The curved pedal arm distributed stress more efficiently than a straight arm would.',
         'Directly mounted brake fluid reservoirs made the assembly easier to manufacture and service.',
       ],
@@ -108,7 +109,7 @@ const baja = {
     {
       title: 'Results',
       bullets: [
-        'My design was structurally sound and capable of passing the technical inspection, but was not manufacturable with our limited toolset and machinery, so it did not race. We ran an off-the-shelf brake pedal assembly at the Ohio 2026 competition instead.',
+        'My design was structurally sound and capable of passing the technical inspection, but its contoured parts needed 5-axis CNC machining, which our limited toolset and timeline could not support, so it did not race. We ran an off-the-shelf brake pedal assembly at the Ohio 2026 competition instead.',
         'At the Ohio 2026 competition, our off-the-shelf brake pedal assembly experienced more side-to-side impacts than I expected, which showed that future designs need a thicker pedal and a taller mounting bracket.',
       ],
     },
@@ -118,6 +119,7 @@ const baja = {
         'The pedal arm was the weakest link, and needed a major redesign to reach a factor of safety of at least 1.5 (team standard) and become more manufacturable.',
         'Many experienced teams and machinists advised me to purchase an off-the-shelf brake pedal for our first competition instead.',
         'It is difficult for a first-year team to understand all of the impacts placed onto the brake pedal by both the driver and the vehicle due to the rugged terrain. Thus, more experienced teams suggested we analyze the effects of the 4-hour endurance race on a proven assembly before we use my designs.',
+        'The next design cycle lightens the pedal arm, reduces its contours, and replaces the pneumatics with coil springs. For 2026-2027, the pedal box moves to waterjet-cut, welded steel sheet metal so we can build it in-house.',
         'After more testing and analysis with our off-the-shelf brake pedal assembly, I aim to pass this knowledge on to the next brake pedal designer so they can improve upon my designs.',
       ],
       images: [

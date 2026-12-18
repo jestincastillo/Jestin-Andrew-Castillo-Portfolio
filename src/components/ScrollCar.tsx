@@ -27,10 +27,10 @@ export default function ScrollCar() {
     let facing = 0 // 0 = facing right, 180 = facing left
     let heading = 0 // the way the car is currently driving
     let turning = 0 // timer while a turn is playing
-    const TURN_MS = 500
+    const TURN_MS = 350
     const startTurn = () => {
       facing = heading
-      flip.style.transition = `transform ${TURN_MS}ms cubic-bezier(0.45, 0, 0.25, 1)`
+      flip.style.transition = `transform ${TURN_MS}ms cubic-bezier(0.2, 0.7, 0.3, 1)`
       flip.style.transform = `rotateY(${facing}deg)`
       turning = window.setTimeout(() => {
         turning = 0

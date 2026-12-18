@@ -1,32 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-const START_DELAY = 500 // ms of blinking cursor before typing starts
 const PER_CHAR = 32 // ms per character
 
 /**
- * A subpage title that types itself out after a blinking cursor, then the cursor
- * fades away. An invisible copy of the full title holds the layout, so nothing
+ * A subpage title that types itself out as soon as the page has finished loading
+ * in (the page load plus its fade-in), then the cursor fades away. An invisible copy of the full title holds the layout, so nothing
  * below it moves while it types. Screen readers get the whole title at once, and
  * people who prefer reduced motion see it straight away with no cursor.
  */
 export default function TypedTitle({ title, className = '' }: { title: string; className?: string }) {
   const [count, setCount] = useState(0)
+  const ref = useRef<HTMLHeadingElement>(null)
   const [skip] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
 
   useEffect(() => {
     if (skip) return
     setCount(0)
     let interval = 0
-    const start = window.setTimeout(() => {
+    let cancelled = false
+    const type = () => {
+      if (cancelled) return
       interval = window.setInterval(() => {
         setCount((n) => {
           if (n + 1 >= title.length) window.clearInterval(interval)
           return Math.min(n + 1, title.length)
         })
       }, PER_CHAR)
-    }, START_DELAY)
+    }
+    // Wait for the page to finish loading, then for its fade-in to end.
+    const loaded =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => window.addEventListener('load', () => resolve(), { once: true }))
+    loaded
+      .then(() => {
+        const page = ref.current?.closest('.page-enter')
+        const fades = page?.getAnimations?.().map((a) => a.finished) ?? []
+        return Promise.all(fades)
+      })
+      .then(type, type)
     return () => {
-      window.clearTimeout(start)
+      cancelled = true
       window.clearInterval(interval)
     }
   }, [title, skip])
@@ -34,7 +48,7 @@ export default function TypedTitle({ title, className = '' }: { title: string; c
   const done = skip || count >= title.length
 
   return (
-    <h1 className={`typed ${done ? 'is-done' : ''} ${className}`}>
+    <h1 ref={ref} className={`typed ${done ? 'is-done' : ''} ${className}`}>
       <span className="visually-hidden">{title}</span>
       <span className="typed__ghost" aria-hidden="true">
         {title}

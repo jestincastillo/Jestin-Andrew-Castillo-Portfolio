@@ -159,7 +159,7 @@ export default function ScrollCar() {
         <div ref={flipRef} className="scar__flip">
           <svg viewBox="18 0 178 115" focusable="false">
             <path className="scar__tube" d="M77 10 L50 49 L50 64" strokeWidth="2.5" strokeLinejoin="round" />
-            <rect className="scar__brake" x="70" y="4" width="8" height="4.5" rx="1" />
+            <rect className="scar__brake" x="66" y="-0.5" width="16" height="9" rx="2" />
             <path className="scar__panel" d="M60 17 L78.4 15 L86.5 50 L57 51 Z" />
             <text className="scar__number" x="60" y="39">
               185

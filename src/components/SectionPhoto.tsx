@@ -5,8 +5,11 @@ import type { ProjectImage } from '../types'
 /**
  * A full-width photo behind a home page section. It fades in gradually while the
  * section scrolls up into view and fades out gradually while it scrolls away.
+ *
+ * fit 'cover' fills the section; fit 'height' shows the picture's full height and
+ * trims only the sides.
  */
-export default function SectionPhoto({ image }: { image: ProjectImage }) {
+export default function SectionPhoto({ image, fit = 'cover' }: { image: ProjectImage; fit?: 'cover' | 'height' }) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -49,7 +52,7 @@ export default function SectionPhoto({ image }: { image: ProjectImage }) {
   }, [])
 
   return (
-    <div ref={ref} className="section__photo" aria-hidden="true">
+    <div ref={ref} className={`section__photo ${fit === 'height' ? 'section__photo--height' : ''}`} aria-hidden="true">
       <img src={imageUrl(image.src)} alt="" loading="lazy" decoding="async" style={{ objectPosition: image.focus }} />
       {image.caption && <span className="section__photo-credit label">{image.caption}</span>}
     </div>

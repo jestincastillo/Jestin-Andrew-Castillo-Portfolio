@@ -137,6 +137,12 @@ export interface Project {
   hoverImage?: ProjectImage
   /** Optional picture that sits dimmed behind the whole project page, staying in place while the page scrolls. */
   pageBackground?: ProjectImage
+  /**
+   * How the page background fills the screen. 'cover' (the default) fills it,
+   * trimming whichever edges don't fit. 'height' always shows the picture's full
+   * height, top to bottom, trimming only the sides.
+   */
+  pageBackgroundFit?: 'cover' | 'height'
   /** Optional "Key outcomes" callout shown above the sections. */
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */

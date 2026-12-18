@@ -347,6 +347,17 @@ section[id] {
   filter: blur(3px) brightness(1.3) saturate(1.05);
   transform: scale(1.02); /* hides the soft edge the blur leaves */
 }
+/* Full-height fit: the picture always spans the screen top to bottom and is
+   centered, so only its sides are trimmed (no zoom, so nothing is cut off). */
+.page-photo--height img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  transform: translateX(-50%);
+}
 .page-photo::after {
   content: '';
   position: absolute;

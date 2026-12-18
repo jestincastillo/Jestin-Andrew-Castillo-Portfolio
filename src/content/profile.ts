@@ -57,7 +57,7 @@ export const profile = {
 
   /** Skills shown on the home page. Add, remove, or rename groups freely. */
   skills: [
-    { group: 'CAD & Design', items: ['SolidWorks', 'Fusion 360', 'Onshape', 'GD&T', 'Engineering Drawings'] },
+    { group: 'CAD & Design', items: ['SolidWorks', 'Fusion 360', 'GD&T', 'Engineering Drawings'] },
     { group: 'Analysis', items: ['FEA (SolidWorks Simulation)', 'Hand Calculations', 'Python', 'MATLAB'] },
     { group: 'Fabrication', items: ['3D printing (FDM)', 'Manual Milling', 'Prototyping'] },
     { group: 'Certifications', items: ['Python Programming', 'EKG Technician', 'Clinical Medical Assistant']},

@@ -251,14 +251,9 @@ section[id] {
   font-weight: 700;
 }
 
-/* The title and its underline, stacked; the underline spans the title. */
-.sechead__titlewrap {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
+/* The underline runs the full width, under the whole header row. */
 .sechead__rule {
+  flex-basis: 100%;
   height: 3px;
 }
 
@@ -267,13 +262,11 @@ section[id] {
 }
 
 /* A subpage heading underlined like the home section headers; the underline
-   spans the title. */
+   runs the full width of the section. */
 .drawn-head {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: fit-content;
-  max-width: 100%;
 }
 
 .drawn-head .draw__rule {

@@ -1,6 +1,19 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
+// Rugged ground along the bottom of the window: its height (px above the base
+// line) at a given x. Fixed bumps of a few sizes, so the same spot of the window
+// always has the same terrain.
+const GROUND_H = 18 // px tall strip
+const GROUND_BASE = 10 // px from the bottom of the window to the lowest ground
+const groundAt = (x: number) =>
+  Math.max(0, 2.6 + 2 * Math.sin(x / 41) + 1.2 * Math.sin(x / 17 + 1) + 0.7 * Math.sin(x / 7 + 2))
+
+// Where the wheels touch the ground, as fractions of the car's width
+// (tire centres at x 47 and 175 in the 178-wide drawing that starts at x 18).
+const REAR = (47 - 18) / 178
+const FRONT = (175 - 18) / 178
+
 /**
  * Car 185 (the 2025-2026 Longhorn Baja Racing car) driving along the bottom of
  * the window. Like the reading-progress line under the nav bar, it is at the left
@@ -8,13 +21,34 @@ import { useLocation } from 'react-router-dom'
  * scroll direction reverses, even slightly, the car plays a full turnaround (a
  * paper-flip turn) while it keeps driving with the scroll. A turn always runs to
  * the end; if the direction has changed again by then, it turns back. The wheels
- * roll by the distance travelled. Decorative only: hidden from screen
+ * roll by the distance travelled, and the car rides up and over a strip of
+ * rugged dirt along the bottom, tilting with the ground under each wheel.
+ * Decorative only: hidden from screen
  * readers, never catches clicks, and hidden for people who prefer reduced motion.
  */
 export default function ScrollCar() {
   const carRef = useRef<HTMLDivElement>(null)
   const flipRef = useRef<HTMLDivElement>(null)
+  const groundRef = useRef<SVGPathElement>(null)
+  const edgeRef = useRef<SVGPathElement>(null)
   const { pathname } = useLocation()
+
+  // Draw the terrain across the full width (again whenever the window resizes).
+  useEffect(() => {
+    const draw = () => {
+      const w = document.documentElement.clientWidth
+      let edge = ''
+      for (let x = 0; x <= w + 4; x += 4) {
+        const y = (GROUND_H - GROUND_BASE - groundAt(x)).toFixed(1)
+        edge += `${x === 0 ? 'M' : 'L'}${x} ${y} `
+      }
+      edgeRef.current?.setAttribute('d', edge)
+      groundRef.current?.setAttribute('d', `${edge}L${w + 4} ${GROUND_H} L0 ${GROUND_H} Z`)
+    }
+    draw()
+    window.addEventListener('resize', draw)
+    return () => window.removeEventListener('resize', draw)
+  }, [])
 
   useEffect(() => {
     const car = carRef.current
@@ -45,7 +79,14 @@ export default function ScrollCar() {
       const max = document.documentElement.scrollHeight - window.innerHeight
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
       const x = p * (document.documentElement.clientWidth - car.offsetWidth)
-      car.style.transform = `translateX(${x}px)`
+      // Ride on the ground: lift to the average height under the two wheels and
+      // tilt by the difference (the higher wheel lifts that end of the car).
+      const cw = car.offsetWidth
+      const rearH = groundAt(x + REAR * cw)
+      const frontH = groundAt(x + FRONT * cw)
+      const lift = (rearH + frontH) / 2
+      const tilt = (-Math.atan2(frontH - rearH, (FRONT - REAR) * cw) * 180) / Math.PI
+      car.style.transform = `translate(${x}px, ${-lift}px) rotate(${tilt}deg)`
       // Roll the wheels: distance / tire radius (the tire is ~23.6% of the car's width).
       const dx = lastX === null ? 0 : x - lastX
       lastX = x
@@ -71,6 +112,10 @@ export default function ScrollCar() {
 
   return (
     <div className="scar" aria-hidden="true">
+      <svg className="scar__ground" height={GROUND_H} focusable="false">
+        <path ref={groundRef} className="scar__dirt" />
+        <path ref={edgeRef} className="scar__dirt-edge" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
       <div ref={carRef} className="scar__car">
         <div ref={flipRef} className="scar__flip">
           <svg viewBox="18 0 178 115" focusable="false">

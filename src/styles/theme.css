@@ -48,6 +48,8 @@
   --car-tire: #111827;
   --car-tread: #3b4556;
   --car-rim: #1f2937;
+  --car-dirt: #2a211b; /* terrain under the car */
+  --car-dirt-edge: #5b4633;
 
   --overlay: rgba(6, 11, 25, 0.96);
   --nav-bg: #0c1633; /* top banner: lifted so it stands out from the page */

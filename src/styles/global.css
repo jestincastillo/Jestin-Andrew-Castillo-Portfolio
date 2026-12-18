@@ -2095,14 +2095,32 @@ section[id] {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 4px;
+  bottom: 0;
+  height: 18px; /* the terrain strip; the car stands up out of it */
   z-index: 40; /* under the nav bar (50) and the image viewer (100) */
   pointer-events: none;
   perspective: 600px;
 }
 
+/* Rugged dirt along the bottom of the window (drawn by ScrollCar). */
+.scar__ground {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+.scar__dirt { fill: var(--car-dirt); }
+.scar__dirt-edge { fill: none; stroke: var(--car-dirt-edge); }
+
+/* Sits so the tires touch the lowest ground (10px up); ScrollCar lifts and tilts
+   it with the bumps under its wheels. */
 .scar__car {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
   width: 96px;
+  transform-origin: 50% 100%;
   will-change: transform;
 }
 

@@ -904,7 +904,7 @@ section[id] {
 
 .nav__resume {
   margin-left: 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--accent); /* the same blue outline as the cards' View case study button */
   color: var(--text);
 }
 

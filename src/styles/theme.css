@@ -49,6 +49,8 @@
   --car-tread: #3b4556;
   --car-rim: #1f2937;
   --car-dirt: #2a211b; /* terrain under the car */
+  --car-brake-off: #4c1d1d; /* brake light, unlit */
+  --car-brake-on: #ef4444; /* brake light, lit */
   --car-dirt-edge: #5b4633;
 
   --overlay: rgba(6, 11, 25, 0.96);

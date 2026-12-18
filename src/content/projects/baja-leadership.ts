@@ -202,7 +202,6 @@ const bajaLeadership = {
         'Brake pedal: the bias bar bearing housing must match factory dimensions, and the brakes must still stop the car after one circuit fails',
       ],
       images: [
-        { src: 'baja/2027-full-car-assembly.png', caption: '2026-2027 Full Car Assembly' },
         { src: 'baja/2027-ergonomics-assembly.png', caption: '2026-2027 Ergonomics Assembly' },
       ],
       columns: 2,

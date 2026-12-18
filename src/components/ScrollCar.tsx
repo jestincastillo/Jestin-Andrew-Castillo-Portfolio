@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { getProject } from '../content/projects'
 
 // Rugged ground along the bottom of the window: its height (px above the base
 // line) at a given x. Fixed bumps of a few sizes, so the same spot of the window
@@ -32,6 +33,9 @@ export default function ScrollCar() {
   const groundRef = useRef<SVGPathElement>(null)
   const edgeRef = useRef<SVGPathElement>(null)
   const { pathname } = useLocation()
+  // Project pages can opt out with `hideScrollCar: true` in their content file.
+  const [, section, id] = pathname.split('/')
+  const hidden = ['projects', 'experience', 'leadership'].includes(section) && !!getProject(id)?.hideScrollCar
 
   // Draw the terrain across the full width (again whenever the window resizes).
   useEffect(() => {
@@ -45,10 +49,11 @@ export default function ScrollCar() {
       edgeRef.current?.setAttribute('d', edge)
       groundRef.current?.setAttribute('d', `${edge}L${w + 4} ${GROUND_H} L0 ${GROUND_H} Z`)
     }
+    if (hidden) return
     draw()
     window.addEventListener('resize', draw)
     return () => window.removeEventListener('resize', draw)
-  }, [])
+  }, [hidden])
 
   useEffect(() => {
     const car = carRef.current
@@ -108,7 +113,9 @@ export default function ScrollCar() {
       if (frame) cancelAnimationFrame(frame)
       window.clearTimeout(turning)
     }
-  }, [pathname])
+  }, [pathname, hidden])
+
+  if (hidden) return null
 
   return (
     <div className="scar" aria-hidden="true">

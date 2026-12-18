@@ -7,6 +7,7 @@ const neurotech = {
   id: 'longhorn-neurotech',
   org: 'Longhorn Neurotech',
   title: '6-Axis Robotic Wearable Prosthetic Arm',
+  hideScrollCar: true, // no Baja car along the bottom of this page
   summary:
     'I am designing the mechanical linkages, electronic housing components, and thermal dissipation systems for a wearable bionic limb, with the goal of 6 axes of motion. The prosthetic arm reads muscle signals through EMG-reading Mudra Link armbands, capable of individual finger movement for hand gestures. It is modularly designed to be removed from its base and worn as a functional prosthetic, if the user desires.',
   brief: "A 3D-printable, EMG-controlled prosthetic arm with individually actuated fingers.",

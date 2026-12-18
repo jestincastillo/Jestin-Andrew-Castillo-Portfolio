@@ -147,6 +147,8 @@ export interface Project {
   pageBackgroundBlur?: number
   /** How far down the screen the page background's top fade reaches (default '30%'); shorter shows more of the picture's top. */
   pageBackgroundTopFade?: string
+  /** Hide the Baja car and dirt track that drive along the bottom of the window on this page. */
+  hideScrollCar?: boolean
   /** Optional "Key outcomes" callout shown above the sections. */
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */

@@ -7,6 +7,7 @@ const enable = {
   id: 'enable-ut-austin',
   org: 'e-NABLE at UT Austin',
   title: 'Custom 3D-Printed Prosthetic Hand',
+  hideScrollCar: true, // no Baja car along the bottom of this page
   summary:
     'I designed and 3D printed a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
   brief: "A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas.",

@@ -33,7 +33,7 @@ const bajaLeadership = {
   timeline: 'March 2025 - Present',
   team: 'Ergonomics',
   tags: ['Vehicle Ergonomics', 'Leadership', 'CAD', 'FEA'],
-  tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS', 'Manual Milling'],
+  tools: ['SolidWorks', 'SolidWorks Simulation', 'Manual Milling'],
   metrics: [
     { label: 'Drivers fitted', value: '3' },
     { label: 'Endurance race', value: '4 hr' },
@@ -96,7 +96,7 @@ const bajaLeadership = {
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
         'Aluminum 6061 pedal arm with a 6:1 pedal ratio. Its contours needed 5-axis CNC, which our toolset and timeline could not support',
-        'Analyzed in ANSYS for 450 lbf / 2000 N driver loads, iterating between FEA and CAD, with a minimum factor of safety of 0.79',
+        'Analyzed with FEA for 450 lbf / 2000 N driver loads, iterating between FEA and CAD, with a minimum factor of safety of 0.79',
       ],
       // Brake on the left, throttle on the right, each with its design constraint.
       sideBySide: true,
@@ -228,7 +228,7 @@ const bajaLeadership = {
         'I am designing a custom steering wheel to replace the off-the-shelf wheel we raced in 2025-2026. 2 of our 3 drivers preferred a yoke over a round wheel, so the design is a 3D-printed yoke on a quick-release hub. I model each version in SolidWorks and 3D print a quick prototype of it, so every driver can give feedback that shapes the next version.',
       ],
       bullets: [
-        'Withstands 500 N down on one side of the wheel and 500 N up on the other with the front tires locked, with a minimum factor of safety above 15 in ANSYS',
+        'Withstands 500 N down on one side of the wheel and 500 N up on the other with the front tires locked, with a minimum factor of safety above 15',
         'A 9.5 in diameter, larger than our 2025-2026 wheel, to reduce the force drivers need to turn',
         "Stays clear of every driver's knees and turns through its full travel within each driver's natural reach",
         'No finger slots, and houses the driver dashboard: a 2.8 in display, two thumb buttons, and status LEDs in the right-hand grip, linked wirelessly so no cables run through the steering column',

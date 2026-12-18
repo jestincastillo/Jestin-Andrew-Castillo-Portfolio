@@ -17,7 +17,7 @@ export const profile = {
   quickSpecs: [
     { label: 'Discipline', value: 'Mechanical Engineering & Business Foundations' },
     { label: 'CAD', value: 'SolidWorks · Fusion 360' },
-    { label: 'Analysis', value: 'FEA · ANSYS' },
+    { label: 'Analysis', value: 'FEA' },
     { label: 'Fabrication', value: 'FDM · Manual Milling' },
     { label: 'Graduation', value: 'Dec 2027' },
   ],

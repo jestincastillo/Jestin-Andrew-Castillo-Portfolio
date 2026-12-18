@@ -24,7 +24,7 @@ const baja = {
   timeline: '2025 - 2026',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
-  tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS'],
+  tools: ['SolidWorks', 'SolidWorks Simulation'],
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
     { label: 'Design load', value: '2000 N' },
@@ -87,7 +87,7 @@ const baja = {
     {
       title: 'FEA',
       paragraphs: [
-        'I ran static structural analyses in ANSYS for driver-applied load cases. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm.',
+        'I ran static structural analyses for driver-applied load cases. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm.',
         // 'A mesh convergence study confirmed the results were stable to within [X]%. The final design has a minimum factor of safety of [X] in the worst-case load case, with peak stress concentrated at [location], which I addressed by [adding a fillet / changing wall thickness / adding a gusset].',
       ],
       images: [

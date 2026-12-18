@@ -26,12 +26,12 @@ const steeringWheel = {
   timeline: '2026 - Present',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
-  tools: ['SolidWorks', 'SolidWorks Simulation', 'ANSYS'],
+  tools: ['SolidWorks', 'SolidWorks Simulation'],
   // Same three labels as the brake pedal page.
   metrics: [
     { label: 'Design load', value: '500 N' },
     { label: 'Drivers fitted', value: '3' },
-    { label: 'Minimum factor of safety', value: '> 15' }, // ANSYS caps its safety factor plot at 15
+    { label: 'Minimum factor of safety', value: '> 15' }, // the FEA safety factor plot caps at 15
   ],
   materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed', 'AISI 4130 steel insert'],
   cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },

@@ -95,7 +95,7 @@ const bajaLeadership = {
       ],
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
-        'Aluminum 6061 pedal arm with a 6:1 pedal ratio. Its contours needed 5-axis CNC, which our toolset and timeline could not support',
+        'Aluminum 6061 pedal arm with a 5:1 pedal ratio. Its contours needed 5-axis CNC, which our toolset and timeline could not support',
         'Analyzed with FEA for 450 lbf / 2000 N driver loads, iterating between FEA and CAD, with a minimum factor of safety of 0.79',
       ],
       // Brake on the left, throttle on the right, each with its design constraint.

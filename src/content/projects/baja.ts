@@ -72,7 +72,7 @@ const baja = {
       ],
       bullets: [
         'The pedal arm and mounting brackets had pin holes for adjustability during driver switches at a pit stop, so each driver could set the pedal by feel and body proportions.',
-        'Aluminum 6061 for its light weight, durability, and low cost, with a 6:1 pedal ratio.',
+        'Aluminum 6061 for its light weight, durability, and low cost, with a 5:1 pedal ratio.',
         'The curved pedal arm distributed stress more efficiently than a straight arm would.',
         'Directly mounted brake fluid reservoirs made the assembly easier to manufacture and service.',
       ],

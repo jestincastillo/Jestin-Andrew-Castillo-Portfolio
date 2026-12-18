@@ -1685,7 +1685,7 @@ section[id] {
    wrap into evenly balanced lines. */
 .dossier__title {
   margin-bottom: 24px;
-  font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+  font-size: clamp(2.1rem, 3.7vw, 3.3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -1695,7 +1695,7 @@ section[id] {
 /* Runs the full width of the page, under the title. */
 .dossier__summary {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.25rem;
 }
 
 .dossier__cover {
@@ -1796,7 +1796,7 @@ section[id] {
 }
 
 .phase__head .drawn-head__title {
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-size: clamp(1.8rem, 3.1vw, 2.4rem);
   color: var(--heading);
 }
 
@@ -1813,7 +1813,7 @@ section[id] {
 }
 
 .phase-group__head .drawn-head__title {
-  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
   color: var(--heading);
 }
 
@@ -1836,6 +1836,16 @@ section[id] {
   margin-bottom: 72px;
 }
 
+/* Subpage reading sizes: body text and captions a step up from the rest of the site. */
+.dossier__main {
+  font-size: 1.1875rem;
+}
+
+.dossier__main .gallery__item figcaption,
+.dossier__main .clip figcaption {
+  font-size: 1.05rem;
+}
+
 .dsec:last-child {
   margin-bottom: 0;
 }
@@ -1851,7 +1861,7 @@ section[id] {
   align-items: baseline;
   gap: 8px 16px;
   margin-bottom: 20px;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   color: var(--subheading);
 }
 
@@ -1907,7 +1917,7 @@ section[id] {
 }
 
 .dsub .dsec__title {
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   color: var(--text);
 }
 

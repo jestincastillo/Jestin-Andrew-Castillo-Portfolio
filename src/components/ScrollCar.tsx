@@ -4,9 +4,11 @@ import { useLocation } from 'react-router-dom'
 /**
  * Car 185 (the 2025-2026 Longhorn Baja Racing car) driving along the bottom of
  * the window. Like the reading-progress line under the nav bar, it is at the left
- * edge at the top of the page and reaches the right edge at the bottom. Scrolling
- * back up flips it around (a paper-flip turn) so it drives the other way, and the
- * wheels roll by the distance travelled. Decorative only: hidden from screen
+ * edge at the top of the page and reaches the right edge at the bottom. When the
+ * scroll direction reverses, the car turns around (a paper-flip turn) while it
+ * drives the other way: the turn is spread over about one car length of travel,
+ * and finishes on its own if scrolling stops part-way. The wheels roll by the
+ * distance travelled. Decorative only: hidden from screen
  * readers, never catches clicks, and hidden for people who prefer reduced motion.
  */
 export default function ScrollCar() {
@@ -19,11 +21,18 @@ export default function ScrollCar() {
     const flip = flipRef.current
     if (!car || !flip) return
     const wheels = Array.from(car.querySelectorAll<SVGGElement>('.scar__wheel'))
-    flip.classList.remove('is-back') // each page starts facing forward
     let frame = 0
     let lastX: number | null = null
-    let lastY = window.scrollY
-    let angle = 0
+    let angle = 0 // wheel rotation
+    let turn = 0 // 0 = facing right, 180 = facing left
+    let target = 0
+    let idle = 0
+    const setTurn = (deg: number, animate: boolean) => {
+      turn = deg
+      flip.style.transition = animate ? 'transform 300ms ease-out' : 'none'
+      flip.style.transform = `rotateY(${deg}deg)`
+    }
+    setTurn(0, false) // each page starts facing forward
 
     const update = () => {
       frame = 0
@@ -32,15 +41,22 @@ export default function ScrollCar() {
       const x = p * (document.documentElement.clientWidth - car.offsetWidth)
       car.style.transform = `translateX(${x}px)`
       // Roll the wheels: distance / tire radius (the tire is ~23.6% of the car's width).
-      if (lastX !== null) {
-        angle += (Math.abs(x - lastX) / (car.offsetWidth * 0.236)) * (180 / Math.PI)
-        for (const w of wheels) w.style.transform = `rotate(${angle}deg)`
-      }
+      const dx = lastX === null ? 0 : x - lastX
       lastX = x
-      const dy = window.scrollY - lastY
-      if (dy < 0) flip.classList.add('is-back')
-      else if (dy > 0) flip.classList.remove('is-back')
-      lastY = window.scrollY
+      if (dx === 0) return
+      angle += (Math.abs(dx) / (car.offsetWidth * 0.236)) * (180 / Math.PI)
+      for (const w of wheels) w.style.transform = `rotate(${angle}deg)`
+      // Turn toward the direction of travel, 180 degrees per car length driven.
+      target = dx > 0 ? 0 : 180
+      if (turn !== target) {
+        const step = (Math.abs(dx) / car.offsetWidth) * 180
+        setTurn(target > turn ? Math.min(target, turn + step) : Math.max(target, turn - step), false)
+      }
+      // Stopped part-way through a turn: finish it.
+      window.clearTimeout(idle)
+      idle = window.setTimeout(() => {
+        if (turn !== target) setTurn(target, true)
+      }, 200)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -52,6 +68,7 @@ export default function ScrollCar() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (frame) cancelAnimationFrame(frame)
+      window.clearTimeout(idle)
     }
   }, [pathname])
 

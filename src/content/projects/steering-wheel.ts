@@ -36,8 +36,8 @@ const steeringWheel = {
   materials: ['PA6-GF (glass-fiber-reinforced nylon), 3D printed', 'AISI 4130 steel insert'],
   cover: { src: 'baja/2027-steering-wheel-cad.png', caption: 'Steering Wheel CAD' },
   hoverImage: { src: 'baja/2027-steering-wheel-von-mises-fea.png', caption: 'Steering Wheel Von Mises Stress FEA' },
-  // Dimmed behind the whole page: the first version of the wheel CAD.
-  pageBackground: { src: 'steering-wheel/cad-v1.png' },
+  // Dimmed behind the whole page: the wheel on Car 185 at Baja SAE Ohio 2026 (cropped from DSC05806).
+  pageBackground: { src: 'steering-wheel/dsc05806-wheel.jpg', focus: '45% 40%' },
   // This page's design part covers the concept research as well as the CAD.
   partTitles: { design: 'Concepts and CAD' },
 

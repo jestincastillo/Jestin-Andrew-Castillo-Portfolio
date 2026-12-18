@@ -69,8 +69,7 @@ const bajaLeadership = {
         poster: 'baja/ohio-endurance-poster.jpg',
         caption: 'Baja SAE, Ohio 2026, Completion of 4-Hour Endurance Race: Driver POV, (Video: @glawrence_photography)',
       },
-      // Two-column row under the race video. Save the brake test clip as
-      // public/videos/baja/brake-test-pass.mp4 and it appears automatically.
+      // Two-column row under the race video.
       videos: [
         {
           src: 'videos/baja/egress-test-pass.mp4',

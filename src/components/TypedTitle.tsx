@@ -4,7 +4,8 @@ const PER_CHAR = 32 // ms per character
 
 /**
  * A subpage title that types itself out as soon as the page has finished loading
- * in (the page load plus its fade-in), then the cursor fades away. An invisible copy of the full title holds the layout, so nothing
+ * in (the page load plus its fade-in), with a cursor that appears with the first
+ * letter and fades away at the end. An invisible copy of the full title holds the layout, so nothing
  * below it moves while it types. Screen readers get the whole title at once, and
  * people who prefer reduced motion see it straight away with no cursor.
  */
@@ -55,7 +56,7 @@ export default function TypedTitle({ title, className = '' }: { title: string; c
       </span>
       <span className="typed__text" aria-hidden="true">
         {skip ? title : title.slice(0, count)}
-        {!skip && <span className="typed__cursor" />}
+        {!skip && count > 0 && <span className="typed__cursor" />}
       </span>
     </h1>
   )

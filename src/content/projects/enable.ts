@@ -24,8 +24,8 @@ const enable = {
   materials: ['PETG (FDM)', 'Velcro grip pads and strap', 'Rubber bands and zip ties'],
   cover: { src: 'enable/cover.jpg', caption: 'Assembled prosthetic hand', focus: '50% 12%' }, // focus: keeps the hand in view on the home page card
   hoverImage: { src: 'enable/print3.jpg', caption: 'Grip Test, Water Bottle', focus: '50% 58%' },
-  // Dimmed behind the whole page: render of the elbow-actuated Kwawu arm.
-  pageBackground: { src: 'enable/kwawu.jpg' },
+  // Dimmed behind the whole page: the printed hand gripping a water bottle.
+  pageBackground: { src: 'enable/print3.jpg', focus: '50% 45%' },
 
   /*
   highlights: [

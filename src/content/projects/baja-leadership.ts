@@ -114,7 +114,6 @@ const bajaLeadership = {
         {
           title: 'Throttle Pedal',
           bullets: ['Constraint: mechanical cable pedal with a solid wide-open stop, a fail-safe return to idle, and no way to trap a driver’s foot'],
-          // Add the 2025–2026 throttle pedal picture to public/images/baja/ with this name.
           images: [{ src: 'baja/2026-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly' }],
           columns: 1,
           centered: true,

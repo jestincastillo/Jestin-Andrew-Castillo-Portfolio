@@ -12,7 +12,7 @@ const enable = {
     'I designed and 3D printed a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
   brief: "A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas.",
   role: 'Test Hands Team Lead',
-  timeline: 'October 2025 - October 2026',
+  timeline: 'October 2025 - May 2026',
   team: 'Test Hands',
   tags: ['Assistive Tech', '3D Printing', 'User-Centered Design'],
   tools: ['SolidWorks', 'Bambu Studio', 'FDM printing'],

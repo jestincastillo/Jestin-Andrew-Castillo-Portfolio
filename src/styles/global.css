@@ -254,7 +254,7 @@ section[id] {
 .sechead__rule {
   flex: 1 1 80px;
   align-self: center;
-  height: 1px;
+  height: 3px;
 }
 
 .sechead__meta {
@@ -271,13 +271,12 @@ section[id] {
 .drawn-head .draw__rule {
   flex: 1 1 60px;
   align-self: center;
-  height: 1px;
+  height: 3px;
 }
 
-/* Heading entrance (home and subpages): a bright dot sweeps left to right,
-   leaving the hairline behind it (bright at the start, fading out), then the note
-   and the text under the heading rise in. The line (::before) is uncovered at
-   the same pace the dot (::after) travels, so the dot always leads it. */
+/* Heading entrance (home and subpages): the line (bright at the start, fading
+   out) sweeps in from left to right, then the note and the text under the
+   heading rise in. */
 .draw__rule {
   position: relative;
 }
@@ -286,51 +285,18 @@ section[id] {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: 2px;
   background: linear-gradient(90deg, var(--accent-hover), var(--accent) 30%, var(--line) 70%, transparent);
   clip-path: inset(0 100% 0 0);
-}
-
-.draw__rule::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-hover);
-  box-shadow: 0 0 8px var(--accent);
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  pointer-events: none;
 }
 
 .draw.is-in .draw__rule::before {
   animation: rule-line 1300ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
-.draw.is-in .draw__rule::after {
-  animation: rule-dot 1300ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
 @keyframes rule-line {
   to {
     clip-path: inset(0 0 0 0);
-  }
-}
-
-/* The dot dims as it travels, matching the line fading out behind it. */
-@keyframes rule-dot {
-  0% {
-    left: 0;
-    opacity: 1;
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
   }
 }
 
@@ -354,10 +320,6 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   .draw__rule::before {
     clip-path: none;
-  }
-
-  .draw__rule::after {
-    display: none;
   }
 
   .draw .sechead__meta,

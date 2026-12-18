@@ -358,9 +358,6 @@ section[id] {
   max-width: none;
   height: 100%;
   transform: translateX(-50%);
-  /* On a screen wider than the picture, its left and right edges fade into the
-     page instead of ending in a hard line. */
-  mask-image: linear-gradient(to right, transparent, var(--bg) 10%, var(--bg) 90%, transparent);
 }
 .page-photo::after {
   content: '';

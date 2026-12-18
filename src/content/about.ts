@@ -49,9 +49,8 @@ export const about = {
   /** Full-width picture behind the Skills section of the home page. */
   skillsBackground: {
     src: 'neurotech/cad-hand-open.png',
+    focus: '50% 30%', // keeps the fingertips in view
   } satisfies ProjectImage as ProjectImage,
-  /** Show the Skills picture at its full height, trimming only the sides. */
-  skillsBackgroundFit: 'height' as const,
 
   /** Full-width photo behind the Leadership section of the home page. */
   leadershipBackground: {

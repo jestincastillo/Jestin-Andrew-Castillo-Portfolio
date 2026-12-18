@@ -169,7 +169,7 @@ function Skills() {
 
   return (
     <section id="skills" className={`band section ${background ? 'section--photo' : ''}`}>
-      {background && <SectionPhoto image={background} fit={about.skillsBackgroundFit} />}
+      {background && <SectionPhoto image={background} />}
       <div className="shell">
         <SectionHead index={4} title="Skills" />
         {profile.bio.map((paragraph, i) => (

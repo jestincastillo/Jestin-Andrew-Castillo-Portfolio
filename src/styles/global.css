@@ -262,6 +262,63 @@ section[id] {
   color: var(--text-2);
 }
 
+/* A subpage heading with a hairline to the edge, like the home section headers. */
+.drawn-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.drawn-head .draw__rule {
+  flex: 1 1 60px;
+  align-self: center;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--line) 30%, transparent);
+}
+
+/* Heading entrance (home and subpages): the hairline draws from left to right,
+   then the note and the text under the heading rise in. */
+.draw__rule {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease);
+}
+
+.draw.is-in .draw__rule {
+  transform: scaleX(1);
+}
+
+.draw .sechead__meta,
+.sechead.draw ~ .lede,
+.drawn-head ~ * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms var(--ease) 350ms,
+    transform 600ms var(--ease) 350ms;
+}
+
+.draw.is-in .sechead__meta,
+.sechead.draw.is-in ~ .lede,
+.drawn-head.is-in ~ * {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw__rule,
+  .draw .sechead__meta,
+  .sechead.draw ~ .lede,
+  .drawn-head ~ * {
+    transition: none;
+  }
+}
+
+/* Stats count up digit by digit without the row jumping in width. */
+.countup {
+  font-variant-numeric: tabular-nums;
+}
+
 /* The Contact section's note ("Open to internships…") stands out: white and larger. */
 #contact .sechead__meta {
   flex-basis: 100%;
@@ -702,6 +759,20 @@ section[id] {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+}
+
+/* Reading progress: a thin accent line along the bottom of the nav bar that
+   fills as the page scrolls (Navbar sets its scale). */
+.nav__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 .nav__inner {
@@ -1672,6 +1743,9 @@ section[id] {
 
 .phase__head {
   margin: 0 0 40px;
+}
+
+.phase__head .drawn-head__title {
   font-size: clamp(1.6rem, 2.8vw, 2.1rem);
   color: var(--heading);
 }
@@ -1688,8 +1762,7 @@ section[id] {
   margin: 0 0 10px;
 }
 
-.phase-group__head {
-  margin: 0;
+.phase-group__head .drawn-head__title {
   font-size: clamp(2rem, 3.6vw, 2.8rem);
   color: var(--heading);
 }

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Gallery from '../components/Gallery'
 import ImageFrame from '../components/ImageFrame'
 import MetricsStrip from '../components/MetricsStrip'
+import DrawnHead from '../components/DrawnHead'
 import PageBackground from '../components/PageBackground'
 import VideoClip from '../components/VideoClip'
 import { about } from '../content/about'
@@ -96,7 +97,7 @@ function Dossier({ project }: { project: Project }) {
         {groupStarts.has(phase.id) && (
           <header id={`group-${slugify(phase.group!)}`} className="phase-group">
             {phase.groupLabel && <p className="phase-group__label label">{phase.groupLabel}</p>}
-            <h2 className="phase-group__head">{phase.group}</h2>
+            <DrawnHead className="phase-group__head">{phase.group}</DrawnHead>
           </header>
         )}
         {renderPhaseBody(phase)}
@@ -107,7 +108,7 @@ function Dossier({ project }: { project: Project }) {
   function renderPhaseBody(phase: (typeof phases)[number]) {
     return (
       <section key={phase.id} id={`phase-${phase.id}`} className="phase">
-        <h2 className="phase__head">{phase.title}</h2>
+        <DrawnHead className="phase__head">{phase.title}</DrawnHead>
 
         {phase.id === 'outcomes' && highlights.length > 0 && (
           <ul className="ticks ticks--outcomes">
@@ -219,7 +220,7 @@ function Dossier({ project }: { project: Project }) {
 
             {hasRole && (
               <section id="phase-role" className="phase">
-                <h2 className="phase__head">{roleTitle}</h2>
+                <DrawnHead className="phase__head">{roleTitle}</DrawnHead>
                 <div className="dsec">
                   <h3 className="dsec__title">{project.role.trim()}</h3>
                   <ul className="ticks">

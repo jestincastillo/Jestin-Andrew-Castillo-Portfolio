@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../content/profile'
 import { designProjects, industryExperience, leadershipPages } from '../content/projects'
@@ -34,6 +34,31 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const resume = useResume()
+  const progressRef = useRef<HTMLDivElement>(null)
+
+  // Reading progress: the line under the nav bar fills as the page scrolls.
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const el = progressRef.current
+      if (!el) return
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      el.style.transform = `scaleX(${p})`
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [pathname])
 
   useEffect(() => {
     setOpen(false)
@@ -96,6 +121,7 @@ export default function Navbar() {
 
   return (
     <header className="nav">
+      <div ref={progressRef} className="nav__progress" aria-hidden="true" />
       <div className="shell nav__inner">
         <Link to="/" className="nav__brand">
           {profile.name}

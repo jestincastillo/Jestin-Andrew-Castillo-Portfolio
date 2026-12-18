@@ -17,12 +17,6 @@ const agentic = {
   timeline: 'May - August 2026',
   tags: ['Generative AI', 'Supply Chain', 'Customer Discovery'],
   // tools: ['[Tool 1]', '[Tool 2]'],
-  // Key numbers for the card and dossier (all from the sections below).
-  metrics: [
-    { label: 'Budget cut', value: '10.2%' },
-    { label: 'Lead time cut', value: '10 days' },
-    { label: 'Teams interviewed', value: '5' },
-  ],
   coverWide: true, // home page picture gets the wider column
   cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
   // The home page card shows the ASE outputs instead of the cover, fading to the inputs on hover.

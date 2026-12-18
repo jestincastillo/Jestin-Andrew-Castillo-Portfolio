@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Gallery from '../components/Gallery'
 import ImageFrame from '../components/ImageFrame'
+import Lightbox from '../components/Lightbox'
 import MetricsStrip from '../components/MetricsStrip'
 import DrawnHead from '../components/DrawnHead'
 import PageBackground from '../components/PageBackground'
@@ -85,6 +86,8 @@ function Dossier({ project }: { project: Project }) {
   const titleOf = (phaseId: string) =>
     phaseId === 'phase-role' ? roleTitle : phases.find((p) => `phase-${p.id}` === phaseId)?.title
   const active = useActivePhase(phaseIds)
+  // The cover image at the top opens full-screen (with zoom) like every other picture.
+  const [coverOpen, setCoverOpen] = useState(false)
 
   // The first part of each group gets the group's large heading above it.
   const groupStarts = new Set(
@@ -165,8 +168,11 @@ function Dossier({ project }: { project: Project }) {
 
         {project.cover && (
           <div className="dossier__cover">
-            <ImageFrame image={project.cover} fit="contain" eager />
+            <ImageFrame image={project.cover} fit="contain" eager onOpen={() => setCoverOpen(true)} />
           </div>
+        )}
+        {project.cover && coverOpen && (
+          <Lightbox images={[project.cover]} index={0} onClose={() => setCoverOpen(false)} onChange={() => {}} />
         )}
 
         <div className="dossier__body">

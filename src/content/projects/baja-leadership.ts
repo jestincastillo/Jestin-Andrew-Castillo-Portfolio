@@ -224,8 +224,6 @@ const bajaLeadership = {
           title: 'Brake Pedal',
           images: [
             { src: 'baja/2027-brake-pedal-assembly.png', caption: 'Brake Pedal Assembly V3' },
-            { src: 'baja/2027-brake-pedal-assembly-v2.png', caption: 'Brake Pedal Assembly V2' },
-            { src: 'baja/2027-brake-pedal-assembly-v1.png', caption: 'Brake Pedal Assembly V1' },
           ],
           columns: 1,
           centered: true,
@@ -234,7 +232,6 @@ const bajaLeadership = {
           title: 'Throttle Pedal',
           images: [
             { src: 'baja/2027-throttle-pedal-assembly.png', caption: 'Throttle Pedal Assembly, Isometric View' },
-            { src: 'baja/2027-throttle-pedal-assembly-side.png', caption: 'Throttle Pedal Assembly, Side View' },
           ],
           columns: 1,
           centered: true,

@@ -573,10 +573,25 @@ section[id] {
   line-height: 1.6;
 }
 
+/* "View case study": drawn as a button so it reads as a link to another page.
+   It fills in when the card is hovered (the whole card is the link). */
 .card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
   margin-top: auto;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
   color: var(--text);
   font-weight: 700;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.card:hover .card__cta {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .card__arrow {

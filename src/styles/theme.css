@@ -36,6 +36,19 @@
   --accent-ink: #ffffff;
   --accent-wash: rgba(59, 130, 246, 0.14); /* a faint blue highlight behind hovered items (Contents list) */
 
+  /* Car 185 driving along the bottom of the window (ScrollCar) */
+  --car-orange: #f97316;
+  --car-orange-dark: #dd6716; /* body panels below the side impact members */
+  --car-tube: #cbd5e1; /* chassis tubes */
+  --car-panel: #64748b; /* number panel */
+  --car-steel: #94a3b8; /* steering, rims */
+  --car-spring: #e2e8f0;
+  --car-helmet: #f8fafc;
+  --car-suit: #1e293b;
+  --car-tire: #111827;
+  --car-tread: #3b4556;
+  --car-rim: #1f2937;
+
   --overlay: rgba(6, 11, 25, 0.96);
   --nav-bg: #0c1633; /* top banner: lifted so it stands out from the page */
 

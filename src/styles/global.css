@@ -2088,3 +2088,69 @@ section[id] {
     transform: none !important;
   }
 }
+
+/* ── Car 185 along the bottom of the window (ScrollCar) ─────────────────── */
+
+.scar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  z-index: 40; /* under the nav bar (50) and the image viewer (100) */
+  pointer-events: none;
+  perspective: 600px;
+}
+
+.scar__car {
+  width: 96px;
+  will-change: transform;
+}
+
+/* Scrolling back up turns the car around like a page flipping over. */
+.scar__flip {
+  transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.scar__flip.is-back {
+  transform: rotateY(180deg);
+}
+
+.scar svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.scar__wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scar__tube { fill: none; stroke: var(--car-tube); }
+.scar__panel { fill: var(--car-panel); }
+.scar__number { fill: var(--car-orange); font-family: var(--font-sans, sans-serif); font-size: 10px; font-weight: 700; }
+.scar__helmet { fill: var(--car-helmet); }
+.scar__suit { fill: var(--car-suit); }
+.scar__arm { fill: none; stroke: var(--car-suit); }
+.scar__shock { stroke: var(--car-orange); }
+.scar__spring { fill: none; stroke: var(--car-spring); }
+.scar__steel { stroke: var(--car-steel); }
+.scar__orange { fill: var(--car-orange); }
+.scar__orange-dark { fill: var(--car-orange-dark); }
+.scar__tire { fill: var(--car-tire); }
+.scar__tread { fill: none; stroke: var(--car-tread); }
+.scar__rim { fill: var(--car-rim); stroke: var(--car-steel); }
+.scar__hub { fill: var(--car-steel); }
+
+@media (max-width: 720px) {
+  .scar__car {
+    width: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scar {
+    display: none;
+  }
+}

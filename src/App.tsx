@@ -1,6 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import ScrollCar from './components/ScrollCar'
 import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -33,6 +34,7 @@ export default function App() {
         </div>
       </main>
       <Footer />
+      <ScrollCar />
     </>
   )
 }

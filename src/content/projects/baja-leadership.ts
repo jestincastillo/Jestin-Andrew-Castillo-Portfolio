@@ -156,7 +156,7 @@ const bajaLeadership = {
         'Ergonomics on our team covers driver comfort and safety as well as the vehicle’s controls. Safety drove packaging decisions: for example, my brake pedal design mounted the brake fluid reservoirs directly on the pedal assembly so drivers’ legs and feet could not catch on them during egress.',
       ],
       bullets: [
-        'Harness: [where you placed the shoulder, lap, and anti-submarine belt mounts and how each lands inside the ranges below]',
+        'Harness: mounted on the rear roll hoop, in the plane that separates the driver from the engine',
         'Egress: Peter was out of the car in 3.56 seconds, under the 5-second limit',
         'Technical inspection: Car 185 passed Baja SAE technical inspection at Ohio 2026 in our first year as a team and completed the 4-hour endurance race. The roll cage gussets clear the driver’s helmet by a large margin, and the fire extinguisher is mounted where the driver and the on-track team can reach it quickly',
       ],
@@ -261,10 +261,9 @@ const bajaLeadership = {
           ],
         },
         {
-          title: 'Sightlines & Roll Cage Clearance',
+          title: 'Clearance & Reach',
           bullets: [
             'Clearance: checked in SolidWorks with CAD models of each driver, in full driver equipment, placed in the chassis',
-            'Sightlines: [how the wheel height keeps the driver’s view of the course clear]',
             "Reach: the wheel turns through its full travel within each driver's natural reach of their arms and elbows, and stays clear of their knees at every steering angle",
           ],
         },

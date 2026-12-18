@@ -6,7 +6,7 @@
 export const profile = {
   name: 'Jestin Andrew Castillo',
   /** Shown under your name on the home page. */
-  title: 'B.S. Mechanical Engineering | The University of Texas at Austin, Dec 2027',
+  title: 'B.S. Mechanical Engineering | Minor in Business Foundations | The University of Texas at Austin, Dec 2027',
   /** One line used in the browser tab and footer. */
   tagline: 'Design, analysis, and hands-on builds.',
 

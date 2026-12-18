@@ -1142,6 +1142,12 @@ section[id] {
   color: var(--text);
 }
 
+.hero__meta-part {
+  display: inline-block; /* wraps as one piece when it fits on a line */
+  max-width: 100%;
+  margin-right: 0.4em;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

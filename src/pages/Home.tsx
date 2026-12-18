@@ -54,7 +54,15 @@ function Hero() {
           <div className="hero__main">
             <p className="hero__kicker label">{profile.statusLine}</p>
             <h1 className="hero__name">{profile.name}</h1>
-            <p className="hero__meta label">{profile.title}</p>
+            {/* Each " | " part wraps as a unit, so the degree and the school each stay together. */}
+            <p className="hero__meta label">
+              {profile.title.split(' | ').map((part, i, parts) => (
+                <span key={part} className="hero__meta-part">
+                  {part}
+                  {i < parts.length - 1 && ' |'}
+                </span>
+              ))}
+            </p>
             <div className="hero__actions">
               <Link to="/projects" className="btn btn--primary">
                 View projects -&gt;

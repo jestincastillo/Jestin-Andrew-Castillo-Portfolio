@@ -27,6 +27,8 @@ const neurotech = {
   hoverImage: { src: 'neurotech/cad-arm-full-v2.png', caption: 'Full Prosthetic Arm Assembly on Its Base' },
   // Dimmed behind the whole page: CAD of the open hand on the forearm.
   pageBackground: { src: 'neurotech/cad-hand-open-wide.png', focus: '60% 50%' },
+  pageBackgroundBlur: false, // sharp, so the CAD detail shows
+  pageBackgroundTopFade: '10%', // a short top fade, so the fingertips show
 
   /*
   highlights: [

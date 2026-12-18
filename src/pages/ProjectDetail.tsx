@@ -138,7 +138,12 @@ function Dossier({ project }: { project: Project }) {
 
   return (
     <article className="band dossier">
-      {project.pageBackground && <PageBackground image={project.pageBackground} fit={project.pageBackgroundFit} />}
+      {project.pageBackground && <PageBackground
+          image={project.pageBackground}
+          fit={project.pageBackgroundFit}
+          blur={project.pageBackgroundBlur}
+          topFade={project.pageBackgroundTopFade}
+        />}
       <div className="shell">
         <div className="dossier__crumbs label">
           <Link to={isIndustry ? '/experience' : isLeadership ? '/experience' : '/projects'} className="label-link">

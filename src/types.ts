@@ -143,6 +143,10 @@ export interface Project {
    * height, top to bottom, trimming only the sides.
    */
   pageBackgroundFit?: 'cover' | 'height'
+  /** Set false to show the page background sharp instead of softly blurred. */
+  pageBackgroundBlur?: boolean
+  /** How far down the screen the page background's top fade reaches (default '30%'); shorter shows more of the picture's top. */
+  pageBackgroundTopFade?: string
   /** Optional "Key outcomes" callout shown above the sections. */
   highlights?: string[]
   /** Optional software/tools list shown in the project header. */

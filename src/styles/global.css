@@ -251,9 +251,14 @@ section[id] {
   font-weight: 700;
 }
 
+/* The title and its underline, stacked; the underline spans the title. */
+.sechead__titlewrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .sechead__rule {
-  flex: 1 1 80px;
-  align-self: center;
   height: 3px;
 }
 
@@ -261,16 +266,17 @@ section[id] {
   color: var(--text-2);
 }
 
-/* A subpage heading with a hairline to the edge, like the home section headers. */
+/* A subpage heading underlined like the home section headers; the underline
+   spans the title. */
 .drawn-head {
   display: flex;
-  align-items: baseline;
-  gap: 20px;
+  flex-direction: column;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .drawn-head .draw__rule {
-  flex: 1 1 60px;
-  align-self: center;
   height: 3px;
 }
 

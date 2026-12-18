@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { useInView } from '../lib/useInView'
 
 /**
- * A subpage heading with a hairline running to the edge. When it scrolls into
- * view, the line draws itself from left to right and the content after the
+ * A subpage heading with an underline. When it scrolls into view, the underline
+ * draws itself from left to right under the title and the content after the
  * heading rises in (the same entrance as the home page section headers).
  */
 export default function DrawnHead({ children, className = '' }: { children: ReactNode; className?: string }) {

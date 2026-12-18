@@ -37,7 +37,6 @@ const bajaLeadership = {
   metrics: [
     { label: 'Drivers fitted', value: '3' },
     { label: 'Endurance race', value: '4 hr' },
-    { label: 'Brake pedal design load', value: '2000 N' },
   ],
   coverFill: true, // home page picture runs the full height of the row
   cover: { src: 'baja/lbr-checkered-flag.jpg', caption: 'Car 185 under the checkered flag', focus: '60% 50%' },

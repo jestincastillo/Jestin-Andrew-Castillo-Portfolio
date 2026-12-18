@@ -5,10 +5,10 @@ import { useLocation } from 'react-router-dom'
  * Car 185 (the 2025-2026 Longhorn Baja Racing car) driving along the bottom of
  * the window. Like the reading-progress line under the nav bar, it is at the left
  * edge at the top of the page and reaches the right edge at the bottom. When the
- * scroll direction reverses, the car turns around (a paper-flip turn) while it
- * drives the other way: the turn is spread over about one car length of travel,
- * and finishes on its own if scrolling stops part-way. The wheels roll by the
- * distance travelled. Decorative only: hidden from screen
+ * scroll direction reverses, even slightly, the car plays a full turnaround (a
+ * paper-flip turn) while it keeps driving with the scroll. A turn always runs to
+ * the end; if the direction has changed again by then, it turns back. The wheels
+ * roll by the distance travelled. Decorative only: hidden from screen
  * readers, never catches clicks, and hidden for people who prefer reduced motion.
  */
 export default function ScrollCar() {
@@ -24,15 +24,21 @@ export default function ScrollCar() {
     let frame = 0
     let lastX: number | null = null
     let angle = 0 // wheel rotation
-    let turn = 0 // 0 = facing right, 180 = facing left
-    let target = 0
-    let idle = 0
-    const setTurn = (deg: number, animate: boolean) => {
-      turn = deg
-      flip.style.transition = animate ? 'transform 300ms ease-out' : 'none'
-      flip.style.transform = `rotateY(${deg}deg)`
+    let facing = 0 // 0 = facing right, 180 = facing left
+    let heading = 0 // the way the car is currently driving
+    let turning = 0 // timer while a turn is playing
+    const TURN_MS = 500
+    const startTurn = () => {
+      facing = heading
+      flip.style.transition = `transform ${TURN_MS}ms cubic-bezier(0.45, 0, 0.25, 1)`
+      flip.style.transform = `rotateY(${facing}deg)`
+      turning = window.setTimeout(() => {
+        turning = 0
+        if (heading !== facing) startTurn() // the direction changed again mid-turn
+      }, TURN_MS)
     }
-    setTurn(0, false) // each page starts facing forward
+    flip.style.transition = 'none'
+    flip.style.transform = 'rotateY(0deg)' // each page starts facing forward
 
     const update = () => {
       frame = 0
@@ -46,17 +52,8 @@ export default function ScrollCar() {
       if (dx === 0) return
       angle += (Math.abs(dx) / (car.offsetWidth * 0.236)) * (180 / Math.PI)
       for (const w of wheels) w.style.transform = `rotate(${angle}deg)`
-      // Turn toward the direction of travel, 180 degrees per car length driven.
-      target = dx > 0 ? 0 : 180
-      if (turn !== target) {
-        const step = (Math.abs(dx) / car.offsetWidth) * 180
-        setTurn(target > turn ? Math.min(target, turn + step) : Math.max(target, turn - step), false)
-      }
-      // Stopped part-way through a turn: finish it.
-      window.clearTimeout(idle)
-      idle = window.setTimeout(() => {
-        if (turn !== target) setTurn(target, true)
-      }, 200)
+      heading = dx > 0 ? 0 : 180
+      if (!turning && heading !== facing) startTurn()
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -68,7 +65,7 @@ export default function ScrollCar() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (frame) cancelAnimationFrame(frame)
-      window.clearTimeout(idle)
+      window.clearTimeout(turning)
     }
   }, [pathname])
 

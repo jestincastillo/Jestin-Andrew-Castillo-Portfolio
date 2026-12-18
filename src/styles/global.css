@@ -1756,6 +1756,23 @@ section[id] {
   margin: 32px 0 0;
 }
 
+/* A link to another project page ("Full brake pedal case study ->"), drawn as the
+   same outlined button as the home cards' View case study. */
+.case-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--text);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.case-btn:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
 .dsub .dsec__title {
   font-size: 1.25rem;
   color: var(--text);

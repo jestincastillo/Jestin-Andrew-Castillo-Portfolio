@@ -302,7 +302,7 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
       )}
       {linked && section.link && (
         <p className="dsec__link">
-          <Link to={projectPath(linked)} className="label-link">
+          <Link to={projectPath(linked)} className="label-link case-btn">
             {section.link.label} -&gt;
           </Link>
         </p>

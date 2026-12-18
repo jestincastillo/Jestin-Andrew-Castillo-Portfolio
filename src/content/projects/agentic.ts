@@ -11,6 +11,7 @@ const agentic = {
   category: 'industry', // shows under "Industry Experience" in the navbar instead of "Projects"
   org: 'Agentic Innovations',
   title: 'AI-Powered Supply Chain Tracker',
+  hideScrollCar: true, // no Baja car along the bottom of this page
   summary: 'An autonomous all-in-one platform for engineering teams to track purchased parts, component dependencies, workflow patterns, and potential impacts to an assembly.',
   brief: "An AI platform that tracks a team's parts and dependencies, which cut our Baja budget by 10.2%.",
   role: 'Applied AI Engineering Intern',

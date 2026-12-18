@@ -61,6 +61,6 @@ export const profile = {
     { group: 'Analysis', items: ['FEA (SolidWorks Simulation)', 'Hand Calculations', 'Python', 'MATLAB'] },
     { group: 'Fabrication', items: ['3D printing (FDM)', 'Manual Milling', 'Prototyping'] },
     { group: 'Certifications', items: ['Python Programming', 'EKG Technician', 'Clinical Medical Assistant']},
-    { group: 'Other', items: ['Technical writing', 'Design Reviews', 'Team Leadership', 'Team Collaboration'] },
+    { group: 'Other', items: ['Team Leadership', 'Team Collaboration', 'Technical writing', 'Design Reviews'] },
   ],
 }

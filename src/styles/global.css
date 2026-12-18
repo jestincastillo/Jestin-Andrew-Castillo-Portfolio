@@ -2151,8 +2151,6 @@ section[id] {
 .scar__tread { fill: none; stroke: var(--car-tread); }
 .scar__rim { fill: var(--car-rim); stroke: var(--car-steel); }
 .scar__hub { fill: var(--car-steel); }
-.scar__brake { fill: var(--car-brake-off); transition: fill 80ms; }
-.scar__brake.is-on { fill: var(--car-brake-on); }
 
 @media (max-width: 720px) {
   .scar__car {

@@ -23,9 +23,7 @@ const FRONT = (175 - 18) / 178
  * paper-flip turn) while it keeps driving with the scroll. A turn always runs to
  * the end; if the direction has changed again by then, it turns back. The wheels
  * roll by the distance travelled, and the car rides up and over a strip of
- * rugged dirt along the bottom, tilting with the ground under each wheel. The
- * brake light on the rear roll hoop comes on while the car slows down and goes
- * off when it speeds up again or comes to a full stop.
+ * rugged dirt along the bottom, tilting with the ground under each wheel.
  * Decorative only: hidden from screen
  * readers, never catches clicks, and hidden for people who prefer reduced motion.
  */
@@ -62,11 +60,6 @@ export default function ScrollCar() {
     const flip = flipRef.current
     if (!car || !flip) return
     const wheels = Array.from(car.querySelectorAll<SVGGElement>('.scar__wheel'))
-    const brake = car.querySelector<SVGRectElement>('.scar__brake')
-    let speed = 0 // smoothed px per ms
-    let lastT = performance.now()
-    let stopped = 0 // timer: no movement for a moment means a full stop
-    const setBrake = (on: boolean) => brake?.classList.toggle('is-on', on)
     let frame = 0
     let lastX: number | null = null
     let lastY = Math.max(0, window.scrollY)
@@ -103,23 +96,9 @@ export default function ScrollCar() {
       // Roll the wheels: distance / tire radius (the tire is ~23.6% of the car's width).
       const dx = lastX === null ? 0 : x - lastX
       lastX = x
-      const now = performance.now()
-      const dt = Math.max(1, now - lastT)
-      lastT = now
       if (dx !== 0) {
         angle += (Math.abs(dx) / (car.offsetWidth * 0.236)) * (180 / Math.PI)
         for (const w of wheels) w.style.transform = `rotate(${angle}deg)`
-        // Brake light: on while slowing down, off while speeding up.
-        const next = speed * 0.5 + (Math.abs(dx) / dt) * 0.5
-        if (next < speed * 0.85) setBrake(true)
-        else if (next > speed * 1.1) setBrake(false)
-        speed = next
-        // ...and off once the car has come to a full stop.
-        window.clearTimeout(stopped)
-        stopped = window.setTimeout(() => {
-          speed = 0
-          setBrake(false)
-        }, 150)
       }
       // Face the way the reader is scrolling. Go by the scroll itself, not the
       // car's position: the page can grow as images load, which nudges the car
@@ -142,8 +121,6 @@ export default function ScrollCar() {
       window.removeEventListener('resize', onScroll)
       if (frame) cancelAnimationFrame(frame)
       window.clearTimeout(turning)
-      window.clearTimeout(stopped)
-      setBrake(false)
     }
   }, [pathname, hidden])
 
@@ -159,7 +136,6 @@ export default function ScrollCar() {
         <div ref={flipRef} className="scar__flip">
           <svg viewBox="18 0 178 115" focusable="false">
             <path className="scar__tube" d="M77 10 L50 49 L50 64" strokeWidth="2.5" strokeLinejoin="round" />
-            <rect className="scar__brake" x="66" y="-0.5" width="16" height="9" rx="2" />
             <path className="scar__panel" d="M60 17 L78.4 15 L86.5 50 L57 51 Z" />
             <text className="scar__number" x="60" y="39">
               185

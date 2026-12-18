@@ -62,6 +62,7 @@ export default function ScrollCar() {
     const wheels = Array.from(car.querySelectorAll<SVGGElement>('.scar__wheel'))
     let frame = 0
     let lastX: number | null = null
+    let lastY = Math.max(0, window.scrollY)
     let angle = 0 // wheel rotation
     let facing = 0 // 0 = facing right, 180 = facing left
     let heading = 0 // the way the car is currently driving
@@ -95,10 +96,18 @@ export default function ScrollCar() {
       // Roll the wheels: distance / tire radius (the tire is ~23.6% of the car's width).
       const dx = lastX === null ? 0 : x - lastX
       lastX = x
-      if (dx === 0) return
-      angle += (Math.abs(dx) / (car.offsetWidth * 0.236)) * (180 / Math.PI)
-      for (const w of wheels) w.style.transform = `rotate(${angle}deg)`
-      heading = dx > 0 ? 0 : 180
+      if (dx !== 0) {
+        angle += (Math.abs(dx) / (car.offsetWidth * 0.236)) * (180 / Math.PI)
+        for (const w of wheels) w.style.transform = `rotate(${angle}deg)`
+      }
+      // Face the way the reader is scrolling. Go by the scroll itself, not the
+      // car's position: the page can grow as images load, which nudges the car
+      // back while the reader is still scrolling down. Ignore tiny jitters too.
+      const y = Math.max(0, window.scrollY)
+      const dy = y - lastY
+      if (Math.abs(dy) < 4) return
+      lastY = y
+      heading = dy > 0 ? 0 : 180
       if (!turning && heading !== facing) startTurn()
     }
     const onScroll = () => {

@@ -1633,11 +1633,14 @@ section[id] {
   letter-spacing: 0.04em;
   color: var(--text-2);
   cursor: pointer;
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
+/* Hover: a light blue highlight, like the buttons and cards. */
 .spec__toc button:hover {
-  color: var(--text);
+  color: var(--heading);
+  border-left-color: var(--accent);
+  background: var(--accent-wash);
 }
 
 .spec__toc button.is-active {
@@ -1788,13 +1791,28 @@ section[id] {
   border-top: 1px solid var(--line);
 }
 
+/* Previous / Next: outlined buttons like View case study, filling blue on hover. */
 .pager__cell {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  justify-self: start;
+  padding: 14px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.pager__cell:hover {
+  background: var(--accent);
+}
+
+.pager__cell:hover .label {
+  color: var(--accent-ink);
 }
 
 .pager__cell--next {
+  justify-self: end;
   align-items: flex-end;
   text-align: right;
 }
@@ -1807,7 +1825,7 @@ section[id] {
 }
 
 .pager__cell:hover .pager__name {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 @media (max-width: 960px) {
@@ -1846,6 +1864,7 @@ section[id] {
   }
 
   .pager__cell--next {
+    justify-self: start;
     align-items: flex-start;
     text-align: left;
   }

@@ -34,6 +34,7 @@
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
   --accent-ink: #ffffff;
+  --accent-wash: rgba(59, 130, 246, 0.14); /* a faint blue highlight behind hovered items (Contents list) */
 
   --overlay: rgba(6, 11, 25, 0.96);
   --nav-bg: #0c1633; /* top banner: lifted so it stands out from the page */

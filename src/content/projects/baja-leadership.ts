@@ -204,7 +204,7 @@ const bajaLeadership = {
       images: [
         { src: 'baja/2027-ergonomics-assembly.png', caption: '2026-2027 Ergonomics Assembly' },
       ],
-      columns: 2,
+      columns: 1,
       centered: true,
     },
 

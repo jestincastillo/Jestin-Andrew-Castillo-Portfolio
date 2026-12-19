@@ -92,7 +92,6 @@ const baja = {
       images: [
         { src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 2000 N Load Case, Applied Near The Top' },
         { src: 'baja/fea-total-deformation.jpg', caption: 'Total Deformation Simulation, 2000 N Load Case, Applied Near The Top' },
-        { src: 'baja/2026-brake-pedal-arm-fos-fea.png', caption: 'Brake Pedal Arm Factor of Safety, 2000 N Load Case (Minimum 0.79)' },
       ],
       columns: 1,
       centered: true

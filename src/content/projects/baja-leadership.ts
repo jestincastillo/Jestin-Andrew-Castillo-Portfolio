@@ -25,8 +25,9 @@ const bajaLeadership = {
   category: 'leadership',
   layout: 'sections',
   org: 'Longhorn Baja Racing',
-  title: 'Co-Founder | Ergonomics Lead Engineer',
-  role: 'Co-Founder | Ergonomics Lead Engineer',
+  // \u00a0 keeps each '|' with the word before it, so a wrapped title never starts a line with '|'.
+  title: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
+  role: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   summary:
     "As Co-Founder and Ergonomics Lead Engineer of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting every driver into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and collaborating with each subteam on driver packaging and control system integration ahead of the 4-hour endurance race.",
   brief: "I fit all 3 of our drivers into one cockpit and lead the seat, steering wheel, and pedal designs.",

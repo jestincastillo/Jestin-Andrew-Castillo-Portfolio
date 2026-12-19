@@ -20,7 +20,7 @@ const baja = {
   summary:
     "I designed an easily adjustable brake pedal assembly, capable of fitting both of our drivers during the Baja SAE 4-hour endurance race.",
   brief: "An adjustable brake pedal I designed for our two drivers, analyzed for 2000 N loads.",
-  role: 'Co-Founder | Ergonomics Lead Engineer',
+  role: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   timeline: '2025 - 2026',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],

@@ -22,7 +22,7 @@ const steeringWheel = {
   summary: 'I am designing a 3D-printed steering wheel for our 3 drivers to use in the Baja SAE 4-hour endurance race.',
   brief: "A 3D-printed, yoke-style steering wheel on a quick-release hub, shaped by all 3 of our drivers.",
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
-  role: 'Co-Founder | Ergonomics Lead Engineer',
+  role: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   timeline: '2026 - Present',
   team: 'Ergonomics',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],

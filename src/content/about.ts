@@ -76,7 +76,7 @@ export const about = {
         'Coordinated 7 interdisciplinary sub-teams and grew membership 106% in just 2 weeks',
         "Owning the car's ergonomics: driver comfort, safety, and control systems for a 4-hour endurance race on rugged terrain",
         'Leading the design of the steering wheel, body panels, and brake and throttle pedals',
-        "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
+        "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at my internship at Agentic Innovations",
       ],
     },
     {

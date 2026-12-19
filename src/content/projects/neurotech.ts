@@ -192,7 +192,7 @@ const neurotech = {
           imageRows: [
             {
               images: [
-                { src: 'neurotech/prototype-hand-knuckle-closeup-1.jpg', caption: 'Finger Joints at the Palm, Close-Up' },
+                { src: 'neurotech/prototype-hand-knuckle-closeup-1.jpg', caption: 'V3 (Black) Finger Curled by Pulling the Tendon String' },
                 { src: 'neurotech/prototype-hand-knuckle-closeup-2.jpg', caption: 'Curled Finger at the Palm, Close-Up' },
               ],
               columns: 2,

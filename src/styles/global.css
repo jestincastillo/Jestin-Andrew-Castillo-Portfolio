@@ -724,7 +724,7 @@ section[id] {
   justify-content: center;
   min-height: 240px;
   border-style: dashed;
-  background: transparent;
+  background: var(--more-fill);
   color: var(--text-3);
 }
 

@@ -86,8 +86,9 @@ export const about = {
       // Opens the prosthetic arm project page (neurotech.ts), where these bullets appear as Role & Responsibilities.
       projectId: 'longhorn-neurotech',
       cardSummary: "I lead the mechanical subteam and integrate every member's parts into one working arm.",
-      cardImage: { src: 'neurotech/finger-1-vs-2.jpg', caption: 'Version 1 (Blue) vs. Version 2 (White) Finger' },
-      cardHoverImage: { src: 'neurotech/test-finger-2-curled.jpg', caption: 'Version 2 Finger Curled by Pulling the Tendon String' },
+      cardImage: { src: 'neurotech/prototype-hand-fingers.jpg', caption: 'Four Printed Fingers Mounted to the Palm' },
+      // Hover picture: the same CAD hand used behind the home page Skills section.
+      cardHoverImage: { src: 'neurotech/cad-hand-open-page.png', caption: 'Open Hand CAD Model', focus: '50% 15%' },
       points: [
         'Leading the mechanical subteam designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
         "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",

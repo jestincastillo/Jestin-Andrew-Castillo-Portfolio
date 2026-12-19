@@ -191,6 +191,28 @@ const neurotech = {
           ],
           centered: true,
         },
+        {
+          title: 'Hand & Arm Assembly',
+          imageRows: [
+            {
+              images: [
+                { src: 'neurotech/prototype-hand-fingers.jpg', caption: 'Four Printed Fingers Mounted to the Palm' },
+                { src: 'neurotech/prototype-hand-knuckle-closeup-1.jpg', caption: 'Finger Joints at the Palm, Close-Up' },
+                { src: 'neurotech/prototype-hand-knuckle-closeup-2.jpg', caption: 'Curled Finger at the Palm, Close-Up' },
+              ],
+              columns: 3,
+            },
+            {
+              images: [
+                { src: 'neurotech/prototype-arm-hand-open.jpg', caption: 'Printed Hand and Forearm on the Base, Hand Open' },
+                { src: 'neurotech/prototype-arm-hand-closed.jpg', caption: 'Printed Hand and Forearm on the Base, Hand Closed' },
+                { src: 'neurotech/prototype-arm-hand-closed-back.jpg', caption: 'Hand Closed, Back View' },
+              ],
+              columns: 3,
+            },
+          ],
+          centered: true,
+        },
       ],
     },
     {

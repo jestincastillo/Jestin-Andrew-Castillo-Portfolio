@@ -76,7 +76,6 @@ export const about = {
         'Coordinated 7 interdisciplinary sub-teams and grew membership 106% in just 2 weeks',
         "Owning the car's ergonomics: driver comfort, safety, and control systems for a 4-hour endurance race on rugged terrain",
         'Leading the design of the custom seat, steering wheel, body panels, and brake and throttle pedals',
-        'Fitting every driver so each can reach full pedal travel and full steering lock without touching the roll cage',
         'Designed an adjustable brake pedal that gives each of our two 2025-2026 drivers their own braking stiffness and pedal travel',
         "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
       ],

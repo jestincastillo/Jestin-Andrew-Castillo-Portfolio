@@ -29,7 +29,6 @@ const baja = {
   metrics: [
     { label: 'Design load', value: '2000 N' },
     { label: 'Drivers fitted', value: '2' },
-    { label: 'Minimum factor of safety', value: '0.79' },
   ],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
   hoverImage: { src: 'baja/cad-assembly2.jpg', caption: 'Brake Pedal in Full Vehicle Assembly' },

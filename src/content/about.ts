@@ -77,6 +77,9 @@ export const about = {
         'Fitting every driver so each can reach full pedal travel and full steering lock without touching the roll cage',
         'Designed an adjustable brake pedal that gives each of our two 2025-2026 drivers their own braking stiffness and pedal travel',
         "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
+        'Directed administrative operations for a 130+ member engineering organization across 3 main teams',
+        'Coordinated 7 interdisciplinary sub-teams and grew membership 106% in just 2 weeks',
+        'Finished the 4-hour endurance race without major component failure and moved up from 69th to place at 67th as a first-year team',
       ],
     },
     {

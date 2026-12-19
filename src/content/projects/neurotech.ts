@@ -185,9 +185,19 @@ const neurotech = {
           images: [
             { src: 'neurotech/test-finger-uncurled.jpg', caption: 'Printed Tendon-Driven Finger on Palm Frame, Extended' },
             { src: 'neurotech/test-finger-curled.jpg', caption: 'Printed Finger Curled by Pulling the Tendon String' },
-            { src: 'neurotech/test-finger-2-uncurled.jpg', caption: 'Version 2 Finger (White) Beside Version 1 (Blue) on Palm Frame, Extended' },
-            { src: 'neurotech/test-finger-2-curled.jpg', caption: 'Version 2 Finger Curled by Pulling the Tendon String' },
-            { src: 'neurotech/finger-1-vs-2.jpg', caption: 'Version 1 (Blue) vs. Version 2 (White) Finger, Back View\nVersion 2 Has Mechanical Stoppers and Appears More Human-Like' },
+            { src: 'neurotech/test-finger-2-uncurled.jpg', caption: 'V2 Finger (White) Beside V1 (Blue) on Palm Frame, Extended' },
+            { src: 'neurotech/test-finger-2-curled.jpg', caption: 'V2 Finger Curled by Pulling the Tendon String' },
+            { src: 'neurotech/finger-1-vs-2.jpg', caption: 'V1 (Blue) vs. V2 (White) Finger, Back View\nV2 Has Mechanical Stoppers and Appears More Human-Like' },
+          ],
+          imageRows: [
+            {
+              images: [
+                { src: 'neurotech/prototype-hand-knuckle-closeup-1.jpg', caption: 'Finger Joints at the Palm, Close-Up' },
+                { src: 'neurotech/prototype-hand-knuckle-closeup-2.jpg', caption: 'Curled Finger at the Palm, Close-Up' },
+              ],
+              columns: 2,
+            },
+            { images: [{ src: 'neurotech/prototype-hand-fingers.jpg', caption: 'Four Printed Fingers Mounted to the Palm' }], columns: 1 },
           ],
           centered: true,
         },
@@ -196,19 +206,12 @@ const neurotech = {
           imageRows: [
             {
               images: [
-                { src: 'neurotech/prototype-hand-fingers.jpg', caption: 'Four Printed Fingers Mounted to the Palm' },
-                { src: 'neurotech/prototype-hand-knuckle-closeup-1.jpg', caption: 'Finger Joints at the Palm, Close-Up' },
-                { src: 'neurotech/prototype-hand-knuckle-closeup-2.jpg', caption: 'Curled Finger at the Palm, Close-Up' },
-              ],
-              columns: 3,
-            },
-            {
-              images: [
                 { src: 'neurotech/prototype-arm-hand-open.jpg', caption: 'Printed Hand and Forearm on the Base, Hand Open' },
                 { src: 'neurotech/prototype-arm-hand-closed.jpg', caption: 'Printed Hand and Forearm on the Base, Hand Closed' },
                 { src: 'neurotech/prototype-arm-hand-closed-back.jpg', caption: 'Hand Closed, Back View' },
               ],
               columns: 3,
+              tall: true, // tall, narrow boxes so the portrait photos show larger
             },
           ],
           centered: true,

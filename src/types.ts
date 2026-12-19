@@ -60,7 +60,8 @@ export interface ProjectSection {
   /** 'small' shows this section's pictures at a small size (e.g. reference diagrams). */
   imageSize?: 'small'
   /** Picture rows shown one after another, each with its own column count (use instead of `images`). */
-  imageRows?: { images: ProjectImage[]; columns?: 1 | 2 | 3 }[]
+  /** tall: true gives the row's picture boxes a tall, narrow shape, so portrait photos fill them and show larger. */
+  imageRows?: { images: ProjectImage[]; columns?: 1 | 2 | 3; tall?: boolean }[]
   /** Show the subsections next to each other in columns (e.g. throttle on the left, brake on the right). */
   sideBySide?: boolean
   /**

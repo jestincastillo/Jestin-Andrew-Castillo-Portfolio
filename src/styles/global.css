@@ -1454,6 +1454,11 @@ section[id] {
   text-align: center;
 }
 
+/* Portrait photos: tall, narrow boxes so the photo fills the box instead of sitting small in a wide one. */
+.gallery--tall .frame--contain {
+  aspect-ratio: 9 / 16;
+}
+
 /* Reference diagrams: shown small, still clickable to enlarge. */
 .gallery--small {
   max-width: 420px;

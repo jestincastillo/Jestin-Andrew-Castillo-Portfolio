@@ -55,6 +55,17 @@ const bajaLeadership = {
       ],
     },
 
+    // Former Vice-Captain role (shown right after the Leadership Overview).
+    {
+      title: 'Ex-Vice-Captain',
+      paragraphs: ['February 2026 - September 2026'],
+      bullets: [
+        'Directed administrative operations for a 130+ member engineering organization across 3 main teams',
+        'Coordinated 7 interdisciplinary sub-teams and grew membership 106% in just 2 weeks',
+        'Finished the 4-hour endurance race without major component failure and moved up from 69th to place at 67th as a first-year team',
+      ],
+    },
+
     // ── 2025–2026 SEASON: Car 185, raced at Baja SAE Ohio 2026 ──────────────
     {
       group: SEASON_2026,

@@ -114,7 +114,6 @@ const baja = {
     {
       title: 'Lessons Learned',
       bullets: [
-        'The pedal arm was the weakest link, and needed a major redesign to reach a factor of safety of at least 1.5 (team standard) and become more manufacturable.',
         'Many experienced teams and machinists advised me to purchase an off-the-shelf brake pedal for our first competition instead.',
         'It is difficult for a first-year team to understand all of the impacts placed onto the brake pedal by both the driver and the vehicle due to the rugged terrain. Thus, more experienced teams suggested we analyze the effects of the 4-hour endurance race on a proven assembly before we use my designs.',
         'The next design cycle lightens the pedal arm, reduces its contours, and replaces the pneumatics with coil springs. For 2026-2027, the pedal box moves to waterjet-cut, welded steel sheet metal so we can build it in-house.',

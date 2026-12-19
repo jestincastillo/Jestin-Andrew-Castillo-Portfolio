@@ -71,15 +71,15 @@ export const about = {
       // Links to the dedicated Baja leadership page (baja-leadership.ts), where these bullets appear as the Leadership Overview.
       projectId: 'baja-leadership',
       points: [
+        'Finished the 4-hour endurance race without major component failure and moved up to 67th place from 69th out of 100+ universities as a first-year team',
+        'Directed administrative operations for a 130+ member engineering organization across 3 main teams',
         'Collaborating with each subteam to ensure proper driver packaging and control system integration (brakes and steering wheel)',
         "Owning the car's ergonomics: driver comfort, safety, and control systems for a 4-hour endurance race on rugged terrain",
         'Leading the design of the custom seat, steering wheel, body panels, and brake and throttle pedals',
         'Fitting every driver so each can reach full pedal travel and full steering lock without touching the roll cage',
         'Designed an adjustable brake pedal that gives each of our two 2025-2026 drivers their own braking stiffness and pedal travel',
         "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at Agentic Innovations",
-        'Directed administrative operations for a 130+ member engineering organization across 3 main teams',
         'Coordinated 7 interdisciplinary sub-teams and grew membership 106% in just 2 weeks',
-        'Finished the 4-hour endurance race without major component failure and moved up from 69th to place at 67th as a first-year team',
       ],
     },
     {

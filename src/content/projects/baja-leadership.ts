@@ -255,7 +255,7 @@ const bajaLeadership = {
           ],
         },
         {
-          title: 'Fatigue Over a 4-Hour Endurance Race',
+          title: 'Driver Fatigue Over a 4-Hour Endurance Race',
           paragraphs: [
             'Our drivers chose the wheel’s angle and travel: the steering team added a U-joint to the column so the wheel tilts 30° inward, and set the steering lock to 120° each way (0.67 turns lock to lock), both at the drivers’ request. 3D printing lets us shape the grip to fit each driver’s hands, and the larger diameter lowers the force needed to turn over a long, rough race.',
           ],

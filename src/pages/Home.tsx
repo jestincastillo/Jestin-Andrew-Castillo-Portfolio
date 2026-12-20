@@ -1,6 +1,7 @@
 import { Fragment, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Card, { Cards, MoreCard } from '../components/Card'
+import CopyEmail from '../components/CopyEmail'
 import ProfilePhoto from '../components/ProfilePhoto'
 import ResumeButton, { useResume } from '../components/ResumeButton'
 import SectionHead from '../components/SectionHead'
@@ -215,8 +216,9 @@ function Contact() {
   const resume = useResume()
   const background = about.contactBackground
 
-  const rows: { label: string; value: string; href?: string; external?: boolean; download?: string }[] = [
-    { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  // Email copies to the clipboard instead of opening a mail app (copy: true).
+  const rows: { label: string; value: string; href?: string; external?: boolean; download?: string; copy?: boolean }[] = [
+    { label: 'Email', value: profile.email, copy: true },
     ...(profile.phone ? [{ label: 'Phone', value: profile.phone, href: `tel:+${profile.phone.replace(/\D/g, '')}` }] : []),
     { label: 'LinkedIn', value: prettyUrl(profile.linkedin), href: profile.linkedin, external: true },
     ...(resume.available ? [{ label: 'Resume', value: 'Download [PDF]', href: resume.url, download: resume.fileName }] : []),
@@ -237,7 +239,11 @@ function Contact() {
             <div key={row.label} className="rows__row slide-in" {...slideOrder(i)}>
               <dt className="label">{row.label}</dt>
               <dd>
-                {row.href ? (
+                {row.copy ? (
+                  <CopyEmail email={row.value} className="rows__link">
+                    {withBreakPoints(row.value)}
+                  </CopyEmail>
+                ) : row.href ? (
                   <a
                     href={row.href}
                     className="rows__link"

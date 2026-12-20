@@ -1,4 +1,5 @@
 import { profile } from '../content/profile'
+import CopyEmail from './CopyEmail'
 
 export default function Footer() {
   return (
@@ -8,9 +9,9 @@ export default function Footer() {
           © {new Date().getFullYear()} {profile.name}
         </p>
         <div className="footer__links">
-          <a href={`mailto:${profile.email}`} className="label-link">
+          <CopyEmail email={profile.email} className="label-link">
             Email
-          </a>
+          </CopyEmail>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className="label-link">
             LinkedIn ↗
           </a>

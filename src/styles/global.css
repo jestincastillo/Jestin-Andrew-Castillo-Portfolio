@@ -789,6 +789,44 @@ section[id] {
   transition: color var(--dur) var(--ease);
 }
 
+/* Email: a button that copies the address (no mailto: link), styled like the links around it. */
+.copy-email {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.copy-email.label-link {
+  font-family: var(--font-label);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--text-2);
+}
+
+.copy-email:hover,
+.copy-email.label-link:hover {
+  color: var(--accent);
+}
+
+.copy-email__note {
+  margin-left: 10px;
+  font-size: 0.85em;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.copy-email__note.is-shown {
+  opacity: 1;
+}
+
 .rows__link:hover {
   color: var(--accent);
 }

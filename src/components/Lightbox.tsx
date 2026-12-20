@@ -11,7 +11,7 @@ interface LightboxProps {
   onChange: (index: number) => void
 }
 
-/** Full-screen image viewer. Esc closes; arrow keys move between images. */
+/** Full-screen image viewer. Esc, the X, or a click outside the picture closes it; arrow keys move between images. */
 export default function Lightbox({ images, index, onClose, onChange }: LightboxProps) {
   const image = images[index]
   const many = images.length > 1
@@ -57,7 +57,17 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
         </button>
       )}
 
-      <figure className="lightbox__figure" onClick={(e) => e.stopPropagation()}>
+      {/* The figure is as wide as the screen allows, so a narrow picture leaves empty space
+          beside it. A click there closes the viewer, like a click anywhere else outside the
+          picture; only the picture, its zoom buttons, and the caption keep it open. */}
+      <figure
+        className="lightbox__figure"
+        onClick={(e) => {
+          e.stopPropagation()
+          const keepOpen = (e.target as HTMLElement).closest('.zoom__box, .zoom__controls button, .zoom__level, .lightbox__frame, figcaption')
+          if (!keepOpen) onClose()
+        }}
+      >
         <ZoomableImage key={image.src} image={image} />
         {(image.caption || many) && (
           <figcaption>

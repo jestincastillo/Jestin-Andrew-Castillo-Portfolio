@@ -50,7 +50,7 @@ export default function Card({ dates, org, title, role, status, summary, image, 
         {role && <p className="card__role">{role}</p>}
         <p className="card__summary">{summary}</p>
         <span className="card__cta label" aria-hidden="true">
-          View case study <span className="card__arrow">-&gt;</span>
+          See more <span className="card__arrow">-&gt;</span>
         </span>
       </div>
     </article>

@@ -687,7 +687,7 @@ section[id] {
   line-height: 1.6;
 }
 
-/* "View case study": drawn as a button so it reads as a link to another page.
+/* "See more": drawn as a button so it reads as a link to another page.
    It fills in when the card is hovered (the whole card is the link). */
 .card__cta {
   display: inline-flex;
@@ -1070,7 +1070,7 @@ section[id] {
 
 .nav__resume {
   margin-left: 8px;
-  border: 1px solid var(--accent); /* the same blue outline as the cards' View case study button */
+  border: 1px solid var(--accent); /* the same blue outline as the cards' See more button */
   color: var(--text);
 }
 
@@ -1990,7 +1990,7 @@ section[id] {
 }
 
 /* A link to another project page ("Full brake pedal case study ->"), drawn as the
-   same outlined button as the home cards' View case study. */
+   same outlined button as the home cards' See more. */
 .case-btn {
   display: inline-flex;
   align-items: center;
@@ -2021,7 +2021,7 @@ section[id] {
   border-top: 1px solid var(--line);
 }
 
-/* Previous / Next: outlined buttons like View case study, filling blue on hover. */
+/* Previous / Next: outlined buttons like See more, filling blue on hover. */
 .pager__cell {
   display: flex;
   flex-direction: column;

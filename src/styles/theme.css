@@ -69,7 +69,7 @@
   --dur: 200ms;
   --lightbox-in: 320ms; /* image viewer fade-in when a picture is opened */
   --lightbox-out: 260ms; /* image viewer fade-out when it closes (CLOSE_MS in Lightbox.tsx) */
-  --zoom-dur: 267ms; /* zooming inside the viewer: 75% of the old speed (200ms / 0.75) */
+  --zoom-dur: 400ms; /* zooming inside the viewer: 50% of the original speed (200ms / 0.5) */
 
   /* Layout */
   --max: 1240px;

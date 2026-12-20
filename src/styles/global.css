@@ -818,7 +818,7 @@ section[id] {
 .copy-email__note {
   margin-left: 10px;
   font-size: 0.85em;
-  color: var(--accent);
+  color: var(--heading); /* the light blue of the section titles */
   opacity: 0;
   transition: opacity var(--dur) var(--ease);
 }

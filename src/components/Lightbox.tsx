@@ -1,8 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { ProjectImage } from '../types'
 import Icon from './Icon'
 import ZoomableImage from './ZoomableImage'
+
+/** Matches the fade-out length of .lightbox--closing in global.css. */
+const CLOSE_MS = 260
 
 interface LightboxProps {
   images: ProjectImage[]
@@ -18,9 +21,20 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
   const prev = () => onChange((index - 1 + images.length) % images.length)
   const next = () => onChange((index + 1) % images.length)
 
+  // Closing fades the viewer out first (see .lightbox--closing), then unmounts it.
+  const [closing, setClosing] = useState(false)
+  const closeTimer = useRef<number>()
+  const close = () => {
+    if (closing) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return onClose()
+    setClosing(true)
+    closeTimer.current = window.setTimeout(onClose, CLOSE_MS)
+  }
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') close()
       if (many && e.key === 'ArrowLeft') prev()
       if (many && e.key === 'ArrowRight') next()
     }
@@ -38,8 +52,8 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
   }, [])
 
   return createPortal(
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={image.caption ?? 'Image viewer'} onClick={onClose}>
-      <button type="button" className="lightbox__close" onClick={onClose} aria-label="Close image viewer">
+    <div className={`lightbox ${closing ? 'lightbox--closing' : ''}`} role="dialog" aria-modal="true" aria-label={image.caption ?? 'Image viewer'} onClick={close}>
+      <button type="button" className="lightbox__close" onClick={close} aria-label="Close image viewer">
         <Icon name="close" size={20} />
       </button>
 
@@ -65,7 +79,7 @@ export default function Lightbox({ images, index, onClose, onChange }: LightboxP
         onClick={(e) => {
           e.stopPropagation()
           const keepOpen = (e.target as HTMLElement).closest('.zoom__box, .zoom__controls button, .zoom__level, .lightbox__frame, figcaption')
-          if (!keepOpen) onClose()
+          if (!keepOpen) close()
         }}
       >
         <ZoomableImage key={image.src} image={image} />

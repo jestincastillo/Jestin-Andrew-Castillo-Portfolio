@@ -67,6 +67,9 @@
   /* Motion: fast and mechanical, no bounce */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 200ms;
+  --lightbox-in: 320ms; /* image viewer fade-in when a picture is opened */
+  --lightbox-out: 260ms; /* image viewer fade-out when it closes (CLOSE_MS in Lightbox.tsx) */
+  --zoom-dur: 267ms; /* zooming inside the viewer: 75% of the old speed (200ms / 0.75) */
 
   /* Layout */
   --max: 1240px;

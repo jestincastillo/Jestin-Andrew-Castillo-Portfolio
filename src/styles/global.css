@@ -1527,7 +1527,48 @@ section[id] {
   justify-content: center;
   padding: 56px 72px;
   background: var(--overlay);
-  animation: fade-in var(--dur) var(--ease);
+  animation: fade-in var(--lightbox-in) var(--ease);
+}
+
+/* The picture fades in with a slight grow, and both fade back out on close. */
+.lightbox__figure {
+  animation: lightbox-grow var(--lightbox-in) var(--ease);
+}
+
+.lightbox--closing {
+  animation: fade-out var(--lightbox-out) ease forwards;
+  pointer-events: none;
+}
+
+.lightbox--closing .lightbox__figure {
+  animation: lightbox-shrink var(--lightbox-out) ease forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes lightbox-shrink {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox__figure {
+    animation: none;
+  }
 }
 
 @keyframes fade-in {
@@ -1647,7 +1688,7 @@ section[id] {
   max-width: 100%;
   max-height: calc(100vh - 210px);
   transform-origin: 0 0;
-  transition: transform var(--dur) var(--ease);
+  transition: transform var(--zoom-dur) var(--ease);
 }
 
 .zoom__controls {

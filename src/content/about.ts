@@ -34,21 +34,24 @@ export function getLeadership() {
 }
 
 export const about = {
-  /** Full-width picture behind the Industry Experience section of the home page (no caption, so no credit line). */
+  /** Full-width picture behind the Industry Experience section of the home page. The caption shows at its bottom right. */
   experienceBackground: {
     src: 'agentic/cover.jpg',
+    caption: 'AI-Powered Supply Chain Tracker Dashboard',
     focus: '50% 30%',
   } satisfies ProjectImage as ProjectImage,
 
   /** Full-width picture behind the Projects section of the home page. */
   projectsBackground: {
     src: 'baja/cad-assembly2.jpg',
+    caption: 'Car 185 Front Bulkhead Assembly',
     focus: '50% 50%',
   } satisfies ProjectImage as ProjectImage,
 
   /** Full-width picture behind the Skills section of the home page. */
   skillsBackground: {
     src: 'neurotech/cad-hand-open-page.png', // same as the Neurotech page background
+    caption: '6-Axis Robotic Wearable Prosthetic Arm Assembly',
     focus: '50% 15%', // keeps the fingertips in view
   } satisfies ProjectImage as ProjectImage,
 

@@ -25,6 +25,7 @@
   --text-3: #a3a6bb; /* metadata and labels. The darkest text color allowed anywhere on the site: never add a darker one */
   --text-row: #cecfdc; /* experience/project row descriptions, between --text-2 and --text */
   --text-row-label: #b6b8c6; /* row number labels, between --text-3 and --text */
+  --photo-credit: #ffffff; /* captions at the bottom right of the home page background pictures */
 
   /* Heading tints: a soft periwinkle instead of pure white, by level */
   --heading: #abc2ff; /* headers: section titles ("Experience"), season and part titles */

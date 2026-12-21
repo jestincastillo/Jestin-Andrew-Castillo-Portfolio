@@ -353,7 +353,7 @@ function Embed({ embed }: { embed: ProjectEmbed }) {
         <figcaption className="embed__note">
           {embed.note}
           {embed.openLabel && (
-            <a className="label-link" href={src} target="_blank" rel="noreferrer">
+            <a className="label-link case-btn" href={src} target="_blank" rel="noreferrer">
               {embed.openLabel} -&gt;
             </a>
           )}

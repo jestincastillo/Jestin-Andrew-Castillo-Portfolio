@@ -53,6 +53,8 @@ export interface ProjectSection {
   subsections?: ProjectSection[]
   /** Optional link to another project's page, shown at the end of the section, e.g. { label: 'Full brake pedal case study', projectId: 'longhorn-baja-racing' }. */
   link?: { label: string; projectId: string }
+  /** Dossier layout: true gives this section its own large heading (like "Quantified Outcomes"), right after its phase. */
+  ownPart?: boolean
   /** With layout 'sections': true shows this part first, above the Leadership / Role overview. */
   pinned?: boolean
   /** With layout 'sections': parts with the same group (e.g. '2025–2026 Season') sit under one large heading, in order. */

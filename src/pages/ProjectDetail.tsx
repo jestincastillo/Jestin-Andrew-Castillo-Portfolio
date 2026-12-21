@@ -43,7 +43,7 @@ function Dossier({ project }: { project: Project }) {
   const bySection = project.layout === 'sections'
 
   const phases = useMemo<
-    { id: string; title: string; sections: ProjectSection[]; pinned?: boolean; group?: string; groupLabel?: string }[]
+    { id: string; title: string; sections: ProjectSection[]; pinned?: boolean; group?: string; groupLabel?: string; bare?: boolean }[]
   >(
     () =>
       bySection
@@ -57,14 +57,20 @@ function Dossier({ project }: { project: Project }) {
             groupLabel: section.groupLabel,
           }))
         : // Group sections into the four dossier parts.
-          PHASES.map((phase) => ({
-            ...phase,
-            // Software/industry work isn't mechanical, so its design part gets a neutral name.
-            title:
-              project.partTitles?.[phase.id] ??
-              (isIndustry && phase.id === 'design' ? 'System Architecture & Design' : phase.title),
-            sections: project.sections.filter((s) => sectionPhase(s) === phase.id),
-          })).filter((phase) => phase.sections.length > 0 || (phase.id === 'outcomes' && highlights.length > 0)),
+          PHASES.flatMap((phase) => [
+            {
+              ...phase,
+              // Software/industry work isn't mechanical, so its design part gets a neutral name.
+              title:
+                project.partTitles?.[phase.id] ??
+                (isIndustry && phase.id === 'design' ? 'System Architecture & Design' : phase.title),
+              sections: project.sections.filter((s) => sectionPhase(s) === phase.id && !s.ownPart),
+            },
+            // Sections marked ownPart follow their phase under their own large heading.
+            ...project.sections
+              .filter((s) => sectionPhase(s) === phase.id && s.ownPart)
+              .map((s) => ({ id: slugify(s.title), title: s.title, sections: [s], bare: true })),
+          ]).filter((phase) => phase.sections.length > 0 || (phase.id === 'outcomes' && highlights.length > 0)),
     [project, highlights.length, isIndustry, bySection],
   )
   const roleTitle = isLeadership ? 'Leadership Overview' : 'Role & Responsibilities'
@@ -123,7 +129,7 @@ function Dossier({ project }: { project: Project }) {
         )}
 
         {phase.sections.map((section, j) => (
-          <Section key={`${section.title}-${j}`} section={section} bare={bySection} />
+          <Section key={`${section.title}-${j}`} section={section} bare={bySection || phase.bare} />
         ))}
       </section>
     )
@@ -338,7 +344,9 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
 
 /** Scrolls smoothly to the section with this title (its id is the slugified title). */
 function scrollToSection(title: string) {
-  document.getElementById(slugify(title))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  // A section with its own part scrolls to the part's heading, so the heading's reveal plays too.
+  const id = slugify(title)
+  ;(document.getElementById(`phase-${id}`) ?? document.getElementById(id))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 /** A small web app shown in the page, loaded only when it scrolls near the screen. */

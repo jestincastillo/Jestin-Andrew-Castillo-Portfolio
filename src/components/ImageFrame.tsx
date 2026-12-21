@@ -15,6 +15,8 @@ interface ImageFrameProps {
   className?: string
   /** If given, clicking the image calls this (used to open the lightbox). */
   onOpen?: () => void
+  /** Screen-reader label for the click, when it does something other than enlarge the image. */
+  openLabel?: string
   eager?: boolean
   /** A second view that crossfades in on hover (mouse only), e.g. a CAD render behind a photo. */
   altImage?: ProjectImage
@@ -25,7 +27,7 @@ interface ImageFrameProps {
  * or a placeholder box if the image hasn't been added yet. While running
  * locally (npm run dev) the placeholder shows exactly which file path it's looking for.
  */
-export default function ImageFrame({ image, fit = 'natural', className = '', onOpen, eager, altImage }: ImageFrameProps) {
+export default function ImageFrame({ image, fit = 'natural', className = '', onOpen, openLabel, eager, altImage }: ImageFrameProps) {
   const src = image?.src ? imageUrl(image.src) : ''
   const altSrc = altImage?.src ? imageUrl(altImage.src) : ''
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
@@ -80,7 +82,7 @@ export default function ImageFrame({ image, fit = 'natural', className = '', onO
       {missing ? (
         <Placeholder src={image?.src} />
       ) : onOpen ? (
-        <button type="button" className="frame__button" onClick={onOpen} aria-label={`Enlarge image${image?.caption ? `: ${image.caption}` : ''}`}>
+        <button type="button" className="frame__button" onClick={onOpen} aria-label={openLabel ?? `Enlarge image${image?.caption ? `: ${image.caption}` : ''}`}>
           {img}
         </button>
       ) : (

@@ -37,6 +37,8 @@ export interface ProjectSection {
   bullets?: string[]
   /** Optional pictures shown after the text. */
   images?: ProjectImage[]
+  /** Optional embedded web app (e.g. a live demo), shown after the text. */
+  embed?: ProjectEmbed
   /** Optional short video clip shown after the text, before the pictures. */
   video?: ProjectVideo
   /** Optional row of smaller clips, two per row, shown after `video` and before the pictures. */
@@ -75,6 +77,18 @@ export interface ProjectSection {
 export type DossierPhase = 'objective' | 'design' | 'validation' | 'outcomes'
 
 /** One hard number shown in a project's metrics strip, e.g. { label: 'Design load', value: '2000 N' }. */
+/** A small web app shown inside the page, e.g. an interactive demo. */
+export interface ProjectEmbed {
+  /** Path inside public/ to the app's folder or page, e.g. "demo/supply-chain-tracker/". */
+  src: string
+  /** Screen-reader name for the embedded app. */
+  title: string
+  /** Optional short line under the embed. */
+  note?: string
+  /** Optional label for a link that opens the app on its own, full screen. */
+  openLabel?: string
+}
+
 export interface ProjectMetric {
   label: string
   value: string
@@ -130,6 +144,11 @@ export interface Project {
   coverWide?: boolean
   /** Rename this page's part headings, e.g. { design: 'Concepts and CAD' }. Left out, the standard names are used. */
   partTitles?: Partial<Record<DossierPhase, string>>
+  /**
+   * Optional: clicking the large image at the top scrolls to the section with this
+   * title (e.g. a live demo) instead of enlarging it, and `text` is shown under the image.
+   */
+  coverLink?: { section: string; text: string }
   /** Card thumbnail and the large image at the top of the project page. */
   cover?: ProjectImage
   /** Optional picture for the home page card instead of the cover (the cover still leads the project page). */

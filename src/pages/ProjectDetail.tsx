@@ -11,9 +11,9 @@ import VideoClip from '../components/VideoClip'
 import { about } from '../content/about'
 import { designProjects, getProject, industryExperience, leadershipPages } from '../content/projects'
 import { PHASES, projectCategory, projectYear, sectionPhase } from '../lib/format'
-import { projectPath, slugify } from '../lib/paths'
+import { projectPath, publicUrl, slugify } from '../lib/paths'
 import { usePageTitle } from '../lib/usePageTitle'
-import type { Project, ProjectSection } from '../types'
+import type { Project, ProjectSection, ProjectEmbed } from '../types'
 import NotFound from './NotFound'
 
 // One dossier template renders every project. Each project's sections are
@@ -169,7 +169,18 @@ function Dossier({ project }: { project: Project }) {
 
         {project.cover && (
           <div className="dossier__cover">
-            <ImageFrame image={project.cover} fit="contain" eager onOpen={() => setCoverOpen(true)} />
+            <ImageFrame
+              image={project.cover}
+              fit="contain"
+              eager
+              openLabel={project.coverLink ? project.coverLink.text : undefined}
+              onOpen={project.coverLink ? () => scrollToSection(project.coverLink!.section) : () => setCoverOpen(true)}
+            />
+            {project.coverLink && (
+              <button type="button" className="cover-invite" onClick={() => scrollToSection(project.coverLink!.section)}>
+                {project.coverLink.text} <span aria-hidden="true">&darr;</span>
+              </button>
+            )}
           </div>
         )}
         {project.cover && coverOpen && (
@@ -271,7 +282,7 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
   const linked = section.link ? getProject(section.link.projectId) : undefined
 
   return (
-    <div className={sub ? 'dsub' : 'dsec'}>
+    <div className={sub ? 'dsub' : 'dsec'} id={section.embed ? slugify(section.title) : undefined}>
       {!bare && (
         <Heading className="dsec__title">
           {section.title}
@@ -288,6 +299,7 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
           ))}
         </ul>
       )}
+      {section.embed && <Embed embed={section.embed} />}
       {section.video && <VideoClip video={section.video} />}
       {section.videos && section.videos.length > 0 && (
         <div className="clips">
@@ -321,6 +333,33 @@ function Section({ section, sub = false, bare = false }: { section: ProjectSecti
         </p>
       )}
     </div>
+  )
+}
+
+/** Scrolls smoothly to the section with this title (its id is the slugified title). */
+function scrollToSection(title: string) {
+  document.getElementById(slugify(title))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+/** A small web app shown in the page, loaded only when it scrolls near the screen. */
+function Embed({ embed }: { embed: ProjectEmbed }) {
+  const src = publicUrl(embed.src)
+  return (
+    <figure className="embed">
+      <div className="embed__frame">
+        <iframe src={src} title={embed.title} loading="lazy" allow="clipboard-write; fullscreen" />
+      </div>
+      {(embed.note || embed.openLabel) && (
+        <figcaption className="embed__note">
+          {embed.note}
+          {embed.openLabel && (
+            <a className="label-link" href={src} target="_blank" rel="noreferrer">
+              {embed.openLabel} -&gt;
+            </a>
+          )}
+        </figcaption>
+      )}
+    </figure>
   )
 }
 

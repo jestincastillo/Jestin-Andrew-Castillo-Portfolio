@@ -1796,6 +1796,61 @@ section[id] {
   aspect-ratio: 21 / 9;
 }
 
+/* Line under the cover inviting visitors to the live demo further down the page. */
+.cover-invite {
+  display: block;
+  margin: 16px auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--heading);
+  font: inherit;
+  font-size: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: color var(--dur) ease;
+}
+
+.cover-invite:hover,
+.cover-invite:focus-visible {
+  color: var(--accent-hover);
+}
+
+/* An embedded web app, e.g. the interactive demo. */
+.embed {
+  margin: 24px 0 0;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.dsec[id] {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.embed__frame {
+  height: min(760px, 80vh);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--media);
+}
+
+.embed__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 12px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
 .dossier__body {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);

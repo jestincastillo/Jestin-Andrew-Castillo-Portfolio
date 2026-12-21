@@ -20,6 +20,8 @@ const agentic = {
   // tools: ['[Tool 1]', '[Tool 2]'],
   coverWide: true, // home page picture gets the wider column
   cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
+  // Clicking the cover scrolls down to the live demo; this line sits under the picture.
+  coverLink: { section: 'Live Demo', text: 'Take a look at the interactive demo: click the dashboard to try the guided tour on this page' },
   // The home page card shows the ASE outputs instead of the cover, fading to the inputs on hover.
   cardImage: {
     src: 'agentic/process-2.jpg',
@@ -46,6 +48,20 @@ const agentic = {
     {
       title: 'Tools I Developed',
       bullets: ["Web Scraper - An AI-powered tool which scrapes the web through the use of a Google Gemini API key to search for and generate relevant answers to user queries, while citing the sources it used to synthesize its answer. Also capable of searching for queried forms, such as online job applications, and displaying all items required from the user. The foundation for my team's Supply Chain Tracker project.", 'Alternate Sourcing Engine (ASE) - A specialized version of my previously developed Web Scraper which focuses on searching the web for suppliers and alternate components. Allows users to rank their priorities between pricing, lead time, and reliability. Ranks suppliers on a scale from 0-100 based on these set priorities, and highlights unique features such as free shipping over a certain price.', 'Workflow Mapper - Generates a workflow pattern for a given process and highlights the critical path and slack timeframes. Allows users to edit the workflow by adding new tasks and an entirely new workflow if an assembly depends on more than one process. This tool also depicts a realistic timeframe for the generated/edited workflow as well as recommended next courses of action for the user. '],
+    },
+    {
+      title: 'Live Demo',
+      phase: 'design',
+      paragraphs: [
+        "This is the Supply Chain Tracker's guided tour, running right in your browser. It replays recorded data from a sample Formula SAE build, so every visit shows the same parts, suppliers, and results, and nothing you click is saved.",
+      ],
+      // The tour app lives in public/demo/supply-chain-tracker/ (a static build with recorded responses).
+      embed: {
+        src: 'demo/supply-chain-tracker/',
+        title: 'Supply Chain Tracker interactive demo',
+        note: 'Use the tour panel to move between steps, or explore the pages from the menu.',
+        openLabel: 'Open full screen',
+      },
     },
     {
       title: 'Tool Screenshots',

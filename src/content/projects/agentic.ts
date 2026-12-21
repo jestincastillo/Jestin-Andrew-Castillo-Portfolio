@@ -54,12 +54,12 @@ const agentic = {
       title: 'Live Demo',
       phase: 'design',
       paragraphs: [
-        "This is the Supply Chain Tracker's guided tour, running right in your browser. It replays recorded data from a sample Formula SAE build, so every visit shows the same parts, suppliers, and results, and nothing you click is saved.",
+        "This is the AI-Powered Supply Chain Tracker's guided tour, running right in your browser. It replays recorded data from a sample Formula SAE build, so every visit shows the same parts, suppliers, and results, and nothing you click is saved.",
       ],
       // The tour app lives in public/demo/supply-chain-tracker/ (a static build with recorded responses).
       embed: {
         src: 'demo/supply-chain-tracker/',
-        title: 'Supply Chain Tracker interactive demo',
+        title: 'AI-Powered Supply Chain Tracker interactive demo',
         note: 'Use the tour panel to move between steps, or explore the pages from the menu.',
         openLabel: 'Open full screen',
       },

@@ -429,7 +429,9 @@ section[id] {
 /* Industry Experience: the dashboard screenshot is dark already, so it gets a lighter
    tint and is brightened. */
 #experience .section__photo img {
-  filter: brightness(1) saturate(1.05);
+  /* slight blur; scaled up a touch so the blurred edges stay off-screen */
+  filter: blur(2px) brightness(1) saturate(1.05);
+  transform: scale(1.02);
 }
 #experience .section__photo::after {
   background:

@@ -151,6 +151,8 @@ export interface Project {
   coverLink?: { section: string; text: string }
   /** Card thumbnail and the large image at the top of the project page. */
   cover?: ProjectImage
+  /** Optional button text on the home page card instead of "See more", e.g. 'See demo'. */
+  cardCta?: string
   /** Optional picture for the home page card instead of the cover (the cover still leads the project page). */
   cardImage?: ProjectImage
   /** Optional second picture that crossfades in when hovering the cover on the home page. Defaults to the first section image. */

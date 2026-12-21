@@ -94,6 +94,7 @@ function ProjectCard({ project, order }: { project: Project; order: number }) {
       image={project.cardImage ?? project.cover}
       altImage={secondaryImage(project)}
       to={projectPath(project)}
+      cta={project.cardCta}
       order={order}
     />
   )

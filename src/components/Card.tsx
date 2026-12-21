@@ -18,6 +18,8 @@ interface CardProps {
   altImage?: ProjectImage
   /** The case study page this card opens. */
   to: string
+  /** Button text at the bottom of the card (default "See more"). */
+  cta?: string
   /** Position in its row, used to stagger the entrance. */
   order?: number
 }
@@ -29,7 +31,7 @@ const isRender = (image?: ProjectImage) => !!image && /\.png$/i.test(image.src)
  * One home page card: picture on top, then the essentials. The whole card opens
  * the case study (the title link stretches over it).
  */
-export default function Card({ dates, org, title, role, status, summary, image, altImage, to, order = 0 }: CardProps) {
+export default function Card({ dates, org, title, role, status, summary, image, altImage, to, cta = 'See more', order = 0 }: CardProps) {
   return (
     <article className="card" style={{ '--order': order } as CSSProperties}>
       {/* Photos fill the frame edge to edge (a picture's `focus` sets which part stays in view).
@@ -50,7 +52,7 @@ export default function Card({ dates, org, title, role, status, summary, image, 
         {role && <p className="card__role">{role}</p>}
         <p className="card__summary">{summary}</p>
         <span className="card__cta label" aria-hidden="true">
-          See more <span className="card__arrow">-&gt;</span>
+          {cta} <span className="card__arrow">-&gt;</span>
         </span>
       </div>
     </article>

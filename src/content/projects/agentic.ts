@@ -22,6 +22,7 @@ const agentic = {
   cover: { src: 'agentic/cover.jpg', caption: 'Supply Chain Tracker Home Page' },
   // Clicking the cover scrolls down to the live demo; this line sits under the picture.
   coverLink: { section: 'Live Demo', text: 'Take a look at the interactive demo: click the dashboard to try the guided tour on this page' },
+  cardCta: 'See demo', // home page card button
   // The home page card shows the ASE outputs instead of the cover, fading to the inputs on hover.
   cardImage: {
     src: 'agentic/process-2.jpg',

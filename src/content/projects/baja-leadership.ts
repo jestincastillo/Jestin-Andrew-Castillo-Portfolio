@@ -96,7 +96,7 @@ const bajaLeadership = {
       ],
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
-        'Aluminum 6061 pedal arm with a 5:1 pedal ratio. Its contours needed 5-axis CNC, which our toolset and timeline could not support',
+        'Aluminum 6061-T6 pedal arm with a 5:1 pedal ratio. Its contours needed 5-axis CNC, which our toolset and timeline could not support',
         'Analyzed with FEA at a 1000 N test load case (half of the 2000 N rulebook requirement), iterating between FEA and CAD',
       ],
       // Brake on the left, throttle on the right, each with its design constraint.
@@ -320,7 +320,7 @@ const bajaLeadership = {
           bullets: [
             'A 44 in·lbf torsion spring returns the pedal to idle, well above the 12 in·lbf needed to lift the pedal’s own weight',
             '25° of pedal travel pulls up to 1.8 in of throttle cable',
-            'Aluminum 6061 C-channel pedal arm and foot rest keep the driver’s foot from sliding sideways over rough terrain',
+            'Aluminum 6061-T6 C-channel pedal arm and foot rest keep the driver’s foot from sliding sideways over rough terrain',
             'Mounting bracket FEA: a factor of safety above 15 at 890 N (200 lbf) on the pedal, 120 lbf·in about the pivot',
           ],
           images: [

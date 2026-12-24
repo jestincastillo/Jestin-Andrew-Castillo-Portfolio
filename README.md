@@ -5,7 +5,7 @@
 
 **Live site:** https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio/
 
-**Version 2** of my portfolio: a dark redesign. Version 1 (the original light design) is archived in its own repo: https://github.com/jestincastillo/Jestin-Andrew-Castillo-Portfolio-V1 (live at https://jestincastillo.github.io/Jestin-Andrew-Castillo-Portfolio-V1/).
+**Version 2** of my portfolio: a dark redesign of the original light version.
 
 A personal engineering portfolio built with **React 18 + TypeScript + Vite**, deployed free on **GitHub Pages** through GitHub Actions.
 

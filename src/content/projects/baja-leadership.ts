@@ -97,7 +97,7 @@ const bajaLeadership = {
       bullets: [
         'Pin holes in the pedal arm and bracket set each driver’s braking stiffness and range of motion quickly during a pit-stop driver change',
         'Aluminum 6061 pedal arm with a 5:1 pedal ratio. Its contours needed 5-axis CNC, which our toolset and timeline could not support',
-        'Analyzed with FEA for 450 lbf / 2000 N driver loads, iterating between FEA and CAD',
+        'Analyzed with FEA at a 1000 N test load case (half of the 2000 N rulebook requirement), iterating between FEA and CAD',
       ],
       // Brake on the left, throttle on the right, each with its design constraint.
       sideBySide: true,
@@ -107,7 +107,7 @@ const bajaLeadership = {
           bullets: ['Constraint: steel or aluminum, rated for 450 lbf (2000 N), with full travel even if one hydraulic circuit fails'],
           images: [
             { src: 'baja/cad-iso.jpg', caption: 'Brake Pedal Assembly, Isometric View' },
-            { src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 2000 N Load Case' },
+            { src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 1000 N Test Load Case' },
           ],
           columns: 1,
           centered: true,

@@ -18,7 +18,7 @@ const enable = {
   tools: ['SolidWorks', 'Bambu Studio', 'FDM printing'],
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
-    { label: 'Grip test', value: '5 lb' },
+    { label: 'Grip test', value: 'Water bottle' },
     { label: 'Constant wear target', value: '6 hr' },
     { label: 'Model scale', value: '-10%' },
   ],
@@ -99,7 +99,7 @@ const enable = {
     {
       title: 'Printing, Assembly & Fitting',
       paragraphs: [
-        'We were limited to PLA and PETG for our 3D-printing filaments, and we chose PETG since it is stronger than PLA. We also used flexible velcro grip pads and assembled the components with rubber bands and zip ties. We conducted grip testing by allowing the prosthetic to hold a 5 lb dumbbell vertically in a hammer position, which it held successfully. During the fitting session we alternated between different rubber band stiffnesses and adjusted the tightness of the velcro strap so the hand closed reliably and felt comfortable.',
+        'We were limited to PLA and PETG for our 3D-printing filaments, and we chose PETG since it is stronger than PLA. We also used flexible velcro grip pads and assembled the components with rubber bands and zip ties. We conducted grip testing by having the prosthetic hold a nearly full water bottle, which it held successfully. During the fitting session we alternated between different rubber band stiffnesses and adjusted the tightness of the velcro strap so the hand closed reliably and felt comfortable.',
       ],
       images: [
         { src: 'enable/print1.jpg', caption: 'Final Product, Inner View' },
@@ -115,7 +115,7 @@ const enable = {
         'After receiving the hand, the recipient reached out to tell us that he liked it, that it fit well, and that it worked well.',
       ],
       bullets: [
-        'The hand held a 5 lb dumbbell vertically in a hammer position during grip testing, and gripped a water bottle',
+        'The hand held a nearly full water bottle during grip testing',
         'Adjusting the rubber band stiffness and velcro strap tightness during the fitting session made the hand close reliably and feel comfortable',
         'Scaled down 10% from the adult model, giving the recipient a hand they can grow into',
       ],

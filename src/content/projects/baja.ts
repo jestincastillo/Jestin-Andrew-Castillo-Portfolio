@@ -19,7 +19,7 @@ const baja = {
   navLabel: 'Baja SAE Brake Pedal Assembly',
   summary:
     "I designed an easily adjustable brake pedal assembly, capable of fitting both of our drivers during the Baja SAE 4-hour endurance race.",
-  brief: "An adjustable brake pedal I designed for our two drivers, analyzed for 2000 N loads.",
+  brief: "An adjustable brake pedal I designed for our two drivers, analyzed with FEA at 1000 N.",
   role: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   timeline: '2025 - 2026',
   team: 'Ergonomics',
@@ -27,7 +27,7 @@ const baja = {
   tools: ['SolidWorks', 'SolidWorks Simulation'],
   // Key numbers for the card and dossier (all from the sections below).
   metrics: [
-    { label: 'Design load', value: '2000 N' },
+    { label: 'FEA test load', value: '1000 N' },
     { label: 'Drivers fitted', value: '2' },
   ],
   cover: { src: 'baja/cover.jpg', caption: 'The Longhorn Baja Racing car' },
@@ -87,12 +87,12 @@ const baja = {
     {
       title: 'FEA',
       paragraphs: [
-        'I ran static structural analyses for driver-applied load cases. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm. I used the results to reinforce stress points, and evaluated failure modes under cyclic loading for the 4-hour endurance race.',
+        'I ran static structural analyses with a 1000 N driver load. This was a test load case, half of the 2000 N the Baja SAE rulebook requires. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm. I used the results to reinforce stress points, and evaluated failure modes under cyclic loading for the 4-hour endurance race.',
         // 'A mesh convergence study confirmed the results were stable to within [X]%. The final design has a minimum factor of safety of [X] in the worst-case load case, with peak stress concentrated at [location], which I addressed by [adding a fillet / changing wall thickness / adding a gusset].',
       ],
       images: [
-        { src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 2000 N Load Case, Applied Near The Top' },
-        { src: 'baja/fea-total-deformation.jpg', caption: 'Total Deformation Simulation, 2000 N Load Case, Applied Near The Top' },
+        { src: 'baja/fea-von-mises.jpg', caption: 'Von Mises Stress, 1000 N Test Load Case, Applied Near The Top' },
+        { src: 'baja/fea-total-deformation.jpg', caption: 'Total Deformation Simulation, 1000 N Test Load Case, Applied Near The Top' },
       ],
       columns: 1,
       centered: true

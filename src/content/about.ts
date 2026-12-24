@@ -97,14 +97,14 @@ export const about = {
     },
     {
       projectId: 'enable-ut-austin',
-      cardSummary: 'Led the 15-member Test Hands team in 3D printing 15 custom-fit prosthetics.',
+      cardSummary: 'Led the 15-member Test Hands team in 3D printing 5 custom-fit prosthetics.',
       points: [
-        'Led the 15-member Test Hands team in producing 15 custom-fit, 3D-printed prosthetics: we sliced Enabling The Future\'s existing designs in Bambu Studio, then printed and assembled the parts',
+        'Led the 15-member Test Hands team in producing 5 custom-fit, 3D-printed prosthetics: we sliced Enabling The Future\'s existing designs in Bambu Studio, then printed and assembled the parts',
         'Partnered with Enabling The Future and Fajr Scientific to deliver prosthetics to clients of all ages around the world',
         'Built an elbow-actuated Kwawu arm with 6 teammates for a young child with a below-the-elbow amputation',
         "Set design goals with the child's family, from gripping everyday objects to comfortable all-day wear",
         'Chose Enabling The Future\'s existing Kwawu arm model and scaled the adult version down by 10% so the client could grow into it',
-        'Tuned rubber band stiffness and strap tightness until the hand could consistently support objects up to 5 lbs, closed reliably, and felt comfortable',
+        'Tuned rubber band stiffness and strap tightness until the hand closed reliably, supported a nearly full water bottle, and felt comfortable',
       ],
     },
   ] satisfies LeadershipEntry[],

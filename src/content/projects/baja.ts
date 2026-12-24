@@ -108,7 +108,7 @@ const baja = {
     {
       title: 'Results',
       bullets: [
-        'My design was structurally sound and capable of passing the technical inspection, but its contoured parts needed 5-axis CNC machining, which our limited toolset and timeline could not support, so it did not race. We ran an off-the-shelf brake pedal assembly at the Ohio 2026 competition instead.',
+        'My design stayed below yield in a 1000 N test load case, but it still needed reinforcement to meet the 2000 N rulebook requirement. Its contoured parts also needed 5-axis CNC machining, which our limited toolset and timeline could not support, so it did not race. We ran an off-the-shelf brake pedal assembly at the Ohio 2026 competition instead.',
         'At the Ohio 2026 competition, our off-the-shelf brake pedal assembly experienced more side-to-side impacts than I expected, which showed that future designs need a thicker pedal and a taller mounting bracket.',
       ],
     },

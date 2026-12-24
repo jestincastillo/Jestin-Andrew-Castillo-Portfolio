@@ -29,10 +29,10 @@ const bajaLeadership = {
   title: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   role: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   summary:
-    "As Co-Founder and Ergonomics Lead Engineer of UT Austin's Baja SAE team, I own the human side of our off-road race car: fitting every driver into one cockpit, leading the seat, steering wheel, body panel, and pedal designs, and collaborating with each subteam on driver packaging and control system integration ahead of the 4-hour endurance race.",
-  brief: "I fit all 3 of our drivers into one cockpit and lead the seat, steering wheel, and pedal designs.",
-  timeline: 'March 2025 - Present',
-  team: 'Ergonomics',
+    "As Co-Founder and Ergonomics Lead Engineer of UT Austin's Baja SAE team, I own the human side of our off-road race car: heading a team of 9 undergraduates, fitting every driver and the seat into one cockpit, leading the steering wheel, body panel, and pedal work, and collaborating with each subteam on driver packaging and control system integration ahead of the 4-hour endurance race.",
+  brief: "I fit all 3 of our drivers into one cockpit and lead our seat fitment, steering wheel, and pedal work.",
+  timeline: 'March 2025 - Present (Vice-Captain: February - September 2026)',
+  team: 'Ergonomics, 9 undergraduates',
   tags: ['Vehicle Ergonomics', 'Leadership', 'CAD', 'FEA'],
   tools: ['SolidWorks', 'SolidWorks Simulation', 'Manual Milling'],
   metrics: [
@@ -62,7 +62,7 @@ const bajaLeadership = {
       groupLabel: 'Car 185 · Baja SAE Ohio 2026',
       title: 'On Track at Ohio 2026',
       paragraphs: [
-        'Our car raced the 4-hour endurance event at Baja SAE Ohio 2026 with our 2 drivers, running an off-the-shelf brake pedal assembly and steering wheel. On track, the off-the-shelf brake pedal took more side-to-side impacts than I expected, which is why my next brake pedal revision increases the pedal thickness and the height of the mounting bracket.',
+        'Our car raced the 4-hour endurance event at Baja SAE Ohio 2026 with our 2 drivers, running an off-the-shelf brake pedal assembly and steering wheel. On track, the off-the-shelf brake pedal took more side-to-side impacts than I expected, which is why our next brake pedal revision increases the pedal thickness and the height of the mounting bracket.',
       ],
       video: {
         src: 'videos/baja/ohio-endurance-40s.mp4',
@@ -125,9 +125,9 @@ const bajaLeadership = {
 
     {
       group: SEASON_2026,
-      title: 'Seat Design, Fitment & Cockpit Packaging',
+      title: 'Seat Fitment & Cockpit Packaging',
       paragraphs: [
-        'I lead the seat design and the fitment of every driver in the cockpit, making sure each of our drivers can reach full pedal travel and full steering lock without any obstruction from inside the roll cage. For our first car, we ran an off-the-shelf seat, which we altered to fit our chassis and drivers.',
+        'I am responsible for the seat and the fitment of every driver in the cockpit. I did not design the seat: I make sure it fits in the car, satisfies our drivers, and complies with the rulebook, and that each driver can reach full pedal travel and full steering lock without any obstruction from inside the roll cage. For our first car, we ran an off-the-shelf seat, which we altered to fit our chassis and drivers.',
       ],
       bullets: [
         'Seat geometry: a 72° seat back, with the seat altered during manufacturing to match the upper side tube angle, which the chassis team raised to fit the bucket seat',
@@ -290,7 +290,7 @@ const bajaLeadership = {
       group: SEASON_2027,
       title: 'Pedal Box Revision',
       paragraphs: [
-        'At Ohio 2026, our off-the-shelf brake pedal took more side-to-side impacts than I expected, so my next brake pedal increases the pedal thickness and the height of the mounting bracket.',
+        'At Ohio 2026, our off-the-shelf brake pedal took more side-to-side impacts than I expected, so our next brake pedal increases the pedal thickness and the height of the mounting bracket.',
         'The pedal box also moves from the floor to the top of the front bulkhead, which frees 4 in of clearance for the new steering rack and leaves room for a front differential if the car goes all-wheel drive. The 2025-2026 design needed 5-axis CNC parts we could not make, so the new structure is waterjet-cut AISI 1018 hot-rolled steel, welded together.',
       ],
       bullets: [
@@ -307,7 +307,7 @@ const bajaLeadership = {
           bullets: [
             '5:1 pedal ratio, set by the braking force the dynamics team requires',
             'Locks all four wheels with 100 lbf at the pedal',
-            'Aluminum 7075 pedal arm, CNC machined in-house',
+            'Aluminum 7075 pedal arm',
           ],
           images: [
             { src: 'baja/2027-brake-pedal-assembly.png', caption: 'Brake Pedal Assembly V3' },

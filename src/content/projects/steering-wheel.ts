@@ -24,7 +24,7 @@ const steeringWheel = {
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Co-Founder\u00a0| Ex-Vice-Captain\u00a0| Ergonomics Lead Engineer',
   timeline: '2026 - Present',
-  team: 'Ergonomics',
+  team: 'Ergonomics, 9 undergraduates',
   tags: ['Vehicle Design', 'CAD', 'FEA', 'Manufacturing'],
   tools: ['SolidWorks', 'SolidWorks Simulation'],
   // Same three labels as the brake pedal page.

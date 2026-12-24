@@ -51,6 +51,7 @@ const baja = {
       bullets: [
         'Withstand 450 lbf / 2000 N loads from any given driver',
         'Be manufacturable in-house with manual/CNC mill and lathe',
+        'Keep the pedal box under 10 lb and $500',
         'Fit within the existing chassis, steering, suspension packaging and comply with the Baja SAE 2026 rulebook',
       ],
     },
@@ -71,7 +72,7 @@ const baja = {
       ],
       bullets: [
         'The pedal arm and mounting brackets had pin holes for adjustability during driver switches at a pit stop, so each driver could set the pedal by feel and body proportions.',
-        'Aluminum 6061 for its light weight, durability, and low cost, with a 5:1 pedal ratio.',
+        'Aluminum 6061 for its light weight, durability, and low cost, with a 5:1 pedal ratio that locks all four wheels with a 100 lbf input force.',
         'The curved pedal arm distributed stress more efficiently than a straight arm would.',
         'Directly mounted brake fluid reservoirs made the assembly easier to manufacture and service.',
       ],
@@ -86,7 +87,7 @@ const baja = {
     {
       title: 'FEA',
       paragraphs: [
-        'I ran static structural analyses for driver-applied load cases. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm.',
+        'I ran static structural analyses for driver-applied load cases. Boundary conditions included pin support at the base of the arm and the force exerted by the master cylinders back onto the pedal arm. I used the results to reinforce stress points, and evaluated failure modes under cyclic loading for the 4-hour endurance race.',
         // 'A mesh convergence study confirmed the results were stable to within [X]%. The final design has a minimum factor of safety of [X] in the worst-case load case, with peak stress concentrated at [location], which I addressed by [adding a fillet / changing wall thickness / adding a gusset].',
       ],
       images: [
@@ -116,7 +117,7 @@ const baja = {
       bullets: [
         'Many experienced teams and machinists advised me to purchase an off-the-shelf brake pedal for our first competition instead.',
         'It is difficult for a first-year team to understand all of the impacts placed onto the brake pedal by both the driver and the vehicle due to the rugged terrain. Thus, more experienced teams suggested we analyze the effects of the 4-hour endurance race on a proven assembly before we use my designs.',
-        'The next design cycle lightens the pedal arm, reduces its contours, and replaces the pneumatics with coil springs. For 2026-2027, the pedal box moves to waterjet-cut, welded steel sheet metal so we can build it in-house.',
+        'The next design cycle lightens the pedal arm, reduces its contours, and replaces the pneumatics with coil springs. For 2026-2027, the pedal box moves to waterjet-cut, welded steel sheet metal.',
         'After more testing and analysis with our off-the-shelf brake pedal assembly, I aim to pass this knowledge on to the next brake pedal designer so they can improve upon my designs.',
       ],
       images: [

@@ -14,7 +14,7 @@ const neurotech = {
   status: 'In Progress', // label on the project card and Projects dropdown; delete when the project is done
   role: 'Prosthetic Mechanical Lead Engineer',
   timeline: 'September 2026 - Present',
-  team: 'Prosthetic, Mechanical',
+  team: 'Prosthetic, Mechanical, 10 undergraduates',
   tags: ['Assistive Tech', 'CAD', 'Prototyping', '3D Printing', 'User-Centered Design'],
   tools: ['SolidWorks', '3D printing'],
   // Key numbers for the card and dossier (all from the sections below).
@@ -46,7 +46,7 @@ const neurotech = {
       title: 'Overview',
       paragraphs: [
         'Longhorn Neurotech is a student organization at UT Austin focused on brain-computer interfaces (BCIs) and assistive devices. Technical teams combine hardware, signal processing, and software to build systems that read brain or muscle activity and use it to control devices. Final products are showcased to judges at a competition at the end of every semester. Our prosthetic arm is due by April 1st, 2027, when it will be presented against other neurotech projects at a conference in California.',
-        'I lead the mechanical subteam of the prosthetic arm project, focusing my team on mechanical design, failure modes and effects analysis, and heat transfer systems to ensure our 3D-printed product can withstand all potential stresses while remaining humanoid in style. I personally handle the integration and assembly of each of my members\' parts, ensuring proper tolerances and editing each component to avoid interference while verifying that each linkage actuates properly.',
+        'I lead the 10-member mechanical subteam of the prosthetic arm project, focusing my team on mechanical design, failure modes and effects analysis, and heat transfer systems to ensure our 3D-printed product can withstand all potential stresses while remaining humanoid in style. I personally handle the integration and assembly of each of my members\' parts, ensuring proper tolerances and editing each component to avoid interference while verifying that each linkage actuates properly.',
       ],
     },
     {
@@ -180,7 +180,7 @@ const neurotech = {
         {
           title: 'Fingers',
           paragraphs: [
-            'After printing our first finger assembly prototype with a 0.004" tolerance and passing a string through its dedicated channel, we found that the fingers were fully capable of complete flexion. I then discovered that the joints actuated in the order of middle, proximal, then distal. To support the future goal of implementing grasping capabilities, I altered the tolerances along each joint such that the order would instead be proximal, middle, then distal. This is to allow the prosthetic to grip objects universally, as curling the distal segment first would appear non-humanlike when attempting to grasp smaller objects.',
+            'After printing our first finger assembly prototype and passing a string through its dedicated channel, we found that the fingers were fully capable of complete flexion. I then discovered that the joints actuated in the order of middle, proximal, then distal. To support the future goal of implementing grasping capabilities, I altered the tolerances along each joint to 0.004 in so the finger instead curls from knuckle to fingertip: proximal, middle, then distal. This is to allow the prosthetic to grip objects universally, as curling the distal segment first would appear non-humanlike when attempting to grasp smaller objects.',
           ],
           images: [
             { src: 'neurotech/test-finger-uncurled.jpg', caption: 'Printed Tendon-Driven Finger on Palm Frame, Extended' },

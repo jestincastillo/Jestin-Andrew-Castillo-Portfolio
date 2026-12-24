@@ -13,7 +13,7 @@ const agentic = {
   title: 'AI-Powered Supply Chain Tracker',
   hideScrollCar: true, // no Baja car along the bottom of this page
   summary: 'An autonomous all-in-one platform for engineering teams to track purchased parts, component dependencies, workflow patterns, and potential impacts to an assembly. The tracker works internationally and refreshes automatically, so its information stays current.',
-  brief: "An AI platform that tracks a team's parts and dependencies, which cut our Baja budget by 10.2%.",
+  brief: "An AI platform that helps engineering teams track their parts, dependencies, and workflows.",
   role: 'Applied AI Engineering Intern',
   timeline: 'May - August 2026',
   tags: ['Generative AI', 'Supply Chain', 'Customer Discovery'],
@@ -43,7 +43,7 @@ const agentic = {
       title: 'Overview',
       paragraphs: [
         'Agentic Innovations aims to develop AI-powered solutions to problems plaguing teams and businesses worldwide.',
-        "As an Applied AI Engineering Intern, I was tasked with conducting customer discovery to identify potential problems that could be solved through the ethical use of artificial intelligence, and then develop generalized AI tools which could be trained to become efficient in working with one another to solve this problem. As a Vice-Captain at Longhorn Baja Racing, my team and I struggled with keeping track of our bills of materials, which sparked my interest in creating this agentic solution to this common problem that many other collegiate teams face. During the customer discovery phase of our project, I spoke with 5 other collegiate SAE racing teams, across Formula SAE and Baja SAE, and each team affirmed my team's initial struggles with updating bills of materials and tracking component dependencies.",
+        "As an Applied AI Engineering Intern, I was tasked with conducting customer discovery to identify potential problems that could be solved through the ethical use of artificial intelligence, and then develop generalized AI tools which could be trained to become efficient in working with one another to solve this problem. As a Vice-Captain at Longhorn Baja Racing, my team and I struggled with keeping track of our bills of materials, which sparked my interest in creating this agentic solution. During customer discovery, I identified the need and design criteria by gauging how Longhorn Baja Racing, a 130+ member team, struggled to update its bills of materials and track component dependencies.",
       ],
     },
     {
@@ -77,7 +77,7 @@ const agentic = {
     {
       title: 'Results',
       bullets: [
-        "With this supply chain tracker, I was able to optimize Longhorn Baja Racing's budget by 10.2% and reduced critical path component delivery by 10 days",
+        "Validated the tracker by cutting Longhorn Baja Racing's budget and decreasing critical-path parts during our first competition season",
         'This experience provided deep insight into supply chain dynamics, illustrating how vendor lead times and critical component dependencies directly dictate overall assembly schedules. This opportunity taught me about the various events that can affect the way components reach an engineering team and how component dependencies affect the production of an assembly as a whole, and the benefits of being able to track these events in fine detail.'
       ],
     },

@@ -9,11 +9,11 @@ const enable = {
   title: 'Custom 3D-Printed Prosthetic Hand',
   hideScrollCar: true, // no Baja car along the bottom of this page
   summary:
-    'I designed and 3D printed a low-cost, body-powered prosthetic hand tailored to a young recipient with an upper-limb difference.',
+    'With 6 teammates, I resized, 3D printed, and assembled Enabling The Future\'s existing Kwawu arm model into a low-cost, body-powered prosthetic for a young recipient with an upper-limb difference.',
   brief: "A body-powered, 3D-printed prosthetic hand custom-fit for a young recipient overseas.",
   role: 'Test Hands Team Lead',
   timeline: 'October 2025 - May 2026',
-  team: 'Test Hands',
+  team: 'Test Hands, 15 members',
   tags: ['Assistive Tech', '3D Printing', 'User-Centered Design'],
   tools: ['SolidWorks', 'Bambu Studio', 'FDM printing'],
   // Key numbers for the card and dossier (all from the sections below).
@@ -44,8 +44,8 @@ const enable = {
     {
       title: 'Overview',
       paragraphs: [
-        'e-NABLE is a global volunteer network that designs and 3D prints upper-limb assistive devices for people with limb differences. The UT Austin chapter works directly with the National e-NABLE chapter to build devices that fit clients and properly support their daily lives.',
-        'Our team built a body-powered, elbow-actuated Kwawu arm for a young child with a below-the-elbow amputation. Bending the elbow pulls string cords that close the fingers, so the device is fully functional without motors or batteries.',
+        'e-NABLE at UT Austin is a chapter of Enabling The Future, a global volunteer network that designs and 3D prints upper-limb assistive devices for people with limb differences. We partnered with Enabling The Future and Fajr Scientific to deliver prosthetics to clients of all ages around the world.',
+        'I built a body-powered, elbow-actuated Kwawu arm with 6 teammates for a young child with a below-the-elbow amputation. We did not design the arm itself: we took the existing model from Enabling The Future, resized it to fit our client, sliced it in Bambu Studio, then printed and assembled the parts. Bending the elbow pulls string cords that close the fingers, so the device is fully functional without motors or batteries.',
       ],
     },
     {
@@ -61,12 +61,12 @@ const enable = {
     {
       title: 'Preliminary Considerations',
       paragraphs: [
-        "We compared open-source e-NABLE designs such as the Phoenix Hand and Kwawu models on grip strength, ease of assembly, and fit for the recipient's residual limb. We chose the elbow-actuated Kwawu arm since our client has a below-the-elbow amputation, with no wrist to actuate a hand.",
+        "We compared open-source Enabling The Future designs such as the Phoenix Hand and Kwawu models on grip strength, ease of assembly, and fit for the recipient's residual limb. We chose the elbow-actuated Kwawu arm since our client has a below-the-elbow amputation, with no wrist to actuate a hand.",
         "Scaling was based on measurements of the recipient's residual limb, scaled down 10% to match their proportions, as a model the client could grow into is more beneficial than a model which is already too small for the client.",
       ],
       images: [
-        { src: 'enable/phoenix.jpg', caption: 'e-NABLE Phoenix Hand Model' },
-        { src: 'enable/kwawu.jpg', caption: 'e-NABLE Kwawu Arm Model' },
+        { src: 'enable/phoenix.jpg', caption: 'Enabling The Future Phoenix Hand Model' },
+        { src: 'enable/kwawu.jpg', caption: 'Enabling The Future Kwawu Arm Model' },
       ],
       centered: true
     },

@@ -57,9 +57,10 @@ export const profile = {
 
   /** Skills shown on the home page. Add, remove, or rename groups freely. */
   skills: [
-    { group: 'CAD & Design', items: ['SolidWorks', 'Fusion 360', 'GD&T', 'Engineering Drawings'] },
-    { group: 'Analysis', items: ['FEA (SolidWorks Simulation)', 'Hand Calculations', 'Python', 'MATLAB'] },
-    { group: 'Fabrication', items: ['3D printing (FDM)', 'Manual Milling', 'Prototyping'] },
+    { group: 'CAD & Design', items: ['SolidWorks', 'Fusion 360', 'Bambu Studio', 'IdeaMaker', 'GD&T', 'Engineering Drawings'] },
+    { group: 'Analysis & Design', items: ['FEA (SolidWorks Simulation)', 'FMEA', 'User-Centered Design'] },
+    { group: 'Fabrication', items: ['3D printing (FDM)', 'Manual Milling', 'Prototyping', 'Fit Testing'] },
+    { group: 'Programming & Data', items: ['Python', 'MATLAB', 'Microsoft Excel', 'Microsoft Word'] },
     { group: 'Certifications', items: ['Python Programming', 'EKG Technician', 'Clinical Medical Assistant']},
     { group: 'Other', items: ['Team Leadership', 'Team Collaboration', 'Technical writing', 'Design Reviews'] },
   ],

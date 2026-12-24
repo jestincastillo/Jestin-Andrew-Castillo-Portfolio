@@ -76,9 +76,9 @@ export const about = {
       points: [
         'Finished the 4-hour endurance race without major component failure and moved up to 67th place from 69th out of 100+ universities as a first-year team',
         'Directed administrative operations for a 130+ member engineering organization across 3 main teams',
-        'Coordinated 7 interdisciplinary sub-teams and grew membership 106% in just 2 weeks',
+        'Coordinated 7 interdisciplinary sub-teams and onboarded new members into each sub-team',
         "Owning the car's ergonomics: driver comfort, safety, and control systems for a 4-hour endurance race on rugged terrain",
-        'Leading the design of the steering wheel, body panels, and brake and throttle pedals',
+        'Heading a team of 9 undergraduates responsible for the seat, steering wheel, body panels, and brake and throttle pedals',
         "Turned the team's struggle to track its bills of materials into the supply chain tracker I built at my internship at Agentic Innovations",
       ],
     },
@@ -90,7 +90,7 @@ export const about = {
       // Hover picture: the same CAD hand used behind the home page Skills section.
       cardHoverImage: { src: 'neurotech/cad-hand-open-page.png', caption: 'Open Hand CAD Model', focus: '50% 15%' },
       points: [
-        'Leading the mechanical subteam designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
+        'Leading a mechanical subteam of 10 undergraduates designing a 3D-printable robotic prosthetic arm, with the goal of 6 axes of motion',
         "Focusing the team's work on mechanical design, failure modes and effects analysis (FMEA), and heat transfer systems",
         'Designing a humanoid, 3D-printable robotic arm that can carry objects up to 5 lbs, support multiple grip styles, and actuate individual fingers to replicate hand gestures',
       ],
@@ -99,10 +99,11 @@ export const about = {
       projectId: 'enable-ut-austin',
       cardSummary: 'Led the 15-member Test Hands team in 3D printing 15 custom-fit prosthetics.',
       points: [
-        'Led the 15-member Test Hands team in designing and 3D printing 15 custom-fit prosthetics for clients across the world',
-        "Collaborated with 6 colleagues to design and fabricate a prosthetic for a young client across the globe with a below-the-elbow amputation",
-        "Communicated with the National e-NABLE chapter to speak with our recipient and their family to set design criteria, from gripping everyday objects to comfortable all-day wear",
-        'Chose the Kwawu arm design and scaled the adult model down by 10% so the client could grow into it',
+        'Led the 15-member Test Hands team in producing 15 custom-fit, 3D-printed prosthetics: we sliced Enabling The Future\'s existing designs in Bambu Studio, then printed and assembled the parts',
+        'Partnered with Enabling The Future and Fajr Scientific to deliver prosthetics to clients of all ages around the world',
+        'Built an elbow-actuated Kwawu arm with 6 teammates for a young child with a below-the-elbow amputation',
+        "Set design goals with the child's family, from gripping everyday objects to comfortable all-day wear",
+        'Chose Enabling The Future\'s existing Kwawu arm model and scaled the adult version down by 10% so the client could grow into it',
         'Tuned rubber band stiffness and strap tightness until the hand could consistently support objects up to 5 lbs, closed reliably, and felt comfortable',
       ],
     },
